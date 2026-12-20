@@ -110,6 +110,21 @@ class ScriptNamesTest(unittest.TestCase):
             self.assertEqual(names["effects"], ["activate_production_method", "start_building_construction"])
             self.assertEqual(names["triggers"], [])
 
+    def test_markdown_logs_from_1_15(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "effects.log").write_text(
+                "# Effect Documentation\n"
+                "## abandon_revolution\n"
+                "Removes interest group from revolution\n"
+                "abandon_revolution = yes/no\n"
+                "**Supported Scopes**: interest_group\n\n"
+                "## activate_building\n"
+                "activate_building = { building = building_key }\n",
+                encoding="utf-8",
+            )
+            names = gen_tables.script_names(Path(tmp))
+            self.assertEqual(names["effects"], ["abandon_revolution", "activate_building"])
+
     def test_main_writes_script_names_next_to_tables(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "triggers.log").write_text("is_player - True if a player\n", encoding="utf-8")

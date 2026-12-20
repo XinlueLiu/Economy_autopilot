@@ -293,21 +293,24 @@ def _check(buildings: dict, groups: dict, methods: dict, goods: dict) -> list[st
 
 DOC_LOGS = ("effects.log", "triggers.log", "on_actions.log", "event_targets.log")
 _DOC_NAME = re.compile(r"^([A-Za-z_][\w:]*)\s+-\s")
+_DOC_HEADING = re.compile(r"^##\s+([A-Za-z_][\w:]*)\s*$")  # 1.15 writes Markdown
 
 
 def script_names(docs: Path) -> dict[str, list[str]]:
     """Return the names each script_docs log defines, found anywhere under docs.
 
-    A log entry starts with a line `name - description`; anything else is
-    ignored. A log that isn't found gets an empty list.
+    A log entry starts with a Markdown heading `## name` (1.15) or a line
+    `name - description` (older patches); anything else is ignored. A log that isn't found gets an empty list.
     """
     names: dict[str, list[str]] = {}
     for log in DOC_LOGS:
         found = sorted(docs.rglob(log)) if docs.is_dir() else []
         entries: set[str] = set()
         if found:
-            for line in found[0].read_text(encoding="utf-8-sig", errors="replace").splitlines():
-                if m := _DOC_NAME.match(line):
+            lines = found[0].read_text(encoding="utf-8-sig", errors="replace").splitlines()
+            pattern = _DOC_HEADING if any(_DOC_HEADING.match(x) for x in lines) else _DOC_NAME
+            for line in lines:
+                if m := pattern.match(line):
                     entries.add(m.group(1))
         names[log.removesuffix(".log")] = sorted(entries)
     return names
