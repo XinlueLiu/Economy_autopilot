@@ -1,0 +1,4 @@
+# Paradox's own files must not be committed to this public repo.
+vanilla-ref/
+*.log
+__pycache__/

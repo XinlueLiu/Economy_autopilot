@@ -1,0 +1,1 @@
+INJECT:pm_no_canning = { unlocking_laws = { law_x } }

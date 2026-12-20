@@ -1,0 +1,10 @@
+﻿# fixture, written by hand in the game's format
+building_food_industry = {
+	building_group = bg_light_industry
+	texture = "gfx/x.dds" # comment after a value
+	unlocking_technologies = { manufacturies }
+	production_method_groups = {
+		pmg_base_building_food_industry
+		pmg_canning
+	}
+}

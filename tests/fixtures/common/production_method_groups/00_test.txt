@@ -1,0 +1,4 @@
+pmg_base_building_food_industry = {
+	production_methods = { pm_bakery pm_sweeteners }
+}
+pmg_canning = { production_methods = { pm_no_canning } }

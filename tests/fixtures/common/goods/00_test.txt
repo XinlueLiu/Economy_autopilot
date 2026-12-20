@@ -1,0 +1,3 @@
+grain = { cost = 20 category = staple }
+sugar = { cost = 30 category = staple }
+groceries = { cost = 30 category = staple }

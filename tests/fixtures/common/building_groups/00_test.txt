@@ -1,0 +1,2 @@
+bg_manufacturing = { category = urban }
+bg_light_industry = { parent_group = bg_manufacturing }
