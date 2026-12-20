@@ -300,7 +300,8 @@ def script_names(docs: Path) -> dict[str, list[str]]:
     """Return the names each script_docs log defines, found anywhere under docs.
 
     A log entry starts with a Markdown heading `## name` (1.15) or a line
-    `name - description` (older patches); anything else is ignored. A log that isn't found gets an empty list.
+    `name - description` (older patches); anything else is ignored. A log
+    that isn't found gets an empty list.
     """
     names: dict[str, list[str]] = {}
     for log in DOC_LOGS:
