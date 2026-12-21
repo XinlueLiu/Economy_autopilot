@@ -10,6 +10,12 @@ ea_monthly_pass = {
 		ea_revert_pass = yes
 		ea_upgrade_pass = yes
 	}
+	# Building, most urgent first: they share the government queue, and each
+	# checks the queue limit, so bureaucracy goes before everything else and
+	# ordinary auto-build comes last.
+	ea_build_bureaucracy = yes
+	ea_build_construction = yes
+	ea_build_university = yes
 	if = {
 		limit = {
 			NOT = { has_variable = ea_build_off }
@@ -22,9 +28,6 @@ ea_monthly_pass = {
 		ea_log_money_pause = yes
 		ea_log_money_reasons = yes
 	}
-	ea_build_construction = yes
-	ea_build_university = yes
-	ea_build_bureaucracy = yes
 	ea_school_funding = yes
 }
 
@@ -52,6 +55,7 @@ ea_build_bureaucracy = {
 		limit = {
 			ea_short_of_bureaucracy = yes
 			ea_gov_queue_ok = no
+			bureaucracy >= -500
 		}
 		ea_log_admin_queue = yes
 	}
@@ -257,8 +261,8 @@ ea_queue_university = {
 }
 
 # School funding: once you have the schools institution (an education law),
-# raise its investment one level every six months while bureaucracy has room
-# and money is fine, and take back one of the mod's own levels when
+# raise its investment one level every six months while bureaucracy is above
+# 100 and money is fine, and take back one of the mod's own levels when
 # bureaucracy runs short. ea_school_steps counts the levels the mod added,
 # so it never lowers investment below what you set. It never changes laws.
 ea_school_funding = {
@@ -281,7 +285,10 @@ ea_school_funding = {
 		}
 		else_if = {
 			limit = {
-				ea_short_of_bureaucracy = no
+				# Raise only with clear room (100), lower only when short
+				# (below 20), so it doesn't flip back and forth at one value.
+				bureaucracy > 100
+				approaching_bureaucracy_shortage = no
 				ea_money_ok = yes
 				NOT = { has_variable = ea_school_wait }
 			}

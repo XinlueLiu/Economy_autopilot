@@ -16,8 +16,8 @@ your time on diplomacy and war:
   the bigger the shortfall (2 a month when slightly short, up to 40 when
   thousands short), until it is back above zero with a small buffer.
 - **School funding:** once you have passed an education law, raises your
-  schools' investment one level every six months while bureaucracy has room
-  and money is fine, and takes its own levels back if bureaucracy runs short.
+  schools' investment one level every six months while bureaucracy is above
+  100 and money is fine, and takes its own levels back if bureaucracy runs short.
   It never changes laws.
 - **Settings:** one decision opens a window to turn each part on or off and
   choose which kinds of building it manages, how fast it builds and who pays.
@@ -90,8 +90,8 @@ cover that loss for less than about a year. Smart upgrades and the bureaucracy t
 Barracks, naval bases, trade centers and monuments are never touched.
 Universities get one new level a month (government paid) while paper is
 available at most 10% above base, money is fine, the queue is under the
-limit and weekly research is below a limit set by literacy (under 50 below
-20% literacy, 100 below 40%, 200 below 60%, 400 above), most populous states
+limit and weekly research is below a limit set by literacy (under 100 below
+20% literacy, 150 below 40%, 250 below 60%, 450 above), most populous states
 first. The construction sector gets up to two new levels a month (government
 paid) while your construction queue has stayed longer than the limit for two
 monthly checks and money is fine (the debug log says which of these stopped
@@ -124,7 +124,7 @@ Monthly, for each country it manages:
 4. **Bureaucracy.** While bureaucracy is below 20 or the game warns it is
    running short, government administration levels in incorporated states
    with over 2 million people first (then 1 million, 300,000, any), within
-   the queue limit. Per month: 2, or 5 below -100, 10 below -500, 20 below
+   the queue limit (ignored below -500, where it can't wait). Per month: 2, or 5 below -100, 10 below -500, 20 below
    -2,000, 40 below -5,000. Below -500 a state can take several levels at
    once; otherwise each state waits four months between levels.
 

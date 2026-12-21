@@ -121,7 +121,11 @@ ea_short_of_bureaucracy = {
 ea_admin_room = {
 	ea_manage_bureaucracy = yes
 	in_default = no
-	ea_gov_queue_ok = yes
+	# A deficit over 500 can't wait for the queue: the monthly cap still applies.
+	OR = {
+		ea_gov_queue_ok = yes
+		bureaucracy < -500
+	}
 	has_variable = ea_admin_built
 	OR = {
 		AND = {
@@ -226,27 +230,28 @@ ea_construction_state = {
 
 # Research is below a limit that grows with literacy. Victoria 3 caps how much
 # research a country can use by its literacy, but 1.15 script can't read that
-# cap, so this approximates it: weekly innovation under 50 below 20% literacy,
-# 100 below 40%, 200 below 60%, 400 above.
+# cap, so this approximates it. The limits leave room for the base research
+# every country gets without universities: weekly innovation under 100 below
+# 20% literacy, 150 below 40%, 250 below 60%, 450 above.
 ea_research_room = {
 	OR = {
 		AND = {
 			literacy_rate < 0.2
-			country_innovation < 50
+			country_innovation < 100
 		}
 		AND = {
 			literacy_rate >= 0.2
 			literacy_rate < 0.4
-			country_innovation < 100
+			country_innovation < 150
 		}
 		AND = {
 			literacy_rate >= 0.4
 			literacy_rate < 0.6
-			country_innovation < 200
+			country_innovation < 250
 		}
 		AND = {
 			literacy_rate >= 0.6
-			country_innovation < 400
+			country_innovation < 450
 		}
 	}
 }

@@ -451,9 +451,12 @@ LOG_MESSAGES = {
 }
 
 
-def _log(s: Script, message: str) -> None:
-    if DEBUG_LOG:
-        s.line(f'debug_log = "{message}"')
+def _log(s: Script, message: str, scope: str = "state") -> None:
+    """A debug log line, written only for players so AI countries don't flood the log."""
+    if not DEBUG_LOG:
+        return
+    player = "is_player = yes" if scope == "country" else "owner = { is_player = yes }"
+    s.line(f'if = {{ limit = {{ {player} }} debug_log = "{message}" }}')
 
 
 def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[str]]) -> str:
@@ -550,8 +553,17 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
     s.line("# Country scope: step back where needed (monthly), then upgrade (monthly and on new tech).")
     s.open("ea_revert_state")
     for b, cat in managed.items():
-        if any(g.kind != "skip" for g in building_groups(b, tables)):
-            s.line(f"if = {{ limit = {{ has_building = {b} owner = {{ ea_manage_{cat} = yes }} }} ea_revert_{short(b)} = yes }}")
+        groups = [g for g in building_groups(b, tables) if g.kind != "skip"]
+        if not groups:
+            continue
+        s.line(f"if = {{ limit = {{ has_building = {b} owner = {{ ea_manage_{cat} = yes }} }} ea_revert_{short(b)} = yes }}")
+        # A record left from a building that is gone (destroyed, or the state
+        # changed hands) would make a new building look hand-set; drop it.
+        for g in groups:
+            s.line(
+                f"if = {{ limit = {{ NOT = {{ has_building = {b} }} has_variable = {record_var(g)} }} "
+                f"remove_variable = {record_var(g)} }}"
+            )
     s.close()
     s.open("ea_revert_pass")
     s.line("every_scope_state = { ea_revert_state = yes }")
@@ -567,12 +579,12 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
 
     s.line("# Country scope: one log line per monthly pass (empty when DEBUG_LOG is off).")
     s.open("ea_log_monthly_pass")
-    _log(s, "Economy Autopilot: monthly pass")
+    _log(s, "Economy Autopilot: monthly pass", "country")
     s.close()
     s.line("# Log lines the hand-written effects call (empty when DEBUG_LOG is off).")
     for name, message in LOG_MESSAGES.items():
         s.open(f"ea_log_{name}")
-        _log(s, f"Economy Autopilot: {message}")
+        _log(s, f"Economy Autopilot: {message}", "country")
         s.close()
     s.line()
 
