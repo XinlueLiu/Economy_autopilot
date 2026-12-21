@@ -126,19 +126,20 @@ manual method changes").
 
 The logs are in `Documents\Paradox Interactive\Victoria 3\logs`. Victoria 3
 1.15 writes script load errors to `error.log` and also to `debug.log`
-(older runs are kept as `debug.1.log`, `debug.2.log` and so on, newest
-without a number). Quit the game first, then in PowerShell:
+(earlier runs are kept as `debug.1.log`, `debug.2.log` and so on). Quit the game first, then in PowerShell:
 
 ```powershell
 $logs = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Paradox Interactive\Victoria 3\logs"
+$debug = Get-ChildItem $logs -Filter "debug*.log" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 Get-ChildItem $logs -Filter *.log | Sort-Object LastWriteTime | Select-Object Name, LastWriteTime
-Select-String -Path "$logs\error.log", "$logs\debug.log" -Pattern "Error.*(ea_|economy_autopilot)|ea_\w+.*(unknown|unexpected|invalid)" | Select-Object -First 60
+Select-String -Path "$logs\error.log", $debug.FullName -Pattern "Error.*(ea_|economy_autopilot)|ea_\w+.*(unknown|unexpected|invalid)" | Select-Object -First 60
 Select-String -Path "$logs\*.log" -Pattern "Economy Autopilot:" | Select-Object -Last 30
 ```
 
 The first list shows which files the last session wrote. The second command
-shows errors that come from this mod (empty is good); it reads only the
-newest `error.log` and `debug.log`, so old runs don't show up. The third
+shows errors that come from this mod (empty is good); it reads only
+`error.log` and the most recently written debug log, so old runs don't show
+up. The third
 shows what the mod did, if you took "write each change to the debug log".
 
 **Did the monthly pass run?** With the debug log setting on, every managed
