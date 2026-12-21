@@ -125,6 +125,23 @@ class ScriptNamesTest(unittest.TestCase):
             names = gen_tables.script_names(Path(tmp))
             self.assertEqual(names["effects"], ["abandon_revolution", "activate_building"])
 
+    def test_1_15_on_actions_and_event_targets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "on_actions.log").write_text(
+                "On Action Documentation:\n\n--------------------\n\n"
+                "on_law_enactment_fail:\nFrom Code: Yes\nExpected Scope: none\n\n"
+                "--------------------\n\non_party_disbanded:\nFrom Code: Yes\n",
+                encoding="utf-8",
+            )
+            (Path(tmp) / "event_targets.log").write_text(
+                "# Event Target Documentation\n### region\nScope to the strategic region\n"
+                "Input Scopes: building, state\n\n### first_country\n1. diplomatic pact\n",
+                encoding="utf-8",
+            )
+            names = gen_tables.script_names(Path(tmp))
+            self.assertEqual(names["on_actions"], ["on_law_enactment_fail", "on_party_disbanded"])
+            self.assertEqual(names["event_targets"], ["first_country", "region"])
+
     def test_main_writes_script_names_next_to_tables(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "triggers.log").write_text("is_player - True if a player\n", encoding="utf-8")

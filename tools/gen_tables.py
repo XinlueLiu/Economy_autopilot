@@ -293,13 +293,15 @@ def _check(buildings: dict, groups: dict, methods: dict, goods: dict) -> list[st
 
 DOC_LOGS = ("effects.log", "triggers.log", "on_actions.log", "event_targets.log")
 _DOC_NAME = re.compile(r"^([A-Za-z_][\w:]*)\s+-\s")
-_DOC_HEADING = re.compile(r"^##\s+([A-Za-z_][\w:]*)\s*$")  # 1.15 writes Markdown
+_DOC_HEADING = re.compile(r"^#{2,3}\s+([A-Za-z_][\w:]*)\s*$")  # 1.15 Markdown (## or ###)
+_DOC_COLON = re.compile(r"^([A-Za-z_][\w]*):\s*$")  # 1.15 on_actions.log: `name:`
 
 
 def script_names(docs: Path) -> dict[str, list[str]]:
     """Return the names each script_docs log defines, found anywhere under docs.
 
-    A log entry starts with a Markdown heading `## name` (1.15) or a line
+    A log entry starts with a Markdown heading `## name` or `### name`, a line
+    `name:` (1.15 on_actions), or a line
     `name - description` (older patches); anything else is ignored. A log
     that isn't found gets an empty list.
     """
@@ -309,7 +311,10 @@ def script_names(docs: Path) -> dict[str, list[str]]:
         entries: set[str] = set()
         if found:
             lines = found[0].read_text(encoding="utf-8-sig", errors="replace").splitlines()
-            pattern = _DOC_HEADING if any(_DOC_HEADING.match(x) for x in lines) else _DOC_NAME
+            pattern = next(
+                (p for p in (_DOC_HEADING, _DOC_COLON) if any(p.match(x) for x in lines)),
+                _DOC_NAME,
+            )
             for line in lines:
                 if m := pattern.match(line):
                     entries.add(m.group(1))
