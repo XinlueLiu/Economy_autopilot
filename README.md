@@ -14,8 +14,8 @@ your time on diplomacy and war:
 - **Bureaucracy top-up:** while your bureaucracy is short, adds up to two
   government administration levels a month, in the most populous states
   first, until it is back above zero with a small buffer.
-- **Settings:** decisions to turn each part on or off, choose which kinds of
-  building it manages, how much construction it may use and who pays.
+- **Settings:** one decision opens a window to turn each part on or off and
+  choose which kinds of building it manages, how fast it builds and who pays.
 
 It runs for player countries only, unless you turn on the AI setting. It has
 nothing country-specific, so it works for any country and beside other mods.
