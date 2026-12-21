@@ -41,6 +41,7 @@ PARAM_BLOCKS = {
     "is_production_method_active": {"building_type", "production_method"},
     "can_activate_production_method": {"building_type", "production_method"},
     "trigger_event": {"id", "days", "weeks", "months", "years", "popup"},
+    "change_institution_investment_level": {"institution", "investment"},
 }
 # Keys whose value must be a building, method or good key.
 BUILDING_VALUE = {

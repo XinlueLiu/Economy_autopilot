@@ -24,6 +24,7 @@ ea_monthly_pass = {
 	ea_build_construction = yes
 	ea_build_university = yes
 	ea_build_bureaucracy = yes
+	ea_school_funding = yes
 }
 
 # Bureaucracy top-up: while bureaucracy is short, government administration
@@ -228,4 +229,45 @@ ea_queue_university = {
 	start_building_construction = building_university
 	set_variable = { name = ea_bcd_university_uni value = 1 days = 120 }
 	owner = { ea_log_uni_queued = yes }
+}
+
+# School funding: once you have the schools institution (an education law),
+# raise its investment one level every six months while bureaucracy has room
+# and money is fine, and take back one of the mod's own levels when
+# bureaucracy runs short. ea_school_steps counts the levels the mod added,
+# so it never lowers investment below what you set. It never changes laws.
+ea_school_funding = {
+	if = {
+		limit = {
+			ea_manage_schools = yes
+			has_institution = institution_schools
+		}
+		if = {
+			limit = {
+				ea_short_of_bureaucracy = yes
+				has_variable = ea_school_steps
+				var:ea_school_steps > 0
+				NOT = { has_variable = ea_school_wait }
+			}
+			change_institution_investment_level = { institution = institution_schools investment = -1 }
+			change_variable = { name = ea_school_steps add = -1 }
+			set_variable = { name = ea_school_wait value = 1 days = 90 }
+			ea_log_school_down = yes
+		}
+		else_if = {
+			limit = {
+				ea_short_of_bureaucracy = no
+				ea_money_ok = yes
+				NOT = { has_variable = ea_school_wait }
+			}
+			change_institution_investment_level = { institution = institution_schools investment = 1 }
+			if = {
+				limit = { NOT = { has_variable = ea_school_steps } }
+				set_variable = { name = ea_school_steps value = 0 }
+			}
+			change_variable = { name = ea_school_steps add = 1 }
+			set_variable = { name = ea_school_wait value = 1 days = 180 }
+			ea_log_school_up = yes
+		}
+	}
 }

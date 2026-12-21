@@ -15,6 +15,10 @@ your time on diplomacy and war:
   administration levels in the most populous states first, more per month
   the bigger the shortfall (2 a month when slightly short, up to 40 when
   thousands short), until it is back above zero with a small buffer.
+- **School funding:** once you have passed an education law, raises your
+  schools' investment one level every six months while bureaucracy has room
+  and money is fine, and takes its own levels back if bureaucracy runs short.
+  It never changes laws.
 - **Settings:** one decision opens a window to turn each part on or off and
   choose which kinds of building it manages, how fast it builds and who pays.
 
@@ -67,6 +71,7 @@ it (the window reopens so you see the new value).
 | Main window | Smart upgrades | on |
 | Main window | Auto-build | on |
 | Main window | Bureaucracy top-up (行政力：自动补足) | on |
+| Main window | School funding (学校投入：自动) | on |
 | Main window | Also run for AI countries (applies to every country) | off |
 | Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants / construction sector / universities | all managed |
 | Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
@@ -213,19 +218,26 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    gold; up to 5,000 needs 260,000; up to 20,000 needs 1.04M; up to 100,000
    needs 5.2M). The log line "auto-build paused for money" and the reason
    under it show when this check stopped it.
-10. **University limit.** Victoria 3's research cap isn't readable from
+10. **School funding.** It uses
+    `change_institution_investment_level = { institution = institution_schools investment = 1 }`
+    (the wiki's syntax) and `has_institution = institution_schools`. I
+    couldn't confirm the key `institution_schools` or what happens past the
+    law's maximum; error.log would name either. The mod raises one level at
+    most every six months, so at worst it tries once per six months at the
+    maximum.
+11. **University limit.** Victoria 3's research cap isn't readable from
     script, so the literacy tiers above stand in for it, reading
     `literacy_rate` as a fraction (0.2 = 20%) and `country_innovation` as
     weekly research. If universities stop far too early or never stop, these
     numbers are the ones to tune.
-11. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
+12. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
    your balance (what the top bar shows) and also reacts to
    `approaching_bureaucracy_shortage`. If it builds while your balance is
    clearly positive, or never builds while it's negative, this is why.
-12. **The game changing a method itself** (for example a new law bans one).
+13. **The game changing a method itself** (for example a new law bans one).
    The mod then treats that group as changed by hand and leaves it; "Forget my
    manual method changes" resets this.
-13. **The debug log file.** `debug_log` lines may land in `game.log` or
+14. **The debug log file.** `debug_log` lines may land in `game.log` or
    `debug.log`, and may need the game started with `-debug_mode`; the search
    above looks in every log.
 

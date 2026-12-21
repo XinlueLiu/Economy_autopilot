@@ -47,16 +47,26 @@ ea_settings.1 = {
 	}
 	option = {
 		name = ea_settings.1.o8
+		trigger = { has_variable = ea_schools_off }
+		hidden_effect = { remove_variable = ea_schools_off trigger_event = { id = ea_settings.1 popup = yes } }
+	}
+	option = {
+		name = ea_settings.1.o9
+		trigger = { NOT = { has_variable = ea_schools_off } }
+		hidden_effect = { set_variable = { name = ea_schools_off value = 1 } trigger_event = { id = ea_settings.1 popup = yes } }
+	}
+	option = {
+		name = ea_settings.1.o10
 		trigger = { has_global_variable = ea_ai_on }
 		hidden_effect = { remove_global_variable = ea_ai_on trigger_event = { id = ea_settings.1 popup = yes } }
 	}
 	option = {
-		name = ea_settings.1.o9
+		name = ea_settings.1.o11
 		trigger = { NOT = { has_global_variable = ea_ai_on } }
 		hidden_effect = { set_global_variable = { name = ea_ai_on value = 1 } trigger_event = { id = ea_settings.1 popup = yes } }
 	}
 	option = {
-		name = ea_settings.1.o10
+		name = ea_settings.1.o12
 		default_option = yes
 	}
 }

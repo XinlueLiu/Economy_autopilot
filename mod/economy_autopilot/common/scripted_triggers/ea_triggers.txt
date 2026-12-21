@@ -16,6 +16,7 @@ ea_manage_infrastructure = { NOT = { has_variable = ea_skip_infrastructure } }
 ea_manage_bureaucracy = { NOT = { has_variable = ea_bureaucracy_off } }
 ea_manage_construction = { NOT = { has_variable = ea_skip_construction } }
 ea_manage_universities = { NOT = { has_variable = ea_skip_universities } }
+ea_manage_schools = { NOT = { has_variable = ea_schools_off } }
 
 # Construction queue no longer than the limit (default 26 weeks).
 ea_queue_ok = {

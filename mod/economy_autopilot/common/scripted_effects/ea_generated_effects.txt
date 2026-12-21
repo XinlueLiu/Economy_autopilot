@@ -9704,6 +9704,12 @@ ea_log_admin_queued = {
 ea_log_uni_queued = {
 	debug_log = "Economy Autopilot: queued a university level"
 }
+ea_log_school_up = {
+	debug_log = "Economy Autopilot: schools: raised investment one level"
+}
+ea_log_school_down = {
+	debug_log = "Economy Autopilot: schools: lowered investment one level, bureaucracy is short"
+}
 ea_log_uni_enough = {
 	debug_log = "Economy Autopilot: universities: research is at the literacy-based limit, no new level"
 }

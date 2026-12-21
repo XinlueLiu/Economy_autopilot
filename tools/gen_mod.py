@@ -431,6 +431,8 @@ LOG_MESSAGES = {
     "cs_queued": "construction sector: queued a level",
     "admin_queued": "queued government administration",
     "uni_queued": "queued a university level",
+    "school_up": "schools: raised investment one level",
+    "school_down": "schools: lowered investment one level, bureaucracy is short",
     "uni_enough": "universities: research is at the literacy-based limit, no new level",
     "uni_paper": "universities: skipped, paper is short or expensive",
     "uni_money": "universities: skipped for money",
@@ -724,10 +726,12 @@ def settings_menus() -> list[Menu]:
         ("Pick a line to change it. Each line shows how it is set now.\n\n"
          "Smart upgrades move your buildings to better production methods where the inputs are available. "
          "Auto-build adds building levels for goods your market is short of. "
-         "Bureaucracy top-up adds government administration when your bureaucracy runs short.",
+         "Bureaucracy top-up adds government administration when your bureaucracy runs short. "
+         "School funding raises your schools' investment when bureaucracy and money allow (needs an education law).",
          "点击任意一行即可更改，每一行都显示当前的设置。\n\n"
          "智能升级：在原料充足的州，把建筑切换到更好的生产方式。自动建造：为市场短缺的商品增建建筑等级。"
-         "行政力补足：行政力不足时增建政府行政机构。"),
+         "行政力补足：行政力不足时增建政府行政机构。"
+         "学校投入：行政力和资金允许时提高学校投入（需要已通过教育法律）。"),
         _switch("ea_upgrades_off", MAIN,
                 ("Smart upgrades: OFF (turn on)", "智能升级：关闭（点击开启）"),
                 ("Smart upgrades: ON (turn off)", "智能升级：开启（点击关闭）"))
@@ -741,6 +745,9 @@ def settings_menus() -> list[Menu]:
         + _switch("ea_bureaucracy_off", MAIN,
                   ("Bureaucracy: auto top-up OFF (turn on)", "行政力：不自动补足（点击开启）"),
                   ("Bureaucracy: auto top-up ON (turn off)", "行政力：自动补足（点击关闭）"))
+        + _switch("ea_schools_off", MAIN,
+                  ("School funding: off (turn on)", "学校投入：不自动（点击开启）"),
+                  ("School funding: auto (turn off)", "学校投入：自动（点击关闭）"))
         + _switch("ea_ai_on", MAIN,
                   ("Also run for AI countries: ON (turn off)", "也为AI国家运行：开启（点击关闭）"),
                   ("Also run for AI countries: OFF (turn on)", "也为AI国家运行：关闭（点击开启）"),

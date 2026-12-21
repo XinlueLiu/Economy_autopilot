@@ -134,6 +134,11 @@ class SettingsWindowTest(unittest.TestCase):
         on = next(o for o in main.options if "NOT = { has_variable = ea_bureaucracy_off }" in o.shown)
         self.assertEqual(on.zh, "行政力：自动补足（点击关闭）")
 
+    def test_school_switch_is_on_by_default(self):
+        main = next(m for m in self.menus if m.number == gen_mod.MAIN)
+        on = next(o for o in main.options if "NOT = { has_variable = ea_schools_off }" in o.shown)
+        self.assertEqual(on.zh, "学校投入：自动（点击关闭）")
+
     def test_no_advanced_menu(self):
         self.assertEqual([m.number for m in self.menus], [1, 2, 3])
 
