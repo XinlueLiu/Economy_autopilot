@@ -69,6 +69,8 @@ BUREAUCRACY_BUILDING = "building_government_administration"
 # The construction sector has its own category; ea_build_construction adds
 # levels while the construction queue stays long.
 CONSTRUCTION_BUILDING = "building_construction_sector"
+# Universities have their own category; ea_build_university adds levels.
+UNIVERSITY_BUILDING = "building_university"
 
 # Local goods are priced per state; build their producers state by state.
 LOCAL_BUILD_GOODS = ("transportation", "electricity")
@@ -106,6 +108,8 @@ def category_of(building: str, tables: dict) -> str | None:
         return "bureaucracy"
     if building == CONSTRUCTION_BUILDING:
         return "construction"
+    if building == UNIVERSITY_BUILDING:
+        return "universities"
     chain = []
     group = info["building_group"]
     while group:
@@ -146,6 +150,9 @@ def classify_group(building: str, index: int, key: str, tables: dict) -> Group:
         return group
     if any(pms[m]["unlocking_laws"] for m in methods):
         group.reason = "methods unlocked by laws"
+        return group
+    if not any(pms[m]["unlocking_technologies"] for m in methods):
+        group.reason = "no method needs a technology, so it's a choice, not an upgrade"
         return group
     primary = primary_outputs(building, tables)
     has_outputs = False
@@ -423,6 +430,10 @@ LOG_MESSAGES = {
     "cs_no_state": "construction sector: no state can take another level",
     "cs_queued": "construction sector: queued a level",
     "admin_queued": "queued government administration",
+    "uni_queued": "queued a university level",
+    "uni_enough": "universities: research is at the literacy-based limit, no new level",
+    "uni_paper": "universities: skipped, paper is short or expensive",
+    "uni_money": "universities: skipped for money",
     "admin_no_state": "government administration: no state can take another level",
 }
 
@@ -742,6 +753,7 @@ def settings_menus() -> list[Menu]:
         ("resources", "Mines, logging, fishing, oil", "矿场、伐木场、渔场、油井"),
         ("infrastructure", "Railways, ports, power plants", "铁路、港口、发电厂"),
         ("construction", "Construction sector", "建造部门"),
+        ("universities", "Universities", "大学"),
     )
     building_options: list[Option] = []
     for cat, en, zh in cats:
@@ -754,10 +766,12 @@ def settings_menus() -> list[Menu]:
         BUILDINGS,
         ("Economy Autopilot: buildings", "经济托管：管理的建筑"),
         ("Choose which kinds of building the autopilot may upgrade and build. The construction sector "
-         "gets new levels while your construction queue stays longer than the limit. "
-         "Barracks, naval bases, universities and monuments are never touched.",
-         "选择经济托管可以升级和建造哪些建筑。建造队列持续超过上限时，会增建建造部门。"
-         "兵营、海军基地、大学和奇观永远不会被改动。"),
+         "gets new levels while your construction queue stays longer than the limit; universities "
+         "get new levels while paper is cheap, money is fine and research is below a limit set by literacy. "
+         "Barracks, naval bases and monuments are never touched.",
+         "选择经济托管可以升级和建造哪些建筑。建造队列持续超过上限时，会增建建造部门；"
+         "纸张充足、资金正常且研究速度低于识字率决定的上限时，会增建大学。"
+         "兵营、海军基地和奇观永远不会被改动。"),
         building_options + [Option([], [], MAIN, back_en, back_zh, default=True)],
     )
     speed_en = {

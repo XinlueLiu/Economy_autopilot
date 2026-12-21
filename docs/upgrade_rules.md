@@ -142,20 +142,20 @@ that must cost at most 10% above base, with no shortage and some supply.
 ## building_logging_camp (resources)
 
 - `pmg_base_building_logging_camp`, by value: `pm_simple_forestry` (350) → `pm_saw_mills` (750) checks tools → `pm_electric_saw_mills` (1200) checks electricity, tools
-- `pmg_hardwood`: left alone, product choice (pm_hardwood makes hardwood).
+- `pmg_hardwood`: left alone, no method needs a technology, so it's a choice, not an upgrade.
 - `pmg_equipment`, ladder (later is better): `pm_no_equipment` → `pm_steam_donkey_building_logging_camp` checks coal, engines → `pm_chainsaws` checks engines, oil
 - `pmg_transportation_building_logging_camp`, ladder (later is better): `pm_road_carts` → `pm_rail_transport_building_logging_camp` checks transportation → `pm_log_carts` checks transportation
 
 ## building_maize_farm (farms)
 
 - `pmg_base_building_maize_farm`, by value: `pm_simple_farming` (150) → `pm_soil_enriching_farming` (200) checks fertilizer → `pm_fertilization` (350) checks fertilizer → `pm_chemical_fertilizer` (500) checks fertilizer
-- `pmg_secondary_building_maize_farm`: left alone, product choice (pm_citrus_orchards makes fruit).
+- `pmg_secondary_building_maize_farm`: left alone, no method needs a technology, so it's a choice, not an upgrade.
 - `pmg_harvesting_process_building_maize_farm`, ladder (later is better): `pm_tools_disabled` → `pm_tools` checks tools → `pm_steam_threshers` checks coal, tools → `pm_tractors` checks coal, engines → `pm_compression_ignition_tractors` checks engines, oil
 
 ## building_millet_farm (farms)
 
 - `pmg_base_building_millet_farm`, by value: `pm_simple_farming` (150) → `pm_soil_enriching_farming` (200) checks fertilizer → `pm_fertilization` (350) checks fertilizer → `pm_chemical_fertilizer` (500) checks fertilizer
-- `pmg_secondary_building_millet_farm`: left alone, product choice (pm_fig_orchards makes fruit).
+- `pmg_secondary_building_millet_farm`: left alone, no method needs a technology, so it's a choice, not an upgrade.
 - `pmg_harvesting_process_building_millet_farm`, ladder (later is better): `pm_tools_disabled` → `pm_tools` checks tools → `pm_steam_threshers` checks coal, tools → `pm_tractors` checks coal, engines → `pm_compression_ignition_tractors` checks engines, oil
 
 ## building_motor_industry (factories)
@@ -199,7 +199,7 @@ that must cost at most 10% above base, with no shortage and some supply.
 ## building_rice_farm (farms)
 
 - `pmg_base_building_rice_farm`, by value: `pm_simple_farming_building_rice_farm` (200) → `pm_herring_meal_farming_building_rice_farm` (200) checks fish → `pm_soil_enriching_farming_building_rice_farm` (200) checks fertilizer → `pm_fertilization_building_rice_farm` (400) checks fertilizer → `pm_chemical_fertilizer_building_rice_farm` (600) checks fertilizer
-- `pmg_secondary_building_rice_farm`: left alone, product choice (pm_fig_orchards_building_rice_farm makes fruit).
+- `pmg_secondary_building_rice_farm`: left alone, no method needs a technology, so it's a choice, not an upgrade.
 - `pmg_harvesting_process_building_rice_farm`, ladder (later is better): `pm_tools_disabled` → `pm_tools_building_rice_farm` checks tools → `pm_steam_threshers_building_rice_farm` checks coal, tools
 
 ## building_rubber_plantation (resources)
@@ -270,6 +270,12 @@ that must cost at most 10% above base, with no shortage and some supply.
 
 - `pmg_base_building_tooling_workshop`, by value: `pm_crude_tools` (350) → `pm_pig_iron` (750) checks iron → `pm_steel` (1350) checks steel → `pm_rubber_grips` (2250) checks rubber, steel
 - `pmg_automation_building_tooling_workshop`, ladder (later is better): `pm_automation_disabled` → `pm_watertube_boiler_building_tooling_workshop` checks coal → `pm_rotary_valve_engine_building_tooling_workshop` checks coal → `pm_assembly_lines_building_tooling_workshop` checks copper, electricity, oil
+
+## building_university (universities)
+
+- `pmg_base_building_university`, ladder (later is better): `pm_scholastic_education` → `pm_philosophy_department` checks paper → `pm_analytical_philosophy_department` checks paper
+- `pmg_university_academia`: left alone, no method needs a technology, so it's a choice, not an upgrade.
+- `pmg_principle_freedom_of_movement_3`: left alone, follows laws or ownership.
 
 ## building_vineyard (farms)
 

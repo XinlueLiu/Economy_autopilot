@@ -22,6 +22,7 @@ ea_monthly_pass = {
 		ea_log_money_reasons = yes
 	}
 	ea_build_construction = yes
+	ea_build_university = yes
 	ea_build_bureaucracy = yes
 }
 
@@ -170,4 +171,58 @@ ea_queue_construction = {
 	start_building_construction = building_construction_sector
 	set_variable = { name = ea_bcd_construction_sector_cs value = 1 days = 120 }
 	owner = { ea_log_cs_queued = yes }
+}
+
+# Universities: one level a month while paper is cheap and available, money is
+# fine, the queue is under the limit and research is below the literacy-based
+# limit (ea_research_room). Most populous incorporated states first; each
+# state waits four months. Part of auto-build. The government pays.
+ea_build_university = {
+	if = {
+		limit = {
+			NOT = { has_variable = ea_build_off }
+			ea_manage_universities = yes
+			ea_queue_ok = yes
+		}
+		if = {
+			limit = { ea_research_room = no }
+			ea_log_uni_enough = yes
+		}
+		else_if = {
+			limit = { ea_ok_paper = no }
+			ea_log_uni_paper = yes
+		}
+		else_if = {
+			limit = { ea_money_ok = no }
+			ea_log_uni_money = yes
+		}
+		else_if = {
+			limit = { any_scope_state = { ea_university_state = yes state_population > 2000000 } }
+			random_scope_state = {
+				limit = { ea_university_state = yes state_population > 2000000 }
+				ea_queue_university = yes
+			}
+		}
+		else_if = {
+			limit = { any_scope_state = { ea_university_state = yes state_population > 1000000 } }
+			random_scope_state = {
+				limit = { ea_university_state = yes state_population > 1000000 }
+				ea_queue_university = yes
+			}
+		}
+		else_if = {
+			limit = { any_scope_state = { ea_university_state = yes } }
+			random_scope_state = {
+				limit = { ea_university_state = yes }
+				ea_queue_university = yes
+			}
+		}
+	}
+}
+
+# State scope: queue one university level; the state waits 120 days.
+ea_queue_university = {
+	start_building_construction = building_university
+	set_variable = { name = ea_bcd_university_uni value = 1 days = 120 }
+	owner = { ea_log_uni_queued = yes }
 }

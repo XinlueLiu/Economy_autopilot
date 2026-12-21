@@ -51,6 +51,10 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(g.kind, "ladder")
         self.assertTrue(gen_mod.better(g, "pm_automated_bakery", "pm_manual_dough_processing"))
 
+    def test_choices_without_technology_are_left_alone(self):
+        self.assertEqual(group("building_university", "pmg_university_academia").kind, "skip")
+        self.assertEqual(group("building_university", "pmg_base_building_university").kind, "ladder")
+
     def test_product_choices_and_law_groups_are_left_alone(self):
         self.assertEqual(group("building_food_industry", "pmg_distillery").kind, "skip")
         self.assertEqual(group("building_logging_camp", "pmg_hardwood").kind, "skip")
@@ -72,7 +76,8 @@ class ManagedTest(unittest.TestCase):
         self.assertEqual(managed["building_railway"], "infrastructure")
         self.assertEqual(managed["building_government_administration"], "bureaucracy")
         self.assertEqual(managed["building_construction_sector"], "construction")
-        for never in ("building_barrack", "building_university",
+        self.assertEqual(managed["building_university"], "universities")
+        for never in ("building_barrack",
                       "building_trade_center", "building_eiffel_tower"):
             self.assertNotIn(never, managed)
 

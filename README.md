@@ -68,7 +68,7 @@ it (the window reopens so you see the new value).
 | Main window | Auto-build | on |
 | Main window | Bureaucracy top-up (行政力：自动补足) | on |
 | Main window | Also run for AI countries (applies to every country) | off |
-| Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants / construction sector | all managed |
+| Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants / construction sector / universities | all managed |
 | Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
 | Building speed, queue limit, who pays | Wait while the construction queue is over 13, 26 or 52 weeks | 26 |
 | Building speed, queue limit, who pays | Paid by the government or the investment pool | government |
@@ -82,8 +82,12 @@ of `tools/gen_mod.py` and run `py tools\gen_mod.py`.
 Auto-build also pauses while money is short: while you lose money each week,
 are taking loans, have gold reserves below a quarter of their limit, or are
 in default. Smart upgrades and the bureaucracy top-up keep running.
-Barracks, naval bases, universities, trade centers and monuments are never
-touched. The construction sector gets up to two new levels a month (government
+Barracks, naval bases, trade centers and monuments are never touched.
+Universities get one new level a month (government paid) while paper is
+available at most 10% above base, money is fine, the queue is under the
+limit and weekly research is below a limit set by literacy (under 50 below
+20% literacy, 100 below 40%, 200 below 60%, 400 above), most populous states
+first. The construction sector gets up to two new levels a month (government
 paid) while your construction queue has stayed longer than the limit for two
 monthly checks and money is fine (the debug log says which of these stopped
 it in a month it didn't build), and its methods (wooden, iron-frame,
@@ -179,7 +183,6 @@ running; paste the error search.
 
 These depend on game behaviour that the engine docs name but that I couldn't
 run here. Each shows up as an error.log line or as the mod not doing its job:
-
 1. **Hooking the monthly pulse.** The mod adds itself to
    `on_monthly_pulse_country` and `on_acquired_technology` with an
    `on_actions = { ... }` list, which the engine merges with the game's own.
@@ -208,14 +211,19 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    `taking_loans` and `scaled_gold_reserves` (gold as a share of its limit,
    0.25 = a quarter). If it never builds although your treasury looks
    healthy, the log line "auto-build paused" shows this check stopped it.
-10. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
+10. **University limit.** Victoria 3's research cap isn't readable from
+    script, so the literacy tiers above stand in for it, reading
+    `literacy_rate` as a fraction (0.2 = 20%) and `country_innovation` as
+    weekly research. If universities stop far too early or never stop, these
+    numbers are the ones to tune.
+11. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
    your balance (what the top bar shows) and also reacts to
    `approaching_bureaucracy_shortage`. If it builds while your balance is
    clearly positive, or never builds while it's negative, this is why.
-11. **The game changing a method itself** (for example a new law bans one).
+12. **The game changing a method itself** (for example a new law bans one).
    The mod then treats that group as changed by hand and leaves it; "Forget my
    manual method changes" resets this.
-12. **The debug log file.** `debug_log` lines may land in `game.log` or
+13. **The debug log file.** `debug_log` lines may land in `game.log` or
    `debug.log`, and may need the game started with `-debug_mode`; the search
    above looks in every log.
 

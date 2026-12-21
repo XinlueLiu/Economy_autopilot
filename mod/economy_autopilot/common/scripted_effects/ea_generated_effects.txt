@@ -8743,6 +8743,89 @@ ea_upgrade_tooling_workshop = {
 	}
 	set_variable = { name = ea_cd_tooling_workshop value = 1 days = 180 }
 }
+ea_revert_university = {
+	if = {
+		limit = {
+			NOT = { ea_hands_off_university_0 = yes }
+			has_variable = ea_r_university_0
+			var:ea_r_university_0 = 1
+			is_production_method_active = { building_type = building_university production_method = pm_philosophy_department }
+			OR = { ea_bad_paper = yes }
+		}
+		if = {
+			limit = { has_variable = ea_s_university_0 }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_university production_method = pm_scholastic_education } }
+				activate_production_method = { building_type = building_university production_method = pm_scholastic_education }
+				set_variable = { name = ea_r_university_0 value = 0 }
+			}
+			remove_variable = ea_s_university_0
+			set_variable = { name = ea_cd_university value = 1 days = 360 }
+			debug_log = "Economy Autopilot: stepped back pm_philosophy_department (building_university), an input ran short"
+		}
+		else = {
+			set_variable = { name = ea_s_university_0 value = 1 days = 75 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { ea_hands_off_university_0 = yes }
+			has_variable = ea_r_university_0
+			var:ea_r_university_0 = 2
+			is_production_method_active = { building_type = building_university production_method = pm_analytical_philosophy_department }
+			OR = { ea_bad_paper = yes }
+		}
+		if = {
+			limit = { has_variable = ea_s_university_0 }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_university production_method = pm_philosophy_department } NOT = { ea_bad_paper = yes } }
+				activate_production_method = { building_type = building_university production_method = pm_philosophy_department }
+				set_variable = { name = ea_r_university_0 value = 1 }
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_university production_method = pm_scholastic_education } }
+				activate_production_method = { building_type = building_university production_method = pm_scholastic_education }
+				set_variable = { name = ea_r_university_0 value = 0 }
+			}
+			remove_variable = ea_s_university_0
+			set_variable = { name = ea_cd_university value = 1 days = 360 }
+			debug_log = "Economy Autopilot: stepped back pm_analytical_philosophy_department (building_university), an input ran short"
+		}
+		else = {
+			set_variable = { name = ea_s_university_0 value = 1 days = 75 }
+		}
+	}
+}
+ea_upgrade_university = {
+	if = {
+		limit = { NOT = { ea_hands_off_university_0 = yes } }
+		if = {
+			limit = { is_production_method_active = { building_type = building_university production_method = pm_scholastic_education } }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_university production_method = pm_analytical_philosophy_department } ea_ok_paper = yes }
+				activate_production_method = { building_type = building_university production_method = pm_analytical_philosophy_department }
+				set_variable = { name = ea_r_university_0 value = 2 }
+				debug_log = "Economy Autopilot: building_university pm_scholastic_education -> pm_analytical_philosophy_department"
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_university production_method = pm_philosophy_department } ea_ok_paper = yes }
+				activate_production_method = { building_type = building_university production_method = pm_philosophy_department }
+				set_variable = { name = ea_r_university_0 value = 1 }
+				debug_log = "Economy Autopilot: building_university pm_scholastic_education -> pm_philosophy_department"
+			}
+		}
+		else_if = {
+			limit = { is_production_method_active = { building_type = building_university production_method = pm_philosophy_department } }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_university production_method = pm_analytical_philosophy_department } ea_ok_paper = yes }
+				activate_production_method = { building_type = building_university production_method = pm_analytical_philosophy_department }
+				set_variable = { name = ea_r_university_0 value = 2 }
+				debug_log = "Economy Autopilot: building_university pm_philosophy_department -> pm_analytical_philosophy_department"
+			}
+		}
+	}
+	set_variable = { name = ea_cd_university value = 1 days = 180 }
+}
 ea_revert_vineyard = {
 	if = {
 		limit = {
@@ -9473,6 +9556,7 @@ ea_revert_state = {
 	if = { limit = { has_building = building_textile_mill owner = { ea_manage_factories = yes } } ea_revert_textile_mill = yes }
 	if = { limit = { has_building = building_tobacco_plantation owner = { ea_manage_farms = yes } } ea_revert_tobacco_plantation = yes }
 	if = { limit = { has_building = building_tooling_workshop owner = { ea_manage_factories = yes } } ea_revert_tooling_workshop = yes }
+	if = { limit = { has_building = building_university owner = { ea_manage_universities = yes } } ea_revert_university = yes }
 	if = { limit = { has_building = building_vineyard owner = { ea_manage_farms = yes } } ea_revert_vineyard = yes }
 	if = { limit = { has_building = building_whaling_station owner = { ea_manage_resources = yes } } ea_revert_whaling_station = yes }
 	if = { limit = { has_building = building_wheat_farm owner = { ea_manage_farms = yes } } ea_revert_wheat_farm = yes }
@@ -9569,6 +9653,8 @@ ea_upgrade_pass = {
 	random_scope_state = { limit = { ea_can_upgrade_tobacco_plantation = yes } ea_upgrade_tobacco_plantation = yes }
 	random_scope_state = { limit = { ea_can_upgrade_tooling_workshop = yes } ea_upgrade_tooling_workshop = yes }
 	random_scope_state = { limit = { ea_can_upgrade_tooling_workshop = yes } ea_upgrade_tooling_workshop = yes }
+	random_scope_state = { limit = { ea_can_upgrade_university = yes } ea_upgrade_university = yes }
+	random_scope_state = { limit = { ea_can_upgrade_university = yes } ea_upgrade_university = yes }
 	random_scope_state = { limit = { ea_can_upgrade_vineyard = yes } ea_upgrade_vineyard = yes }
 	random_scope_state = { limit = { ea_can_upgrade_vineyard = yes } ea_upgrade_vineyard = yes }
 	random_scope_state = { limit = { ea_can_upgrade_whaling_station = yes } ea_upgrade_whaling_station = yes }
@@ -9614,6 +9700,18 @@ ea_log_cs_queued = {
 }
 ea_log_admin_queued = {
 	debug_log = "Economy Autopilot: queued government administration"
+}
+ea_log_uni_queued = {
+	debug_log = "Economy Autopilot: queued a university level"
+}
+ea_log_uni_enough = {
+	debug_log = "Economy Autopilot: universities: research is at the literacy-based limit, no new level"
+}
+ea_log_uni_paper = {
+	debug_log = "Economy Autopilot: universities: skipped, paper is short or expensive"
+}
+ea_log_uni_money = {
+	debug_log = "Economy Autopilot: universities: skipped for money"
 }
 ea_log_admin_no_state = {
 	debug_log = "Economy Autopilot: government administration: no state can take another level"

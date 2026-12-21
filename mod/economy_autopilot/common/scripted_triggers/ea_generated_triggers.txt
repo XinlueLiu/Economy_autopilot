@@ -3690,6 +3690,41 @@ ea_can_upgrade_tooling_workshop = {
 		}
 	}
 }
+ea_hands_off_university_0 = {
+	has_variable = ea_r_university_0
+	NOT = {
+		OR = {
+			AND = { var:ea_r_university_0 = 0 is_production_method_active = { building_type = building_university production_method = pm_scholastic_education } }
+			AND = { var:ea_r_university_0 = 1 is_production_method_active = { building_type = building_university production_method = pm_philosophy_department } }
+			AND = { var:ea_r_university_0 = 2 is_production_method_active = { building_type = building_university production_method = pm_analytical_philosophy_department } }
+		}
+	}
+}
+ea_can_upgrade_university = {
+	has_building = building_university
+	NOT = { has_variable = ea_cd_university }
+	owner = { ea_manage_universities = yes }
+	OR = {
+		AND = {
+			NOT = { ea_hands_off_university_0 = yes }
+			OR = {
+				AND = {
+					is_production_method_active = { building_type = building_university production_method = pm_scholastic_education }
+					OR = {
+						AND = { can_activate_production_method = { building_type = building_university production_method = pm_analytical_philosophy_department } ea_ok_paper = yes }
+						AND = { can_activate_production_method = { building_type = building_university production_method = pm_philosophy_department } ea_ok_paper = yes }
+					}
+				}
+				AND = {
+					is_production_method_active = { building_type = building_university production_method = pm_philosophy_department }
+					OR = {
+						AND = { can_activate_production_method = { building_type = building_university production_method = pm_analytical_philosophy_department } ea_ok_paper = yes }
+					}
+				}
+			}
+		}
+	}
+}
 ea_hands_off_vineyard_0 = {
 	has_variable = ea_r_vineyard_0
 	NOT = {

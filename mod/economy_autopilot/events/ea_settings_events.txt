@@ -119,6 +119,16 @@ ea_settings.2 = {
 	}
 	option = {
 		name = ea_settings.2.o10
+		trigger = { has_variable = ea_skip_universities }
+		hidden_effect = { remove_variable = ea_skip_universities trigger_event = { id = ea_settings.2 popup = yes } }
+	}
+	option = {
+		name = ea_settings.2.o11
+		trigger = { NOT = { has_variable = ea_skip_universities } }
+		hidden_effect = { set_variable = { name = ea_skip_universities value = 1 } trigger_event = { id = ea_settings.2 popup = yes } }
+	}
+	option = {
+		name = ea_settings.2.o12
 		default_option = yes
 		hidden_effect = { trigger_event = { id = ea_settings.1 popup = yes } }
 	}

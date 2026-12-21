@@ -15,6 +15,7 @@ ea_manage_resources = { NOT = { has_variable = ea_skip_resources } }
 ea_manage_infrastructure = { NOT = { has_variable = ea_skip_infrastructure } }
 ea_manage_bureaucracy = { NOT = { has_variable = ea_bureaucracy_off } }
 ea_manage_construction = { NOT = { has_variable = ea_skip_construction } }
+ea_manage_universities = { NOT = { has_variable = ea_skip_universities } }
 
 # Construction queue no longer than the limit (default 26 weeks).
 ea_queue_ok = {
@@ -124,4 +125,38 @@ ea_construction_state = {
 	is_incorporated = yes
 	NOT = { has_variable = ea_bcd_construction_sector_cs }
 	can_construct_building = building_construction_sector
+}
+
+# Research is below a limit that grows with literacy. Victoria 3 caps how much
+# research a country can use by its literacy, but 1.15 script can't read that
+# cap, so this approximates it: weekly innovation under 50 below 20% literacy,
+# 100 below 40%, 200 below 60%, 400 above.
+ea_research_room = {
+	OR = {
+		AND = {
+			literacy_rate < 0.2
+			country_innovation < 50
+		}
+		AND = {
+			literacy_rate >= 0.2
+			literacy_rate < 0.4
+			country_innovation < 100
+		}
+		AND = {
+			literacy_rate >= 0.4
+			literacy_rate < 0.6
+			country_innovation < 200
+		}
+		AND = {
+			literacy_rate >= 0.6
+			country_innovation < 400
+		}
+	}
+}
+
+# State scope: a state that can take one more university level.
+ea_university_state = {
+	is_incorporated = yes
+	NOT = { has_variable = ea_bcd_university_uni }
+	can_construct_building = building_university
 }
