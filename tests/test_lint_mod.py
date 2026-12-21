@@ -24,13 +24,14 @@ class RealModTest(unittest.TestCase):
 class CatchesTest(unittest.TestCase):
     """A tiny mod with one mistake at a time."""
 
-    def lint(self, effects="", triggers="", decisions="", on_actions="", loc=True, bom=True):
+    def lint(self, effects="", triggers="", decisions="", on_actions="", loc=True, bom=True, events=""):
         tmp = Path(tempfile.mkdtemp())
         files = {
             "common/scripted_effects/e.txt": effects,
             "common/scripted_triggers/t.txt": triggers,
             "common/decisions/d.txt": decisions,
             "common/on_actions/o.txt": on_actions,
+            "events/ev.txt": events,
         }
         for rel, text in files.items():
             path = tmp / rel
@@ -95,6 +96,16 @@ class CatchesTest(unittest.TestCase):
     def test_hooking_a_game_on_action_with_effect(self):
         self.assertCaught(self.lint(on_actions="on_monthly_pulse_country = { effect = { } }"), "hook with on_actions")
         self.assertCaught(self.lint(on_actions="on_monthly_pulse_country = { on_actions = { nope } }"), "unknown on_action")
+
+    def test_events(self):
+        good = ("namespace = my\nmy.1 = { type = country_event title = dec_a desc = dec_a_desc "
+                "option = { name = dec_a default_option = yes hidden_effect = { trigger_event = { id = my.1 popup = yes } } } }")
+        self.assertEqual(self.lint(events=good), [])
+        self.assertCaught(self.lint(events=good.replace("title", "headline")), "unknown event key headline")
+        self.assertCaught(self.lint(events=good.replace("id = my.1", "id = my.9")), "unknown event my.9")
+        self.assertCaught(self.lint(events=good.replace("name = dec_a", "name = nope")), "missing nope")
+        self.assertCaught(self.lint(events=good.replace("namespace = my", "namespace = other")), "not in a namespace")
+        self.assertCaught(self.lint(events=good.replace("country_event", "province_event")), "type must be")
 
     def test_missing_bom(self):
         self.assertCaught(self.lint(effects="e = { }", bom=False), "missing UTF-8 BOM")

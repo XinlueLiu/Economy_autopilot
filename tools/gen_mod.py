@@ -2,12 +2,13 @@
 
 Victoria 3's effects take building and production method keys literally, so
 the mod needs one branch per building type and method. This script writes
-those branches, plus the settings decisions and their text, so nothing is
+those branches, plus the settings decision, its window and their text, so nothing is
 typed by hand twice:
 
     mod/economy_autopilot/common/scripted_triggers/ea_generated_triggers.txt
     mod/economy_autopilot/common/scripted_effects/ea_generated_effects.txt
     mod/economy_autopilot/common/decisions/ea_settings_decisions.txt
+    mod/economy_autopilot/events/ea_settings_events.txt
     mod/economy_autopilot/localization/english/ea_generated_l_english.yml
     mod/economy_autopilot/localization/simp_chinese/ea_generated_l_simp_chinese.yml
     docs/upgrade_rules.md
@@ -584,199 +585,251 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
 
 
 # --------------------------------------------------------------------------
-# Settings decisions
+# Settings: one decision opens a window (an event) with a few menus.
+
+EVENTS_NS = "ea_settings"
+MAIN, BUILDINGS, CONSTRUCTION, ADVANCED = 1, 2, 3, 4
 
 
 @dataclass
-class Choice:
-    """One decision: shown when `shown` holds, sets the variables in `then`."""
+class Option:
+    """One line in a settings window. Shown only when every `shown` trigger holds."""
 
-    key: str
     shown: list[str]
-    then: list[str]
-    en: tuple[str, str]
-    zh: tuple[str, str]
-    is_global: bool = False
+    then: list[str]  # hidden effects
+    goto: int | None  # menu to open next; None closes the window
+    en: str
+    zh: str
+    default: bool = False
 
 
-def _toggle(name: str, var: str, default_on: bool, en: tuple, zh: tuple, is_global: bool = False) -> list[Choice]:
-    """Two decisions; the one shown says what taking it does."""
-    has = f"has_global_variable = {var}" if is_global else f"has_variable = {var}"
-    setv = f"set_global_variable = {{ name = {var} value = 1 }}" if is_global else f"set_variable = {{ name = {var} value = 1 }}"
-    remv = f"remove_global_variable = {var}" if is_global else f"remove_variable = {var}"
-    # var present means: off (for default-on settings) or on (for default-off).
-    turn_off_when, turn_on_when = (f"NOT = {{ {has} }}", has) if default_on else (has, f"NOT = {{ {has} }}")
-    off_effect, on_effect = (setv, remv) if default_on else (remv, setv)
+@dataclass
+class Menu:
+    number: int
+    title: tuple[str, str]
+    desc: tuple[str, str]
+    options: list[Option]
+
+    @property
+    def event(self) -> str:
+        return f"{EVENTS_NS}.{self.number}"
+
+
+def _flag(var: str, is_global: bool) -> tuple[str, str, str]:
+    """Trigger, set effect and remove effect for a yes/no variable."""
+    if is_global:
+        return (f"has_global_variable = {var}", f"set_global_variable = {{ name = {var} value = 1 }}",
+                f"remove_global_variable = {var}")
+    return f"has_variable = {var}", f"set_variable = {{ name = {var} value = 1 }}", f"remove_variable = {var}"
+
+
+def _switch(var: str, menu: int, when_set: tuple[str, str], when_unset: tuple[str, str],
+            is_global: bool = False) -> list[Option]:
+    """Two options for one yes/no setting; only the one matching the current value shows.
+
+    when_set / when_unset are the (English, Chinese) labels shown while the
+    variable is set / not set. Taking the option flips the variable.
+    """
+    has, setv, remv = _flag(var, is_global)
     return [
-        Choice(f"ea_dec_{name}_off", [turn_off_when], [off_effect], en[0], zh[0], is_global),
-        Choice(f"ea_dec_{name}_on", [turn_on_when], [on_effect], en[1], zh[1], is_global),
+        Option([has], [remv], menu, *when_set),
+        Option([f"NOT = {{ {has} }}"], [setv], menu, *when_unset),
     ]
 
 
-def _cycle(name: str, values: list[str], default: str, labels_en: dict, labels_zh: dict, what_en: str, what_zh: str) -> list[Choice]:
-    """Decisions that step a three-way setting to its next value."""
-    def has(v: str) -> str:
-        return "" if v == default else f"has_variable = ea_{name}_{v}"
-
-    def state(v: str) -> list[str]:
-        if v == default:
-            return [f"NOT = {{ has_variable = ea_{name}_{o} }}" for o in values if o != default]
-        return [has(v)]
-
+def _three_way(name: str, values: list[str], default: str, menu: int, en: dict[str, str], zh: dict[str, str]) -> list[Option]:
+    """Options for a three-value setting; the shown one steps to the next value."""
+    others = [v for v in values if v != default]
     out = []
     for i, v in enumerate(values):
         nxt = values[(i + 1) % len(values)]
-        then = [f"remove_variable = ea_{name}_{o}" for o in values if o != default]
+        shown = ([f"NOT = {{ has_variable = ea_{name}_{o} }}" for o in others] if v == default
+                 else [f"has_variable = ea_{name}_{v}"])
+        then = [f"remove_variable = ea_{name}_{o}" for o in others]
         if nxt != default:
             then.append(f"set_variable = {{ name = ea_{name}_{nxt} value = 1 }}")
-        out.append(
-            Choice(
-                f"ea_dec_{name}_{v}",
-                state(v),
-                then,
-                (
-                    f"Economy Autopilot: {what_en} {labels_en[v]}, change to {labels_en[nxt]}",
-                    f"{what_en.capitalize()} is now {labels_en[v]}. Take this to change it to {labels_en[nxt]}.",
-                ),
-                (
-                    f"经济自动驾驶：{what_zh}{labels_zh[v]}，改为{labels_zh[nxt]}",
-                    f"当前{what_zh}为{labels_zh[v]}。选择此项改为{labels_zh[nxt]}。",
-                ),
-            )
-        )
+        out.append(Option(shown, then, menu, en[v].format(next=en[nxt + "_short"]), zh[v].format(next=zh[nxt + "_short"])))
     return out
 
 
-def settings_choices() -> list[Choice]:
-    c: list[Choice] = []
-    c += _toggle(
-        "upgrades", "ea_upgrades_off", True,
-        (("Economy Autopilot: turn off smart upgrades",
-          "Smart upgrades are on: buildings move to better production methods where the inputs are available, and step back if an input runs short. Take this to stop."),
-         ("Economy Autopilot: turn on smart upgrades",
-          "Smart upgrades are off. Take this to let the mod move buildings to better production methods where the inputs are available.")),
-        (("经济自动驾驶：关闭智能升级", "智能升级已开启：在原料充足的州，建筑会切换到更好的生产方式；原料短缺时会退回。选择此项关闭。"),
-         ("经济自动驾驶：开启智能升级", "智能升级已关闭。选择此项后，在原料充足的州，建筑会切换到更好的生产方式。")),
+def settings_menus() -> list[Menu]:
+    back_en, back_zh = "Back", "返回"
+    main = Menu(
+        MAIN,
+        ("Economy Autopilot", "经济自动驾驶"),
+        ("Pick a line to change it. Each line shows how it is set now.\n\n"
+         "Smart upgrades move your buildings to better production methods where the inputs are available. "
+         "Auto-build adds building levels for goods your market is short of.",
+         "点击任意一行即可更改，每一行都显示当前的设置。\n\n"
+         "智能升级：在原料充足的州，把建筑切换到更好的生产方式。自动建造：为市场短缺的商品增建建筑等级。"),
+        _switch("ea_upgrades_off", MAIN,
+                ("Smart upgrades: OFF (turn on)", "智能升级：关闭（点击开启）"),
+                ("Smart upgrades: ON (turn off)", "智能升级：开启（点击关闭）"))
+        + _switch("ea_build_off", MAIN,
+                  ("Auto-build: OFF (turn on)", "自动建造：关闭（点击开启）"),
+                  ("Auto-build: ON (turn off)", "自动建造：开启（点击关闭）"))
+        + [
+            Option([], [], BUILDINGS, "Which buildings it manages...", "管理哪些建筑……"),
+            Option([], [], CONSTRUCTION, "Building speed, queue limit, who pays...", "建造速度、队列上限、出资方……"),
+            Option([], [], ADVANCED, "Advanced...", "高级设置……"),
+            Option([], [], None, "Done", "完成", default=True),
+        ],
     )
-    c += _toggle(
-        "build", "ea_build_off", True,
-        (("Economy Autopilot: turn off auto-build",
-          "Auto-build is on: each month the mod queues new building levels for goods your market is short of. Take this to stop."),
-         ("Economy Autopilot: turn on auto-build",
-          "Auto-build is off. Take this to let the mod queue new building levels for goods your market is short of.")),
-        (("经济自动驾驶：关闭自动建造", "自动建造已开启：每月为市场短缺的商品排队建造新的建筑等级。选择此项关闭。"),
-         ("经济自动驾驶：开启自动建造", "自动建造已关闭。选择此项后，每月为市场短缺的商品排队建造新的建筑等级。")),
+    cats = (
+        ("factories", "Factories", "工厂"),
+        ("farms", "Farms, plantations, ranches", "农场、种植园、牧场"),
+        ("resources", "Mines, logging, fishing, oil", "矿场、伐木场、渔场、油井"),
+        ("infrastructure", "Railways, ports, power plants", "铁路、港口、发电厂"),
     )
-    names = {
-        "factories": ("factories", "工厂"),
-        "farms": ("farms, plantations and ranches", "农场、种植园和牧场"),
-        "resources": ("mines, logging, fishing and oil", "矿场、伐木场、渔场和油井"),
-        "infrastructure": ("railways, ports and power plants", "铁路、港口和发电厂"),
+    building_options: list[Option] = []
+    for cat, en, zh in cats:
+        building_options += _switch(
+            f"ea_skip_{cat}", BUILDINGS,
+            (f"{en}: left to me (let the autopilot manage them)", f"{zh}：由我管理（点击交给自动驾驶）"),
+            (f"{en}: managed by the autopilot (leave them to me)", f"{zh}：由自动驾驶管理（点击交还给我）"),
+        )
+    buildings = Menu(
+        BUILDINGS,
+        ("Economy Autopilot: buildings", "经济自动驾驶：管理的建筑"),
+        ("Choose which kinds of building the autopilot may upgrade and build. "
+         "Barracks, naval bases, government buildings and monuments are never touched.",
+         "选择自动驾驶可以升级和建造哪些建筑。兵营、海军基地、政府建筑和奇观永远不会被改动。"),
+        building_options + [Option([], [], MAIN, back_en, back_zh, default=True)],
+    )
+    speed_en = {
+        "1": "Speed: up to 1 new level a month (change to {next})",
+        "3": "Speed: up to 3 new levels a month (change to {next})",
+        "6": "Speed: up to 6 new levels a month (change to {next})",
+        "1_short": "1", "3_short": "3", "6_short": "6",
     }
-    for cat, (en, zh) in names.items():
-        c += _toggle(
-            f"skip_{cat}", f"ea_skip_{cat}", True,
-            ((f"Economy Autopilot: stop managing {en}", f"The mod manages {en}. Take this to leave them to you."),
-             (f"Economy Autopilot: manage {en}", f"The mod leaves {en} to you. Take this to let it manage them.")),
-            ((f"经济自动驾驶：停止管理{zh}", f"本模组正在管理{zh}。选择此项交还给你。"),
-             (f"经济自动驾驶：管理{zh}", f"本模组不管理{zh}。选择此项让它接管。")),
-        )
-    c += _cycle(
-        "queue", ["13", "26", "52"], "26",
-        {"13": "13 weeks", "26": "26 weeks", "52": "52 weeks"},
-        {"13": "13周", "26": "26周", "52": "52周"},
-        "the construction queue limit is", "建造队列上限",
+    speed_zh = {
+        "1": "速度：每月最多新建1级（改为{next}级）",
+        "3": "速度：每月最多新建3级（改为{next}级）",
+        "6": "速度：每月最多新建6级（改为{next}级）",
+        "1_short": "1", "3_short": "3", "6_short": "6",
+    }
+    queue_en = {
+        "13": "Wait while the construction queue is over 13 weeks (change to {next})",
+        "26": "Wait while the construction queue is over 26 weeks (change to {next})",
+        "52": "Wait while the construction queue is over 52 weeks (change to {next})",
+        "13_short": "13", "26_short": "26", "52_short": "52",
+    }
+    queue_zh = {
+        "13": "建造队列超过13周时暂停（改为{next}周）",
+        "26": "建造队列超过26周时暂停（改为{next}周）",
+        "52": "建造队列超过52周时暂停（改为{next}周）",
+        "13_short": "13", "26_short": "26", "52_short": "52",
+    }
+    construction = Menu(
+        CONSTRUCTION,
+        ("Economy Autopilot: construction", "经济自动驾驶：建造"),
+        ("Auto-build adds levels only while your construction queue is shorter than the limit, "
+         "and never while you are in default or out of gold.",
+         "只有当建造队列短于上限时才会自动建造；处于违约或国库没有黄金储备时不会建造。"),
+        _three_way("rate", ["1", "3", "6"], "3", CONSTRUCTION, speed_en, speed_zh)
+        + _three_way("queue", ["13", "26", "52"], "26", CONSTRUCTION, queue_en, queue_zh)
+        + _switch("ea_fund_private", CONSTRUCTION,
+                  ("Paid by: investment pool (switch to the government)", "出资方：投资池（点击改为政府）"),
+                  ("Paid by: the government (switch to the investment pool)", "出资方：政府（点击改为投资池）"))
+        + [Option([], [], MAIN, back_en, back_zh, default=True)],
     )
-    c += _cycle(
-        "rate", ["1", "3", "6"], "3",
-        {"1": "1 level a month", "3": "3 levels a month", "6": "6 levels a month"},
-        {"1": "每月1级", "3": "每月3级", "6": "每月6级"},
-        "auto-build is limited to", "自动建造速度",
+    advanced = Menu(
+        ADVANCED,
+        ("Economy Autopilot: advanced", "经济自动驾驶：高级设置"),
+        ("When you change a production method by hand, the autopilot leaves that building's method alone "
+         "in that state unless you turn this protection off.",
+         "你手动更改过的生产方式，自动驾驶不会再动（除非你关闭这项保护）。"),
+        _switch("ea_protect_off", ADVANCED,
+                ("Methods I set by hand: the autopilot may change them (protect them)",
+                 "我手动设置的生产方式：自动驾驶可以修改（点击保护）"),
+                ("Methods I set by hand: protected (let the autopilot change them)",
+                 "我手动设置的生产方式：受保护（点击允许自动驾驶修改）"))
+        + [Option([], ["every_scope_state = { ea_clear_records = yes }"], ADVANCED,
+                  "Forget which methods I set by hand", "忘记我手动设置过哪些生产方式")]
+        + _switch("ea_verbose", ADVANCED,
+                  ("Write each change to the debug log: ON (turn off)", "把每次更改写入调试日志：开启（点击关闭）"),
+                  ("Write each change to the debug log: OFF (turn on)", "把每次更改写入调试日志：关闭（点击开启）"))
+        + _switch("ea_ai_on", ADVANCED,
+                  ("AI countries: the autopilot runs for them too (players only)",
+                   "AI国家：自动驾驶也为它们运行（点击改为只为玩家运行）"),
+                  ("AI countries: the autopilot does not run for them (run for them too)",
+                   "AI国家：自动驾驶不为它们运行（点击也为它们运行）"),
+                  is_global=True)
+        + [Option([], [], MAIN, back_en, back_zh, default=True)],
     )
-    c += _toggle(
-        "fund", "ea_fund_private", False,
-        (("Economy Autopilot: pay for auto-build from the government",
-          "Auto-build uses the investment pool. Take this to have the government pay instead."),
-         ("Economy Autopilot: pay for auto-build from the investment pool",
-          "Auto-build is paid by the government. Take this to use the investment pool instead.")),
-        (("经济自动驾驶：自动建造改由政府出资", "自动建造目前使用投资池。选择此项改由政府出资。"),
-         ("经济自动驾驶：自动建造改由投资池出资", "自动建造目前由政府出资。选择此项改用投资池。")),
-    )
-    c += _toggle(
-        "protect", "ea_protect_off", True,
-        (("Economy Autopilot: let it change methods I set by hand",
-          "The mod leaves a production method alone once you change it by hand. Take this to let it manage those too."),
-         ("Economy Autopilot: protect methods I set by hand",
-          "The mod also changes production methods you set by hand. Take this to make it leave them alone.")),
-        (("经济自动驾驶：允许修改我手动设置的生产方式", "你手动更改过的生产方式，本模组不会再动。选择此项让它也管理这些。"),
-         ("经济自动驾驶：保护我手动设置的生产方式", "本模组目前也会修改你手动设置的生产方式。选择此项让它不再修改。")),
-    )
-    c += _toggle(
-        "verbose", "ea_verbose", False,
-        (("Economy Autopilot: stop writing its log",
-          "Each change is written to the game's debug log. Take this to stop."),
-         ("Economy Autopilot: write each change to the debug log",
-          "Take this to write every switch and queued level to the game's debug log, for testing.")),
-        (("经济自动驾驶：停止写日志", "每次更改都会写入游戏的调试日志。选择此项停止。"),
-         ("经济自动驾驶：把每次更改写入调试日志", "选择此项后，每次切换和排队建造都会写入游戏的调试日志，便于测试。")),
-    )
-    c += _toggle(
-        "ai", "ea_ai_on", False,
-        (("Economy Autopilot: stop running for AI countries",
-          "The mod also runs for every AI country. Take this to run it for players only."),
-         ("Economy Autopilot: also run for AI countries",
-          "The mod runs for players only. Take this to run it for every AI country too, with the default settings.")),
-        (("经济自动驾驶：不再为AI国家运行", "本模组目前也为所有AI国家运行。选择此项只为玩家运行。"),
-         ("经济自动驾驶：也为AI国家运行", "本模组只为玩家运行。选择此项后也会以默认设置为所有AI国家运行。")),
-        is_global=True,
-    )
-    c.append(
-        Choice(
-            "ea_dec_release",
-            [],
-            ["every_scope_state = { ea_clear_records = yes }"],
-            ("Economy Autopilot: forget my manual method changes",
-             "The mod treats every production method as its own again, including ones you set by hand, and clears its waiting periods."),
-            ("经济自动驾驶：忘记我手动更改的生产方式",
-             "本模组将重新接管所有生产方式（包括你手动设置的），并清除等待期。"),
-        )
-    )
-    return c
+    return [main, buildings, construction, advanced]
 
 
-def write_decisions(choices: list[Choice]) -> str:
+DECISION = "ea_dec_settings"
+DECISION_TEXT = {
+    "english": ("Economy Autopilot settings", "Open the Economy Autopilot window to turn its parts on or off and choose what it manages."),
+    "simp_chinese": ("经济自动驾驶设置", "打开经济自动驾驶窗口，开关各项功能并选择它管理的内容。"),
+}
+
+
+def opt_key(menu: Menu, i: int) -> str:
+    return f"{menu.event}.o{i}"
+
+
+def write_decisions() -> str:
     s = Script()
-    for ch in choices:
-        s.open(ch.key)
-        s.open("is_shown")
-        s.line("is_player = yes")
-        for cond in ch.shown:
-            s.line(cond)
+    s.open(DECISION)
+    s.line("is_shown = { is_player = yes }")
+    s.line("possible = { always = yes }")
+    s.line(f"when_taken = {{ trigger_event = {{ id = {EVENTS_NS}.{MAIN} popup = yes }} }}")
+    s.line("ai_chance = { value = 0 }  # a script value in 1.15, not { base = N }")
+    s.close()
+    return HEADER + s.text()
+
+
+def write_events(menus: list[Menu]) -> str:
+    s = Script()
+    s.line(f"namespace = {EVENTS_NS}")
+    s.line()
+    for menu in menus:
+        s.open(menu.event)
+        s.line("type = country_event")
+        s.line(f"title = {menu.event}.t")
+        s.line(f"desc = {menu.event}.d")
+        s.line('icon = "gfx/interface/icons/event_icons/event_industry.dds"')
+        s.line("duration = 3")
+        for i, opt in enumerate(menu.options):
+            s.open("option")
+            s.line(f"name = {opt_key(menu, i)}")
+            if opt.default:
+                s.line("default_option = yes")
+            if opt.shown:
+                s.line("trigger = { " + " ".join(opt.shown) + " }")
+            hidden = list(opt.then)
+            if opt.goto is not None:
+                hidden.append(f"trigger_event = {{ id = {EVENTS_NS}.{opt.goto} popup = yes }}")
+            if hidden:  # hidden, so the option's tooltip shows only its label
+                s.line("hidden_effect = { " + " ".join(hidden) + " }")
+            s.close()
         s.close()
-        s.open("possible")
-        s.line("always = yes")
-        s.close()
-        s.open("when_taken")
-        for eff in ch.then:
-            s.line(eff)
-        s.close()
-        s.line("ai_chance = { value = 0 }")  # a script value in 1.15, not { base = N }
-        s.close()
+        s.line()
     return HEADER + s.text()
 
 
 def _yml_escape(text: str) -> str:
-    return text.replace('"', '\\"')
+    return text.replace('"', '\\"').replace("\n", "\\n")
 
 
-def write_loc(choices: list[Choice], lang: str) -> str:
-    head = "l_english:" if lang == "english" else "l_simp_chinese:"
-    lines = [BOM + head, " # Generated by tools/gen_mod.py. Do not edit by hand."]
-    for ch in choices:
-        name, desc = ch.en if lang == "english" else ch.zh
-        lines.append(f' {ch.key}: "{_yml_escape(name)}"')
-        lines.append(f' {ch.key}_desc: "{_yml_escape(desc)}"')
+def write_loc(menus: list[Menu], lang: str) -> str:
+    zh = lang == "simp_chinese"
+    lines = [BOM + LANG_HEADERS[lang], " # Generated by tools/gen_mod.py. Do not edit by hand."]
+    name, desc = DECISION_TEXT[lang]
+    lines.append(f' {DECISION}: "{_yml_escape(name)}"')
+    lines.append(f' {DECISION}_desc: "{_yml_escape(desc)}"')
+    for menu in menus:
+        lines.append(f' {menu.event}.t: "{_yml_escape(menu.title[zh])}"')
+        lines.append(f' {menu.event}.d: "{_yml_escape(menu.desc[zh])}"')
+        for i, opt in enumerate(menu.options):
+            lines.append(f' {opt_key(menu, i)}: "{_yml_escape(opt.zh if zh else opt.en)}"')
     return "\n".join(lines) + "\n"
+
+
+LANG_HEADERS = {"english": "l_english:", "simp_chinese": "l_simp_chinese:"}
 
 
 # --------------------------------------------------------------------------
@@ -831,13 +884,14 @@ def write_rules_doc(tables: dict, managed: dict[str, str], prods: dict[str, list
 def outputs(tables: dict) -> dict[Path, str]:
     managed = managed_buildings(tables)
     prods = producers(tables, managed)
-    choices = settings_choices()
+    menus = settings_menus()
     return {
         MOD / "common/scripted_triggers/ea_generated_triggers.txt": BOM + write_triggers(tables, managed, prods),
         MOD / "common/scripted_effects/ea_generated_effects.txt": BOM + write_effects(tables, managed, prods),
-        MOD / "common/decisions/ea_settings_decisions.txt": BOM + write_decisions(choices),
-        MOD / "localization/english/ea_generated_l_english.yml": write_loc(choices, "english"),
-        MOD / "localization/simp_chinese/ea_generated_l_simp_chinese.yml": write_loc(choices, "simp_chinese"),
+        MOD / "common/decisions/ea_settings_decisions.txt": BOM + write_decisions(),
+        MOD / "events/ea_settings_events.txt": BOM + write_events(menus),
+        MOD / "localization/english/ea_generated_l_english.yml": write_loc(menus, "english"),
+        MOD / "localization/simp_chinese/ea_generated_l_simp_chinese.yml": write_loc(menus, "simp_chinese"),
         ROOT / "docs/upgrade_rules.md": write_rules_doc(tables, managed, prods),
     }
 

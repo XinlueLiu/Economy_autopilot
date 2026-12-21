@@ -81,18 +81,35 @@ class ManagedTest(unittest.TestCase):
         self.assertNotIn("gold", prods)  # not traded
 
 
-class DecisionsTest(unittest.TestCase):
-    def test_every_toggle_has_two_sides_and_text(self):
-        choices = gen_mod.settings_choices()
-        keys = [c.key for c in choices]
-        self.assertEqual(len(keys), len(set(keys)))
-        for c in choices:
-            self.assertTrue(all(c.en) and all(c.zh), c.key)
+class SettingsWindowTest(unittest.TestCase):
+    def setUp(self):
+        self.menus = gen_mod.settings_menus()
+
+    def test_one_decision_opens_the_main_menu(self):
+        text = gen_mod.write_decisions()
+        self.assertEqual(text.count(" = {\n"), 1)
+        self.assertIn("trigger_event = { id = ea_settings.1 popup = yes }", text)
+
+    def test_every_menu_has_a_default_and_reachable_targets(self):
+        numbers = {m.number for m in self.menus}
+        for m in self.menus:
+            self.assertEqual(sum(o.default for o in m.options), 1, m.event)
+            for o in m.options:
+                self.assertTrue(o.goto is None or o.goto in numbers)
+                self.assertTrue(o.en and o.zh)
+
+    def test_switches_show_exactly_one_side(self):
+        for m in self.menus:
+            for o in m.options:
+                for cond in o.shown:
+                    negated = cond[len("NOT = { "):-2] if cond.startswith("NOT = {") else f"NOT = {{ {cond} }}"
+                    self.assertTrue(any(negated in other.shown for other in m.options), (m.event, cond))
 
     def test_ai_setting_is_global_and_off_by_default(self):
-        on = next(c for c in gen_mod.settings_choices() if c.key == "ea_dec_ai_on")
-        self.assertIn("NOT = { has_global_variable = ea_ai_on }", on.shown)
-        self.assertIn("set_global_variable = { name = ea_ai_on value = 1 }", on.then)
+        advanced = next(m for m in self.menus if m.number == gen_mod.ADVANCED)
+        turn_on = next(o for o in advanced.options if "NOT = { has_global_variable = ea_ai_on }" in o.shown)
+        self.assertIn("set_global_variable = { name = ea_ai_on value = 1 }", turn_on.then)
+        self.assertIn("run for them too", turn_on.en)
 
 
 if __name__ == "__main__":

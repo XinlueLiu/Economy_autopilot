@@ -40,6 +40,7 @@ PARAM_BLOCKS = {
     "activate_production_method": {"building_type", "production_method"},
     "is_production_method_active": {"building_type", "production_method"},
     "can_activate_production_method": {"building_type", "production_method"},
+    "trigger_event": {"id", "days", "weeks", "months", "years", "popup"},
 }
 # Keys whose value must be a building, method or good key.
 BUILDING_VALUE = {
@@ -58,6 +59,18 @@ ON_ACTION_LISTS = {"on_actions", "events", "random_events", "first_valid", "rand
 DECISION_KEYS = {"is_shown": "trigger", "possible": "trigger", "when_taken": "effect"}
 # ai_chance is a script value (1.15 rejects `base`, the CK3-style key).
 AI_CHANCE_KEYS = {"value", "add", "subtract", "multiply", "divide", "min", "max"}
+# Event fields Victoria 3 accepts (from vic3-tiger's event validator).
+EVENT_TYPES = {"country_event", "state_event", "character_event"}
+EVENT_KEYS = {
+    "type", "category", "is_popup", "orphan", "hidden", "dlc", "trigger", "weight_multiplier", "immediate",
+    "event_image", "gui_window", "on_created_soundeffect", "on_opened_soundeffect", "icon", "duration",
+    "cancellation_trigger", "title", "desc", "flavor", "cooldown", "placement", "minor_left_icon",
+    "minor_right_icon", "left_icon", "right_icon", "center_icon", "option", "after",
+}
+EVENT_BLOCKS = {"trigger": "trigger", "cancellation_trigger": "trigger", "immediate": "effect", "after": "effect"}
+EVENT_LOC = {"title", "desc", "flavor"}
+OPTION_TRIGGERS = {"trigger", "show_as_unavailable"}
+OPTION_FLAGS = {"default_option", "highlighted_option", "fallback"}
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 
 
@@ -75,6 +88,8 @@ class Linter:
         self.mod_triggers: dict[str, list] = {}
         self.mod_on_actions: dict[str, list] = {}
         self.decisions: dict[str, list] = {}
+        self.events: dict[str, tuple] = {}
+        self.loc_needed: set[str] = set()
         self.methods_of = {
             b: {m for g in info["production_method_groups"] for m in tables["production_method_groups"][g]["production_methods"]}
             for b, info in tables["buildings"].items()
@@ -112,6 +127,17 @@ class Linter:
         for path in sorted((self.mod / "common" / "on_actions").glob("*.txt")):
             for key, value in self._read(path):
                 self.mod_on_actions.setdefault(key, []).append((path, value))
+        for path in sorted((self.mod / "events").glob("*.txt")):
+            namespaces = []
+            for key, value in self._read(path):
+                if key == "namespace":
+                    namespaces.append(value)
+                    continue
+                if not any(key.startswith(f"{ns}.") for ns in namespaces):
+                    self.problem(f"{self.rel(path)}: event {key} is not in a namespace declared above it")
+                if key in self.events:
+                    self.problem(f"{self.rel(path)}: event {key} defined twice")
+                self.events[key] = (path, value)
 
     # ----------------------------------------------------------------- check
 
@@ -132,7 +158,11 @@ class Linter:
                 self.on_action(name, body)
         for name, (path, body) in self.decisions.items():
             self.where = f"{self.rel(path)}: {name}"
+            self.loc_needed |= {name, f"{name}_desc"}
             self.decision(body)
+        for name, (path, body) in self.events.items():
+            self.where = f"{self.rel(path)}: {name}"
+            self.event(body)
         self.localization()
         return self.problems
 
@@ -167,6 +197,53 @@ class Linter:
                         self.problem(f"{self.where}: unknown ai_chance key {k}")
             else:
                 self.problem(f"{self.where}: unknown decision key {key}")
+
+    def event(self, body) -> None:
+        if not isinstance(body, list):
+            self.problem(f"{self.where}: expected a block")
+            return
+        fields = dict(body)
+        if fields.get("type") not in EVENT_TYPES:
+            self.problem(f"{self.where}: type must be one of {sorted(EVENT_TYPES)}")
+        if fields.get("hidden") != "yes" and "option" not in fields:
+            self.problem(f"{self.where}: a visible event needs an option")
+        for key, value in body:
+            if key not in EVENT_KEYS:
+                self.problem(f"{self.where}: unknown event key {key}")
+            elif key in EVENT_BLOCKS:
+                self.block(value, EVENT_BLOCKS[key])
+            elif key in EVENT_LOC and isinstance(value, str):
+                self.loc_needed.add(value)
+            elif key == "option":
+                self.option(value)
+
+    def option(self, body) -> None:
+        if not isinstance(body, list):
+            self.problem(f"{self.where}: option should be a block")
+            return
+        if not any(k == "name" for k, _ in body):
+            self.problem(f"{self.where}: option without name")
+        for key, value in body:
+            if key == "name":
+                if isinstance(value, str):
+                    self.loc_needed.add(value)
+                else:
+                    text = dict(value).get("text")
+                    if not text:
+                        self.problem(f"{self.where}: option name block needs text")
+                    else:
+                        self.loc_needed.add(text)
+            elif key in OPTION_TRIGGERS:
+                self.block(value, "trigger")
+            elif key in OPTION_FLAGS:
+                if value not in ("yes", "no"):
+                    self.problem(f"{self.where}: {key} should be yes or no")
+            elif key == "ai_chance":
+                for k, _ in value if isinstance(value, list) else []:
+                    if k not in AI_CHANCE_KEYS:
+                        self.problem(f"{self.where}: unknown ai_chance key {k}")
+            else:
+                self.entry(key, value, "effect")
 
     def block(self, body, ctx: str) -> None:
         if not isinstance(body, list):
@@ -253,6 +330,8 @@ class Linter:
             if k not in allowed:
                 self.problem(f"{self.where}: {key} has unknown parameter {k}")
             self.value(k, v)
+        if key == "trigger_event" and pairs.get("id") not in self.events:
+            self.problem(f"{self.where}: trigger_event of unknown event {pairs.get('id')}")
         b, m = pairs.get("building_type"), pairs.get("production_method")
         if b and m and b in self.methods_of and m not in self.methods_of[b]:
             self.problem(f"{self.where}: {m} is not a method of {b}")
@@ -282,10 +361,8 @@ class Linter:
                         keys.add(m.group(1))
                     elif line.strip() and not line.strip().startswith("#"):
                         self.problem(f"{self.rel(path)}: can't read line {line!r}")
-            for name in self.decisions:
-                for k in (name, f"{name}_desc"):
-                    if k not in keys:
-                        self.problem(f"localization/{lang}: missing {k}")
+            for k in sorted(self.loc_needed - keys):
+                self.problem(f"localization/{lang}: missing {k}")
 
 
 def main() -> int:

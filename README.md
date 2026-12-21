@@ -54,21 +54,23 @@ that can only be confirmed in game; see [What to check in game](#what-to-check-i
 
 ## Settings
 
-Open the Decisions panel. Each setting is one decision whose name says what
-taking it does; taking it flips the setting and the other side appears.
+Open the Decisions panel and take **Economy Autopilot settings**. A window
+opens; every line shows how a setting is now and clicking it changes it (the
+window reopens so you see the new value). Rarely used settings sit behind
+three sub-menus.
 
-| Setting | Default |
-|---|---|
-| Smart upgrades | on |
-| Auto-build | on |
-| Manage factories / farms, plantations and ranches / mines, logging, fishing and oil / railways, ports and power plants | all on |
-| Construction queue limit (13, 26 or 52 weeks): auto-build waits while your queue is longer | 26 weeks |
-| Auto-build speed (1, 3 or 6 levels a month) | 3 |
-| Who pays for auto-build: government or investment pool | government |
-| Protect methods I set by hand | on |
-| Write each change to the debug log | off |
-| Also run for AI countries (applies to every country) | off |
-| Forget my manual method changes | (one-off action) |
+| Where | Setting | Default |
+|---|---|---|
+| Main window | Smart upgrades | on |
+| Main window | Auto-build | on |
+| Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants | all managed |
+| Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
+| Building speed, queue limit, who pays | Wait while the construction queue is over 13, 26 or 52 weeks | 26 |
+| Building speed, queue limit, who pays | Paid by the government or the investment pool | government |
+| Advanced | Methods I set by hand are protected | on |
+| Advanced | Forget which methods I set by hand | (one-off) |
+| Advanced | Write each change to the debug log | off |
+| Advanced | Also run for AI countries (applies to every country) | off |
 
 Auto-build also waits while you are in default or have no gold reserves.
 Barracks, naval bases, government buildings, universities, the construction
@@ -109,8 +111,9 @@ manual method changes").
 
 1. Start a new game with only this mod (any country; Great Britain 1836 has a
    lot to upgrade). It also works on an existing save.
-2. Open Decisions: you should see the Economy Autopilot decisions, in Chinese
-   if your game is in Chinese. Take "write each change to the debug log".
+2. Open Decisions: you should see one decision, Economy Autopilot settings
+   (in Chinese if your game is in Chinese). Take it, open Advanced and turn on
+   "write each change to the debug log". Click Back and Done.
 3. Unpause and let three months pass.
 4. Check: the construction queue gains up to 3 levels a month from the mod
    and stops adding while it is longer than 26 weeks; farms move to tools,
@@ -118,7 +121,8 @@ manual method changes").
    cheap.
 5. Change one building's method by hand, wait two months: the mod should
    leave it.
-6. Take "turn off auto-build": no new levels should appear the next month.
+6. In the settings window, turn auto-build off: no new levels should appear
+   the next month.
 7. Save, load the save, and check the settings stayed.
 8. Read the logs (below) and paste anything that mentions the mod.
 
@@ -161,25 +165,30 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    `on_actions = { ... }` list, which the engine merges with the game's own.
    If nothing ever happens and error.log mentions `ea_on_monthly_pulse`, this
    is the cause.
-2. **Decision file keys.** Confirmed in the first test: 1.15 takes `ai_chance`
+2. **The settings window.** It is an event opened with
+   `trigger_event = { id = ... popup = yes }`. If taking the decision shows
+   nothing, or the window opens only as a notification, that's the part to
+   fix; error.log would also name a missing icon file if
+   `event_icons/event_industry.dds` isn't in 1.15.
+3. **Decision file keys.** Confirmed in the first test: 1.15 takes `ai_chance`
    as a script value (`{ value = 0 }`), not `{ base = 0 }`. `is_shown`,
    `possible` and `when_taken` match the vic3-tiger linter's decision rules.
-3. **Timed variables.** Waiting periods use `set_variable` with `days = N`.
-4. **Price rule.** `market_goods_pricier` is read as "fraction above base
+4. **Timed variables.** Waiting periods use `set_variable` with `days = N`.
+5. **Price rule.** `market_goods_pricier` is read as "fraction above base
    price" (0.25 = 25% above). If upgrades never happen, or happen everywhere,
    this is the first thing to check.
-5. **Production method triggers in state scope.** `is_production_method_active`
+6. **Production method triggers in state scope.** `is_production_method_active`
    and `can_activate_production_method` take `building_type` and
    `production_method` in state scope.
-6. **Who may build.** Whether `start_building_construction` respects your
+7. **Who may build.** Whether `start_building_construction` respects your
    laws and treasury by itself, and which methods a newly built building
    starts with (the upgrade step improves them afterwards).
-7. **Buildings owned by foreign companies or investors.** Whether
+8. **Buildings owned by foreign companies or investors.** Whether
    `activate_production_method` changes them like your own.
-8. **The game changing a method itself** (for example a new law bans one).
+9. **The game changing a method itself** (for example a new law bans one).
    The mod then treats that group as changed by hand and leaves it; "Forget my
    manual method changes" resets this.
-9. **The debug log file.** `debug_log` lines may land in `game.log` or
+10. **The debug log file.** `debug_log` lines may land in `game.log` or
    `debug.log`, and may need the game started with `-debug_mode`; the search
    above looks in every log.
 
@@ -188,14 +197,15 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
 - `tools/gen_tables.py` builds `data/tables.json` and `data/script_names.json`
   from the game's files (see [docs/design.md](docs/design.md)). Standard
   library only. Paradox's own files are never committed.
-- `tools/gen_mod.py` writes the per-building script, the settings decisions,
-  their English and Chinese text and `docs/upgrade_rules.md` from
+- `tools/gen_mod.py` writes the per-building script, the settings decision
+  and window, their English and Chinese text and `docs/upgrade_rules.md` from
   `data/tables.json`. Run it after changing the tables or the rules; the
   constants at its top hold the thresholds.
 - `tools/lint_mod.py` checks every effect, trigger, on_action and scope link
   against `data/script_names.json` (effects only in effect blocks, triggers
   only in trigger blocks), every building, method and good against
-  `data/tables.json`, method/building pairs, UTF-8 BOMs and that every
-  decision has text in both languages.
+  `data/tables.json`, method/building pairs, decision and event fields (as
+  vic3-tiger accepts them), event ids, UTF-8 BOMs and that every decision,
+  event title and option has text in both languages.
 - Tests: `python3 -m unittest discover -s tests` (includes the lint and a
   check that the generated files are up to date).
