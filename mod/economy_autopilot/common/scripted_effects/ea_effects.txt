@@ -20,6 +20,7 @@ ea_monthly_pass = {
 		limit = { NOT = { has_variable = ea_build_off } }
 		ea_log_money_pause = yes
 	}
+	ea_build_construction = yes
 	set_variable = { name = ea_admin_built value = 0 }
 	ea_build_bureaucracy = yes
 	ea_build_bureaucracy = yes
@@ -71,4 +72,53 @@ ea_queue_admin = {
 	start_building_construction = building_government_administration
 	set_variable = { name = ea_bcd_government_administration_admin value = 1 days = 120 }
 	owner = { change_variable = { name = ea_admin_built add = 1 } }
+}
+
+# Construction sector: one level a month while the construction queue has
+# been longer than the limit on two monthly checks in a row and money is fine.
+# Part of auto-build, so its switch and the building-kind switch both apply.
+# The government pays.
+ea_build_construction = {
+	if = {
+		limit = { ea_queue_ok = yes }
+		remove_variable = ea_queue_long
+	}
+	else = {
+		if = {
+			limit = {
+				has_variable = ea_queue_long
+				NOT = { has_variable = ea_build_off }
+				ea_manage_construction = yes
+				ea_money_ok = yes
+			}
+			if = {
+				limit = { any_scope_state = { ea_construction_state = yes state_population > 2000000 } }
+				random_scope_state = {
+					limit = { ea_construction_state = yes state_population > 2000000 }
+					ea_queue_construction = yes
+				}
+			}
+			else_if = {
+				limit = { any_scope_state = { ea_construction_state = yes state_population > 1000000 } }
+				random_scope_state = {
+					limit = { ea_construction_state = yes state_population > 1000000 }
+					ea_queue_construction = yes
+				}
+			}
+			else_if = {
+				limit = { any_scope_state = { ea_construction_state = yes } }
+				random_scope_state = {
+					limit = { ea_construction_state = yes }
+					ea_queue_construction = yes
+				}
+			}
+		}
+		set_variable = { name = ea_queue_long value = 1 days = 45 }
+	}
+}
+
+# State scope: queue one construction sector level; the state waits 120 days.
+ea_queue_construction = {
+	start_building_construction = building_construction_sector
+	set_variable = { name = ea_bcd_construction_sector_cs value = 1 days = 120 }
 }

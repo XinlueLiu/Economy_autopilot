@@ -67,7 +67,7 @@ it (the window reopens so you see the new value).
 | Main window | Auto-build | on |
 | Main window | Bureaucracy top-up (行政力：自动补足) | on |
 | Main window | Also run for AI countries (applies to every country) | off |
-| Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants | all managed |
+| Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants / construction sector | all managed |
 | Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
 | Building speed, queue limit, who pays | Wait while the construction queue is over 13, 26 or 52 weeks | 26 |
 | Building speed, queue limit, who pays | Paid by the government or the investment pool | government |
@@ -81,8 +81,11 @@ of `tools/gen_mod.py` and run `py tools\gen_mod.py`.
 Auto-build also pauses while money is short: while you lose money each week,
 are taking loans, have gold reserves below a quarter of their limit, or are
 in default. Smart upgrades and the bureaucracy top-up keep running.
-Barracks, naval bases, universities, the construction sector, trade centers
-and monuments are never touched. Government administration is built only by
+Barracks, naval bases, universities, trade centers and monuments are never
+touched. The construction sector gets one new level a month (government
+paid) while your construction queue has stayed longer than the limit for two
+monthly checks and money is fine, and its methods (wooden, iron-frame,
+steel-frame, arc-welded) are upgraded like any other building. Government administration is built only by
 the bureaucracy top-up (always paid by the government), and its paperwork
 methods (filing cabinets, switchboards) are upgraded like any other building
 when paper is available. Arms, munitions and

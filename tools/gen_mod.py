@@ -66,6 +66,9 @@ EXTRA_INFRASTRUCTURE = ("building_railway", "building_port")
 # Government administration has its own switch (bureaucracy top-up); smart
 # upgrades manage its paperwork methods, and ea_build_bureaucracy builds it.
 BUREAUCRACY_BUILDING = "building_government_administration"
+# The construction sector has its own category; ea_build_construction adds
+# levels while the construction queue stays long.
+CONSTRUCTION_BUILDING = "building_construction_sector"
 
 # Local goods are priced per state; build their producers state by state.
 LOCAL_BUILD_GOODS = ("transportation", "electricity")
@@ -101,6 +104,8 @@ def category_of(building: str, tables: dict) -> str | None:
         return "infrastructure"
     if building == BUREAUCRACY_BUILDING:
         return "bureaucracy"
+    if building == CONSTRUCTION_BUILDING:
+        return "construction"
     chain = []
     group = info["building_group"]
     while group:
@@ -719,6 +724,7 @@ def settings_menus() -> list[Menu]:
         ("farms", "Farms, plantations, ranches", "农场、种植园、牧场"),
         ("resources", "Mines, logging, fishing, oil", "矿场、伐木场、渔场、油井"),
         ("infrastructure", "Railways, ports, power plants", "铁路、港口、发电厂"),
+        ("construction", "Construction sector", "建造部门"),
     )
     building_options: list[Option] = []
     for cat, en, zh in cats:
@@ -730,9 +736,11 @@ def settings_menus() -> list[Menu]:
     buildings = Menu(
         BUILDINGS,
         ("Economy Autopilot: buildings", "经济托管：管理的建筑"),
-        ("Choose which kinds of building the autopilot may upgrade and build. "
-         "Barracks, naval bases, government buildings and monuments are never touched.",
-         "选择经济托管可以升级和建造哪些建筑。兵营、海军基地、政府建筑和奇观永远不会被改动。"),
+        ("Choose which kinds of building the autopilot may upgrade and build. The construction sector "
+         "gets new levels while your construction queue stays longer than the limit. "
+         "Barracks, naval bases, universities and monuments are never touched.",
+         "选择经济托管可以升级和建造哪些建筑。建造队列持续超过上限时，会增建建造部门。"
+         "兵营、海军基地、大学和奇观永远不会被改动。"),
         building_options + [Option([], [], MAIN, back_en, back_zh, default=True)],
     )
     speed_en = {

@@ -71,8 +71,9 @@ class ManagedTest(unittest.TestCase):
         self.assertEqual(managed["building_iron_mine"], "resources")
         self.assertEqual(managed["building_railway"], "infrastructure")
         self.assertEqual(managed["building_government_administration"], "bureaucracy")
+        self.assertEqual(managed["building_construction_sector"], "construction")
         for never in ("building_barrack", "building_university",
-                      "building_construction_sector", "building_trade_center", "building_eiffel_tower"):
+                      "building_trade_center", "building_eiffel_tower"):
             self.assertNotIn(never, managed)
 
     def test_producers(self):

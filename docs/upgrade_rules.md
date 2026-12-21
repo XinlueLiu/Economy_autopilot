@@ -49,6 +49,10 @@ that must cost at most 10% above base, with no shortage and some supply.
 - `pmg_coffee_exploitation`: left alone, follows laws or ownership.
 - `pmg_train_automation_building_coffee_plantation`, ladder (later is better): `pm_road_carts` → `pm_steam_rail_transport` checks transportation
 
+## building_construction_sector (construction)
+
+- `pmg_base_building_construction_sector`, ladder (later is better): `pm_wooden_buildings` → `pm_iron_frame_buildings` checks iron, tools → `pm_steel_frame_buildings` checks explosives, glass, steel, tools → `pm_arc_welded_buildings` checks copper, electricity, explosives, glass, steel, tools
+
 ## building_copper_mine (resources)
 
 - `pmg_mining_equipment_building_copper_mine`, by value: `pm_picks_and_shovels_building_copper_mine` (350) → `pm_atmospheric_engine_pump_building_copper_mine` (650) checks coal, tools → `pm_condensing_engine_pump_building_copper_mine` (1100) checks coal, tools → `pm_diesel_pump_building_copper_mine` (1750) checks oil, tools

@@ -980,6 +980,50 @@ ea_can_upgrade_coffee_plantation = {
 		}
 	}
 }
+ea_hands_off_construction_sector_0 = {
+	has_variable = ea_r_construction_sector_0
+	NOT = {
+		OR = {
+			AND = { var:ea_r_construction_sector_0 = 0 is_production_method_active = { building_type = building_construction_sector production_method = pm_wooden_buildings } }
+			AND = { var:ea_r_construction_sector_0 = 1 is_production_method_active = { building_type = building_construction_sector production_method = pm_iron_frame_buildings } }
+			AND = { var:ea_r_construction_sector_0 = 2 is_production_method_active = { building_type = building_construction_sector production_method = pm_steel_frame_buildings } }
+			AND = { var:ea_r_construction_sector_0 = 3 is_production_method_active = { building_type = building_construction_sector production_method = pm_arc_welded_buildings } }
+		}
+	}
+}
+ea_can_upgrade_construction_sector = {
+	has_building = building_construction_sector
+	NOT = { has_variable = ea_cd_construction_sector }
+	owner = { ea_manage_construction = yes }
+	OR = {
+		AND = {
+			NOT = { ea_hands_off_construction_sector_0 = yes }
+			OR = {
+				AND = {
+					is_production_method_active = { building_type = building_construction_sector production_method = pm_wooden_buildings }
+					OR = {
+						AND = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings } ea_ok_copper = yes ea_ok_electricity = yes ea_ok_explosives = yes ea_ok_glass = yes ea_ok_steel = yes ea_ok_tools = yes }
+						AND = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_steel_frame_buildings } ea_ok_explosives = yes ea_ok_glass = yes ea_ok_steel = yes ea_ok_tools = yes }
+						AND = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_iron_frame_buildings } ea_ok_iron = yes ea_ok_tools = yes }
+					}
+				}
+				AND = {
+					is_production_method_active = { building_type = building_construction_sector production_method = pm_iron_frame_buildings }
+					OR = {
+						AND = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings } ea_ok_copper = yes ea_ok_electricity = yes ea_ok_explosives = yes ea_ok_glass = yes ea_ok_steel = yes ea_ok_tools = yes }
+						AND = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_steel_frame_buildings } ea_ok_explosives = yes ea_ok_glass = yes ea_ok_steel = yes ea_ok_tools = yes }
+					}
+				}
+				AND = {
+					is_production_method_active = { building_type = building_construction_sector production_method = pm_steel_frame_buildings }
+					OR = {
+						AND = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings } ea_ok_copper = yes ea_ok_electricity = yes ea_ok_explosives = yes ea_ok_tools = yes }
+					}
+				}
+			}
+		}
+	}
+}
 ea_hands_off_copper_mine_0 = {
 	has_variable = ea_r_copper_mine_0
 	NOT = {

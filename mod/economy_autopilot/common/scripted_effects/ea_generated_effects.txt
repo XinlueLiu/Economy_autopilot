@@ -1231,6 +1231,143 @@ ea_upgrade_coffee_plantation = {
 	}
 	set_variable = { name = ea_cd_coffee_plantation value = 1 days = 180 }
 }
+ea_revert_construction_sector = {
+	if = {
+		limit = {
+			NOT = { ea_hands_off_construction_sector_0 = yes }
+			has_variable = ea_r_construction_sector_0
+			var:ea_r_construction_sector_0 = 1
+			is_production_method_active = { building_type = building_construction_sector production_method = pm_iron_frame_buildings }
+			OR = { ea_bad_iron = yes ea_bad_tools = yes }
+		}
+		if = {
+			limit = { has_variable = ea_s_construction_sector_0 }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_wooden_buildings } }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_wooden_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 0 }
+			}
+			remove_variable = ea_s_construction_sector_0
+			set_variable = { name = ea_cd_construction_sector value = 1 days = 360 }
+			debug_log = "Economy Autopilot: stepped back pm_iron_frame_buildings (building_construction_sector), an input ran short"
+		}
+		else = {
+			set_variable = { name = ea_s_construction_sector_0 value = 1 days = 75 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { ea_hands_off_construction_sector_0 = yes }
+			has_variable = ea_r_construction_sector_0
+			var:ea_r_construction_sector_0 = 2
+			is_production_method_active = { building_type = building_construction_sector production_method = pm_steel_frame_buildings }
+			OR = { ea_bad_explosives = yes ea_bad_glass = yes ea_bad_steel = yes ea_bad_tools = yes }
+		}
+		if = {
+			limit = { has_variable = ea_s_construction_sector_0 }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_iron_frame_buildings } NOT = { ea_bad_iron = yes } NOT = { ea_bad_tools = yes } }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_iron_frame_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 1 }
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_wooden_buildings } }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_wooden_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 0 }
+			}
+			remove_variable = ea_s_construction_sector_0
+			set_variable = { name = ea_cd_construction_sector value = 1 days = 360 }
+			debug_log = "Economy Autopilot: stepped back pm_steel_frame_buildings (building_construction_sector), an input ran short"
+		}
+		else = {
+			set_variable = { name = ea_s_construction_sector_0 value = 1 days = 75 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { ea_hands_off_construction_sector_0 = yes }
+			has_variable = ea_r_construction_sector_0
+			var:ea_r_construction_sector_0 = 3
+			is_production_method_active = { building_type = building_construction_sector production_method = pm_arc_welded_buildings }
+			OR = { ea_bad_copper = yes ea_bad_electricity = yes ea_bad_explosives = yes ea_bad_glass = yes ea_bad_steel = yes ea_bad_tools = yes }
+		}
+		if = {
+			limit = { has_variable = ea_s_construction_sector_0 }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_steel_frame_buildings } NOT = { ea_bad_explosives = yes } NOT = { ea_bad_glass = yes } NOT = { ea_bad_steel = yes } NOT = { ea_bad_tools = yes } }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_steel_frame_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 2 }
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_iron_frame_buildings } NOT = { ea_bad_iron = yes } NOT = { ea_bad_tools = yes } }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_iron_frame_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 1 }
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_wooden_buildings } }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_wooden_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 0 }
+			}
+			remove_variable = ea_s_construction_sector_0
+			set_variable = { name = ea_cd_construction_sector value = 1 days = 360 }
+			debug_log = "Economy Autopilot: stepped back pm_arc_welded_buildings (building_construction_sector), an input ran short"
+		}
+		else = {
+			set_variable = { name = ea_s_construction_sector_0 value = 1 days = 75 }
+		}
+	}
+}
+ea_upgrade_construction_sector = {
+	if = {
+		limit = { NOT = { ea_hands_off_construction_sector_0 = yes } }
+		if = {
+			limit = { is_production_method_active = { building_type = building_construction_sector production_method = pm_wooden_buildings } }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings } ea_ok_copper = yes ea_ok_electricity = yes ea_ok_explosives = yes ea_ok_glass = yes ea_ok_steel = yes ea_ok_tools = yes }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 3 }
+				debug_log = "Economy Autopilot: building_construction_sector pm_wooden_buildings -> pm_arc_welded_buildings"
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_steel_frame_buildings } ea_ok_explosives = yes ea_ok_glass = yes ea_ok_steel = yes ea_ok_tools = yes }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_steel_frame_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 2 }
+				debug_log = "Economy Autopilot: building_construction_sector pm_wooden_buildings -> pm_steel_frame_buildings"
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_iron_frame_buildings } ea_ok_iron = yes ea_ok_tools = yes }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_iron_frame_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 1 }
+				debug_log = "Economy Autopilot: building_construction_sector pm_wooden_buildings -> pm_iron_frame_buildings"
+			}
+		}
+		else_if = {
+			limit = { is_production_method_active = { building_type = building_construction_sector production_method = pm_iron_frame_buildings } }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings } ea_ok_copper = yes ea_ok_electricity = yes ea_ok_explosives = yes ea_ok_glass = yes ea_ok_steel = yes ea_ok_tools = yes }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 3 }
+				debug_log = "Economy Autopilot: building_construction_sector pm_iron_frame_buildings -> pm_arc_welded_buildings"
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_steel_frame_buildings } ea_ok_explosives = yes ea_ok_glass = yes ea_ok_steel = yes ea_ok_tools = yes }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_steel_frame_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 2 }
+				debug_log = "Economy Autopilot: building_construction_sector pm_iron_frame_buildings -> pm_steel_frame_buildings"
+			}
+		}
+		else_if = {
+			limit = { is_production_method_active = { building_type = building_construction_sector production_method = pm_steel_frame_buildings } }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings } ea_ok_copper = yes ea_ok_electricity = yes ea_ok_explosives = yes ea_ok_tools = yes }
+				activate_production_method = { building_type = building_construction_sector production_method = pm_arc_welded_buildings }
+				set_variable = { name = ea_r_construction_sector_0 value = 3 }
+				debug_log = "Economy Autopilot: building_construction_sector pm_steel_frame_buildings -> pm_arc_welded_buildings"
+			}
+		}
+	}
+	set_variable = { name = ea_cd_construction_sector value = 1 days = 180 }
+}
 ea_revert_copper_mine = {
 	if = {
 		limit = {
@@ -9299,6 +9436,7 @@ ea_revert_state = {
 	if = { limit = { has_building = building_chemical_plant owner = { ea_manage_factories = yes } } ea_revert_chemical_plant = yes }
 	if = { limit = { has_building = building_coal_mine owner = { ea_manage_resources = yes } } ea_revert_coal_mine = yes }
 	if = { limit = { has_building = building_coffee_plantation owner = { ea_manage_farms = yes } } ea_revert_coffee_plantation = yes }
+	if = { limit = { has_building = building_construction_sector owner = { ea_manage_construction = yes } } ea_revert_construction_sector = yes }
 	if = { limit = { has_building = building_copper_mine owner = { ea_manage_resources = yes } } ea_revert_copper_mine = yes }
 	if = { limit = { has_building = building_cotton_plantation owner = { ea_manage_farms = yes } } ea_revert_cotton_plantation = yes }
 	if = { limit = { has_building = building_dye_plantation owner = { ea_manage_farms = yes } } ea_revert_dye_plantation = yes }
@@ -9357,6 +9495,8 @@ ea_upgrade_pass = {
 	random_scope_state = { limit = { ea_can_upgrade_coal_mine = yes } ea_upgrade_coal_mine = yes }
 	random_scope_state = { limit = { ea_can_upgrade_coffee_plantation = yes } ea_upgrade_coffee_plantation = yes }
 	random_scope_state = { limit = { ea_can_upgrade_coffee_plantation = yes } ea_upgrade_coffee_plantation = yes }
+	random_scope_state = { limit = { ea_can_upgrade_construction_sector = yes } ea_upgrade_construction_sector = yes }
+	random_scope_state = { limit = { ea_can_upgrade_construction_sector = yes } ea_upgrade_construction_sector = yes }
 	random_scope_state = { limit = { ea_can_upgrade_copper_mine = yes } ea_upgrade_copper_mine = yes }
 	random_scope_state = { limit = { ea_can_upgrade_copper_mine = yes } ea_upgrade_copper_mine = yes }
 	random_scope_state = { limit = { ea_can_upgrade_cotton_plantation = yes } ea_upgrade_cotton_plantation = yes }
