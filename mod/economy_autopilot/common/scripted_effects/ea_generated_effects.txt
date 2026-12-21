@@ -2999,6 +2999,143 @@ ea_upgrade_gold_mine = {
 	}
 	set_variable = { name = ea_cd_gold_mine value = 1 days = 180 }
 }
+ea_revert_government_administration = {
+	if = {
+		limit = {
+			NOT = { ea_hands_off_government_administration_0 = yes }
+			has_variable = ea_r_government_administration_0
+			var:ea_r_government_administration_0 = 1
+			is_production_method_active = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets }
+			OR = { ea_bad_paper = yes }
+		}
+		if = {
+			limit = { has_variable = ea_s_government_administration_0 }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_simple_organization } }
+				activate_production_method = { building_type = building_government_administration production_method = pm_simple_organization }
+				set_variable = { name = ea_r_government_administration_0 value = 0 }
+			}
+			remove_variable = ea_s_government_administration_0
+			set_variable = { name = ea_cd_government_administration value = 1 days = 360 }
+			debug_log = "Economy Autopilot: stepped back pm_horizontal_drawer_cabinets (building_government_administration), an input ran short"
+		}
+		else = {
+			set_variable = { name = ea_s_government_administration_0 value = 1 days = 75 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { ea_hands_off_government_administration_0 = yes }
+			has_variable = ea_r_government_administration_0
+			var:ea_r_government_administration_0 = 2
+			is_production_method_active = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets }
+			OR = { ea_bad_paper = yes }
+		}
+		if = {
+			limit = { has_variable = ea_s_government_administration_0 }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets } NOT = { ea_bad_paper = yes } }
+				activate_production_method = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets }
+				set_variable = { name = ea_r_government_administration_0 value = 1 }
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_simple_organization } }
+				activate_production_method = { building_type = building_government_administration production_method = pm_simple_organization }
+				set_variable = { name = ea_r_government_administration_0 value = 0 }
+			}
+			remove_variable = ea_s_government_administration_0
+			set_variable = { name = ea_cd_government_administration value = 1 days = 360 }
+			debug_log = "Economy Autopilot: stepped back pm_vertical_filing_cabinets (building_government_administration), an input ran short"
+		}
+		else = {
+			set_variable = { name = ea_s_government_administration_0 value = 1 days = 75 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { ea_hands_off_government_administration_0 = yes }
+			has_variable = ea_r_government_administration_0
+			var:ea_r_government_administration_0 = 3
+			is_production_method_active = { building_type = building_government_administration production_method = pm_switch_boards }
+			OR = { ea_bad_paper = yes ea_bad_telephones = yes }
+		}
+		if = {
+			limit = { has_variable = ea_s_government_administration_0 }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets } NOT = { ea_bad_paper = yes } }
+				activate_production_method = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets }
+				set_variable = { name = ea_r_government_administration_0 value = 2 }
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets } NOT = { ea_bad_paper = yes } }
+				activate_production_method = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets }
+				set_variable = { name = ea_r_government_administration_0 value = 1 }
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_simple_organization } }
+				activate_production_method = { building_type = building_government_administration production_method = pm_simple_organization }
+				set_variable = { name = ea_r_government_administration_0 value = 0 }
+			}
+			remove_variable = ea_s_government_administration_0
+			set_variable = { name = ea_cd_government_administration value = 1 days = 360 }
+			debug_log = "Economy Autopilot: stepped back pm_switch_boards (building_government_administration), an input ran short"
+		}
+		else = {
+			set_variable = { name = ea_s_government_administration_0 value = 1 days = 75 }
+		}
+	}
+}
+ea_upgrade_government_administration = {
+	if = {
+		limit = { NOT = { ea_hands_off_government_administration_0 = yes } }
+		if = {
+			limit = { is_production_method_active = { building_type = building_government_administration production_method = pm_simple_organization } }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards } ea_ok_paper = yes ea_ok_telephones = yes }
+				activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards }
+				set_variable = { name = ea_r_government_administration_0 value = 3 }
+				debug_log = "Economy Autopilot: building_government_administration pm_simple_organization -> pm_switch_boards"
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets } ea_ok_paper = yes }
+				activate_production_method = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets }
+				set_variable = { name = ea_r_government_administration_0 value = 2 }
+				debug_log = "Economy Autopilot: building_government_administration pm_simple_organization -> pm_vertical_filing_cabinets"
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets } ea_ok_paper = yes }
+				activate_production_method = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets }
+				set_variable = { name = ea_r_government_administration_0 value = 1 }
+				debug_log = "Economy Autopilot: building_government_administration pm_simple_organization -> pm_horizontal_drawer_cabinets"
+			}
+		}
+		else_if = {
+			limit = { is_production_method_active = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets } }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards } ea_ok_paper = yes ea_ok_telephones = yes }
+				activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards }
+				set_variable = { name = ea_r_government_administration_0 value = 3 }
+				debug_log = "Economy Autopilot: building_government_administration pm_horizontal_drawer_cabinets -> pm_switch_boards"
+			}
+			else_if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets } ea_ok_paper = yes }
+				activate_production_method = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets }
+				set_variable = { name = ea_r_government_administration_0 value = 2 }
+				debug_log = "Economy Autopilot: building_government_administration pm_horizontal_drawer_cabinets -> pm_vertical_filing_cabinets"
+			}
+		}
+		else_if = {
+			limit = { is_production_method_active = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets } }
+			if = {
+				limit = { can_activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards } ea_ok_telephones = yes }
+				activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards }
+				set_variable = { name = ea_r_government_administration_0 value = 3 }
+				debug_log = "Economy Autopilot: building_government_administration pm_vertical_filing_cabinets -> pm_switch_boards"
+			}
+		}
+	}
+	set_variable = { name = ea_cd_government_administration value = 1 days = 180 }
+}
 ea_revert_iron_mine = {
 	if = {
 		limit = {
@@ -9171,6 +9308,7 @@ ea_revert_state = {
 	if = { limit = { has_building = building_furniture_manufactory owner = { ea_manage_factories = yes } } ea_revert_furniture_manufactory = yes }
 	if = { limit = { has_building = building_glassworks owner = { ea_manage_factories = yes } } ea_revert_glassworks = yes }
 	if = { limit = { has_building = building_gold_mine owner = { ea_manage_resources = yes } } ea_revert_gold_mine = yes }
+	if = { limit = { has_building = building_government_administration owner = { ea_manage_bureaucracy = yes } } ea_revert_government_administration = yes }
 	if = { limit = { has_building = building_iron_mine owner = { ea_manage_resources = yes } } ea_revert_iron_mine = yes }
 	if = { limit = { has_building = building_lead_mine owner = { ea_manage_resources = yes } } ea_revert_lead_mine = yes }
 	if = { limit = { has_building = building_livestock_ranch owner = { ea_manage_farms = yes } } ea_revert_livestock_ranch = yes }
@@ -9237,6 +9375,8 @@ ea_upgrade_pass = {
 	random_scope_state = { limit = { ea_can_upgrade_glassworks = yes } ea_upgrade_glassworks = yes }
 	random_scope_state = { limit = { ea_can_upgrade_gold_mine = yes } ea_upgrade_gold_mine = yes }
 	random_scope_state = { limit = { ea_can_upgrade_gold_mine = yes } ea_upgrade_gold_mine = yes }
+	random_scope_state = { limit = { ea_can_upgrade_government_administration = yes } ea_upgrade_government_administration = yes }
+	random_scope_state = { limit = { ea_can_upgrade_government_administration = yes } ea_upgrade_government_administration = yes }
 	random_scope_state = { limit = { ea_can_upgrade_iron_mine = yes } ea_upgrade_iron_mine = yes }
 	random_scope_state = { limit = { ea_can_upgrade_iron_mine = yes } ea_upgrade_iron_mine = yes }
 	random_scope_state = { limit = { ea_can_upgrade_lead_mine = yes } ea_upgrade_lead_mine = yes }

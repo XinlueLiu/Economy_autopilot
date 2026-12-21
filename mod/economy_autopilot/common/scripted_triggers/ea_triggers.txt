@@ -13,13 +13,10 @@ ea_manage_factories = { NOT = { has_variable = ea_skip_factories } }
 ea_manage_farms = { NOT = { has_variable = ea_skip_farms } }
 ea_manage_resources = { NOT = { has_variable = ea_skip_resources } }
 ea_manage_infrastructure = { NOT = { has_variable = ea_skip_infrastructure } }
+ea_manage_bureaucracy = { NOT = { has_variable = ea_bureaucracy_off } }
 
-# May auto-build queue one more level now?
-ea_build_room = {
-	NOT = { has_variable = ea_build_off }
-	in_default = no
-	gold_reserves > 0
-	# Construction queue no longer than the limit (default 26 weeks).
+# Construction queue no longer than the limit (default 26 weeks).
+ea_queue_ok = {
 	OR = {
 		AND = {
 			has_variable = ea_queue_13
@@ -35,6 +32,39 @@ ea_build_room = {
 			construction_queue_duration < 26
 		}
 	}
+}
+
+# Bureaucracy is negative, or the game warns it soon will be. A buffer of 20
+# keeps a little room once it is back above zero.
+ea_short_of_bureaucracy = {
+	OR = {
+		bureaucracy < 20
+		approaching_bureaucracy_shortage = yes
+	}
+}
+
+# May the bureaucracy top-up queue a government administration level now?
+ea_admin_room = {
+	ea_manage_bureaucracy = yes
+	in_default = no
+	ea_queue_ok = yes
+	has_variable = ea_admin_built
+	var:ea_admin_built < 2
+}
+
+# State scope: a state that can take one more government administration level.
+ea_admin_state = {
+	is_incorporated = yes
+	NOT = { has_variable = ea_bcd_government_administration_admin }
+	can_construct_building = building_government_administration
+}
+
+# May auto-build queue one more level now?
+ea_build_room = {
+	NOT = { has_variable = ea_build_off }
+	in_default = no
+	gold_reserves > 0
+	ea_queue_ok = yes
 	# Levels queued this month below the limit (default 3).
 	has_variable = ea_built
 	OR = {

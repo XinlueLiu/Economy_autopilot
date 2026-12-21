@@ -13,4 +13,55 @@ ea_monthly_pass = {
 		limit = { NOT = { has_variable = ea_build_off } }
 		ea_build_pass = yes
 	}
+	set_variable = { name = ea_admin_built value = 0 }
+	ea_build_bureaucracy = yes
+	ea_build_bureaucracy = yes
+}
+
+# Bureaucracy top-up: up to two government administration levels a month
+# while bureaucracy is short, in the most populous incorporated states first.
+# The government always pays (the investment pool can't build these).
+ea_build_bureaucracy = {
+	if = {
+		limit = {
+			ea_short_of_bureaucracy = yes
+			ea_admin_room = yes
+		}
+		if = {
+			limit = { any_scope_state = { ea_admin_state = yes state_population > 2000000 } }
+			random_scope_state = {
+				limit = { ea_admin_state = yes state_population > 2000000 }
+				ea_queue_admin = yes
+			}
+		}
+		else_if = {
+			limit = { any_scope_state = { ea_admin_state = yes state_population > 1000000 } }
+			random_scope_state = {
+				limit = { ea_admin_state = yes state_population > 1000000 }
+				ea_queue_admin = yes
+			}
+		}
+		else_if = {
+			limit = { any_scope_state = { ea_admin_state = yes state_population > 300000 } }
+			random_scope_state = {
+				limit = { ea_admin_state = yes state_population > 300000 }
+				ea_queue_admin = yes
+			}
+		}
+		else_if = {
+			limit = { any_scope_state = { ea_admin_state = yes } }
+			random_scope_state = {
+				limit = { ea_admin_state = yes }
+				ea_queue_admin = yes
+			}
+		}
+	}
+}
+
+# State scope: queue one government administration level and count it. Each
+# state waits 120 days before another, so new levels spread across states.
+ea_queue_admin = {
+	start_building_construction = building_government_administration
+	set_variable = { name = ea_bcd_government_administration_admin value = 1 days = 120 }
+	owner = { change_variable = { name = ea_admin_built add = 1 } }
 }

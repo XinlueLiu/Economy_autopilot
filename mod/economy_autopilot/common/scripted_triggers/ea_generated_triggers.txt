@@ -1651,6 +1651,50 @@ ea_can_upgrade_gold_mine = {
 		}
 	}
 }
+ea_hands_off_government_administration_0 = {
+	has_variable = ea_r_government_administration_0
+	NOT = {
+		OR = {
+			AND = { var:ea_r_government_administration_0 = 0 is_production_method_active = { building_type = building_government_administration production_method = pm_simple_organization } }
+			AND = { var:ea_r_government_administration_0 = 1 is_production_method_active = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets } }
+			AND = { var:ea_r_government_administration_0 = 2 is_production_method_active = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets } }
+			AND = { var:ea_r_government_administration_0 = 3 is_production_method_active = { building_type = building_government_administration production_method = pm_switch_boards } }
+		}
+	}
+}
+ea_can_upgrade_government_administration = {
+	has_building = building_government_administration
+	NOT = { has_variable = ea_cd_government_administration }
+	owner = { ea_manage_bureaucracy = yes }
+	OR = {
+		AND = {
+			NOT = { ea_hands_off_government_administration_0 = yes }
+			OR = {
+				AND = {
+					is_production_method_active = { building_type = building_government_administration production_method = pm_simple_organization }
+					OR = {
+						AND = { can_activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards } ea_ok_paper = yes ea_ok_telephones = yes }
+						AND = { can_activate_production_method = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets } ea_ok_paper = yes }
+						AND = { can_activate_production_method = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets } ea_ok_paper = yes }
+					}
+				}
+				AND = {
+					is_production_method_active = { building_type = building_government_administration production_method = pm_horizontal_drawer_cabinets }
+					OR = {
+						AND = { can_activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards } ea_ok_paper = yes ea_ok_telephones = yes }
+						AND = { can_activate_production_method = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets } ea_ok_paper = yes }
+					}
+				}
+				AND = {
+					is_production_method_active = { building_type = building_government_administration production_method = pm_vertical_filing_cabinets }
+					OR = {
+						AND = { can_activate_production_method = { building_type = building_government_administration production_method = pm_switch_boards } ea_ok_telephones = yes }
+					}
+				}
+			}
+		}
+	}
+}
 ea_hands_off_iron_mine_0 = {
 	has_variable = ea_r_iron_mine_0
 	NOT = {

@@ -70,7 +70,8 @@ class ManagedTest(unittest.TestCase):
         self.assertEqual(managed["building_wheat_farm"], "farms")
         self.assertEqual(managed["building_iron_mine"], "resources")
         self.assertEqual(managed["building_railway"], "infrastructure")
-        for never in ("building_barrack", "building_government_administration", "building_university",
+        self.assertEqual(managed["building_government_administration"], "bureaucracy")
+        for never in ("building_barrack", "building_university",
                       "building_construction_sector", "building_trade_center", "building_eiffel_tower"):
             self.assertNotIn(never, managed)
 
@@ -121,6 +122,11 @@ class SettingsWindowTest(unittest.TestCase):
         turn_on = next(o for o in main.options if "NOT = { has_global_variable = ea_ai_on }" in o.shown)
         self.assertIn("set_global_variable = { name = ea_ai_on value = 1 }", turn_on.then)
         self.assertEqual(turn_on.zh, "也为AI国家运行：关闭（点击开启）")
+
+    def test_bureaucracy_switch_is_on_by_default(self):
+        main = next(m for m in self.menus if m.number == gen_mod.MAIN)
+        on = next(o for o in main.options if "NOT = { has_variable = ea_bureaucracy_off }" in o.shown)
+        self.assertEqual(on.zh, "行政力：自动补足（点击关闭）")
 
     def test_no_advanced_menu(self):
         self.assertEqual([m.number for m in self.menus], [1, 2, 3])

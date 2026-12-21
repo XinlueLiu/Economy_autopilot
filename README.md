@@ -11,6 +11,9 @@ your time on diplomacy and war:
   is short of. It grows a staffed, profitable building first, and otherwise
   starts one in a state that has none, so you don't have to seed one building
   per state and turn on auto-expand.
+- **Bureaucracy top-up:** while your bureaucracy is short, adds up to two
+  government administration levels a month, in the most populous states
+  first, until it is back above zero with a small buffer.
 - **Settings:** decisions to turn each part on or off, choose which kinds of
   building it manages, how much construction it may use and who pays.
 
@@ -62,6 +65,7 @@ it (the window reopens so you see the new value).
 |---|---|---|
 | Main window | Smart upgrades | on |
 | Main window | Auto-build | on |
+| Main window | Bureaucracy top-up (行政力：自动补足) | on |
 | Main window | Also run for AI countries (applies to every country) | off |
 | Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants | all managed |
 | Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
@@ -75,8 +79,11 @@ debug log. To build a release without it, set `DEBUG_LOG = False` at the top
 of `tools/gen_mod.py` and run `py tools\gen_mod.py`.
 
 Auto-build also waits while you are in default or have no gold reserves.
-Barracks, naval bases, government buildings, universities, the construction
-sector, trade centers and monuments are never touched. Arms, munitions and
+Barracks, naval bases, universities, the construction sector, trade centers
+and monuments are never touched. Government administration is built only by
+the bureaucracy top-up (always paid by the government), and its paperwork
+methods (filing cabinets, switchboards) are upgraded like any other building
+when paper is available. Arms, munitions and
 artillery factories count as factories.
 
 ## How it decides
@@ -98,6 +105,10 @@ Monthly, for each country it manages:
    a state without one. Then railways and power plants in states short of
    transportation or electricity. One level per building type per state every
    four months.
+4. **Bureaucracy.** While bureaucracy is below 20 or the game warns it is
+   running short, up to two government administration levels in incorporated
+   states with over 2 million people first (then 1 million, 300,000, any),
+   one per state every four months, within the queue limit.
 
 "Better" means later in the game's list and, for groups that make goods, more
 value at base prices after a rough wage bill. Groups that choose a product
@@ -184,10 +195,14 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    starts with (the upgrade step improves them afterwards).
 8. **Buildings owned by foreign companies or investors.** Whether
    `activate_production_method` changes them like your own.
-9. **The game changing a method itself** (for example a new law bans one).
+9. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
+   your balance (what the top bar shows) and also reacts to
+   `approaching_bureaucracy_shortage`. If it builds while your balance is
+   clearly positive, or never builds while it's negative, this is why.
+10. **The game changing a method itself** (for example a new law bans one).
    The mod then treats that group as changed by hand and leaves it; "Forget my
    manual method changes" resets this.
-10. **The debug log file.** `debug_log` lines may land in `game.log` or
+11. **The debug log file.** `debug_log` lines may land in `game.log` or
    `debug.log`, and may need the game started with `-debug_mode`; the search
    above looks in every log.
 

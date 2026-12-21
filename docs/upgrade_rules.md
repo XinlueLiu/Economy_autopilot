@@ -108,6 +108,12 @@ that must cost at most 10% above base, with no shortage and some supply.
 - `pmg_steam_automation_building_gold_mine`, ladder (later is better): `pm_no_steam_automation` → `pm_steam_donkey_mine` checks coal, engines
 - `pmg_train_automation_building_gold_mine`, ladder (later is better): `pm_road_carts` → `pm_rail_transport_mine` checks transportation
 
+## building_government_administration (bureaucracy)
+
+- `pmg_base_building_government_administration`, ladder (later is better): `pm_simple_organization` → `pm_horizontal_drawer_cabinets` checks paper → `pm_vertical_filing_cabinets` checks paper → `pm_switch_boards` checks paper, telephones
+- `pmg_government_administration_bureaucrat_professionalism`: left alone, methods unlocked by laws.
+- `pmg_government_administration_religious_administration`: left alone, methods unlocked by laws.
+
 ## building_iron_mine (resources)
 
 - `pmg_mining_equipment_building_iron_mine`, by value: `pm_picks_and_shovels_building_iron_mine` (350) → `pm_atmospheric_engine_pump_building_iron_mine` (650) checks coal, tools → `pm_condensing_engine_pump_building_iron_mine` (1100) checks coal, tools → `pm_diesel_pump_building_iron_mine` (1750) checks oil, tools

@@ -63,6 +63,9 @@ CATEGORIES = (
     ("infrastructure", ("bg_power",)),
 )
 EXTRA_INFRASTRUCTURE = ("building_railway", "building_port")
+# Government administration has its own switch (bureaucracy top-up); smart
+# upgrades manage its paperwork methods, and ea_build_bureaucracy builds it.
+BUREAUCRACY_BUILDING = "building_government_administration"
 
 # Local goods are priced per state; build their producers state by state.
 LOCAL_BUILD_GOODS = ("transportation", "electricity")
@@ -96,6 +99,8 @@ def category_of(building: str, tables: dict) -> str | None:
         return None
     if building in EXTRA_INFRASTRUCTURE:
         return "infrastructure"
+    if building == BUREAUCRACY_BUILDING:
+        return "bureaucracy"
     chain = []
     group = info["building_group"]
     while group:
@@ -681,9 +686,11 @@ def settings_menus() -> list[Menu]:
         ("Economy Autopilot", "经济托管"),
         ("Pick a line to change it. Each line shows how it is set now.\n\n"
          "Smart upgrades move your buildings to better production methods where the inputs are available. "
-         "Auto-build adds building levels for goods your market is short of.",
+         "Auto-build adds building levels for goods your market is short of. "
+         "Bureaucracy top-up adds government administration when your bureaucracy runs short.",
          "点击任意一行即可更改，每一行都显示当前的设置。\n\n"
-         "智能升级：在原料充足的州，把建筑切换到更好的生产方式。自动建造：为市场短缺的商品增建建筑等级。"),
+         "智能升级：在原料充足的州，把建筑切换到更好的生产方式。自动建造：为市场短缺的商品增建建筑等级。"
+         "行政力补足：行政力不足时增建政府行政机构。"),
         _switch("ea_upgrades_off", MAIN,
                 ("Smart upgrades: OFF (turn on)", "智能升级：关闭（点击开启）"),
                 ("Smart upgrades: ON (turn off)", "智能升级：开启（点击关闭）"))
@@ -694,6 +701,9 @@ def settings_menus() -> list[Menu]:
             Option([], [], BUILDINGS, "Which buildings it manages...", "管理哪些建筑……"),
             Option([], [], CONSTRUCTION, "Building speed, queue limit, who pays...", "建造速度、队列上限、出资方……"),
         ]
+        + _switch("ea_bureaucracy_off", MAIN,
+                  ("Bureaucracy: auto top-up OFF (turn on)", "行政力：不自动补足（点击开启）"),
+                  ("Bureaucracy: auto top-up ON (turn off)", "行政力：自动补足（点击关闭）"))
         + _switch("ea_ai_on", MAIN,
                   ("Also run for AI countries: ON (turn off)", "也为AI国家运行：开启（点击关闭）"),
                   ("Also run for AI countries: OFF (turn on)", "也为AI国家运行：关闭（点击开启）"),
