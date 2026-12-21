@@ -179,12 +179,32 @@ data/tables.json, data/script_names.json     generator output (committed)
 data/translations/<language>.json            machine-assisted text for 9 languages
 ```
 
-Changes from the sketch: settings are decisions setting country variables
-(the AI setting is a global variable), not a journal entry and game rule,
-because decisions are the simplest settings UI 1.15 is known to have. The
-"seed" option is folded into auto-build, which starts a building in a state
-without one when no existing building can grow. The two-month profit trial is
-not in 0.1.0; upgrades use the base-price value instead.
+Changes from the sketch (the build is what [how_it_works.md](how_it_works.md)
+describes):
+
+- Settings are decisions setting country variables (the AI setting is a
+  global variable), not a journal entry and game rule, because decisions are
+  the simplest settings UI 1.15 is known to have. Defaults are fixed in script.
+- The "seed" option is folded into auto-build, which starts a building in a
+  state without one when no existing building can grow.
+- The two-month profit trial is not in 0.1.0; upgrades use the base-price
+  value instead.
+- A method changed by hand is found by the group no longer running the method
+  the mod last set, not by `on_production_method_changed`, and there is no
+  switch to turn that protection off.
+- Upgrades allow new inputs up to 35% above base. Stepping back happens when
+  an input the mod's method added is short or over 40% above base on two
+  checks in a row, and goes to the best lower method whose inputs are fine.
+- Auto-build builds for goods in shortage or over 25% above base, those over
+  50% first, without waiting for two checks.
+- Speeds are 1, 3 or 6 levels a month (not 5). The queue limit counts only
+  the queue being paid into, with a 60-level backstop on the government queue.
+- Six building categories (factories; farms; mines and resources; railways,
+  ports and power; construction sector; universities). Government
+  administration is built by the bureaucracy top-up, and school funding was
+  added.
+- The monthly pass runs on each country's own monthly pulse; there is no extra
+  random delay.
 
 Prefix `ea_` on everything to avoid clashes with other mods.
 
