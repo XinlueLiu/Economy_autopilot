@@ -75,7 +75,8 @@ NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 
 
 class Linter:
-    def __init__(self, names: dict, tables: dict, mod: Path = MOD) -> None:
+    def __init__(self, names: dict, tables: dict, mod: Path = MOD, pictures: dict | None = None) -> None:
+        self.pictures = pictures
         self.effects = set(names["effects"])
         self.triggers = set(names["triggers"])
         self.game_on_actions = set(names["on_actions"])
@@ -214,8 +215,27 @@ class Linter:
                 self.block(value, EVENT_BLOCKS[key])
             elif key in EVENT_LOC and isinstance(value, str):
                 self.loc_needed.add(value)
+            elif key == "event_image":
+                self.event_image(value)
             elif key == "option":
                 self.option(value)
+
+    def event_image(self, body) -> None:
+        if not isinstance(body, list):
+            self.problem(f"{self.where}: event_image should be a block")
+            return
+        if self.pictures is None:
+            self.problem(f"{self.where}: event_image set but data/event_pictures.json is missing, so it can't be checked")
+            return
+        for key, value in body:
+            if key == "video":
+                ok = value in self.pictures.get("media_aliases", []) or value in self.pictures.get("videos", [])
+            elif key == "texture":
+                ok = value in self.pictures.get("textures", [])
+            else:
+                continue
+            if not ok:
+                self.problem(f"{self.where}: event picture {value} is not one the game ships")
 
     def option(self, body) -> None:
         if not isinstance(body, list):
@@ -368,7 +388,9 @@ class Linter:
 def main() -> int:
     names = json.loads((ROOT / "data" / "script_names.json").read_text(encoding="utf-8"))
     tables = json.loads((ROOT / "data" / "tables.json").read_text(encoding="utf-8"))
-    problems = Linter(names, tables).run()
+    pics_path = ROOT / "data" / "event_pictures.json"
+    pictures = json.loads(pics_path.read_text(encoding="utf-8")) if pics_path.exists() else None
+    problems = Linter(names, tables, pictures=pictures).run()
     for p in problems:
         print(p)
     print(f"{len(problems)} problem(s)", file=sys.stderr)

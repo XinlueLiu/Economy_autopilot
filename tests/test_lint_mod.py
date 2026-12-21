@@ -16,15 +16,19 @@ TABLES = json.loads((ROOT / "data" / "tables.json").read_text(encoding="utf-8"))
 BOM = "\ufeff"
 
 
+PICS_PATH = ROOT / "data" / "event_pictures.json"
+PICTURES = json.loads(PICS_PATH.read_text(encoding="utf-8")) if PICS_PATH.exists() else None
+
+
 class RealModTest(unittest.TestCase):
     def test_mod_is_clean(self):
-        self.assertEqual(lint_mod.Linter(NAMES, TABLES).run(), [])
+        self.assertEqual(lint_mod.Linter(NAMES, TABLES, pictures=PICTURES).run(), [])
 
 
 class CatchesTest(unittest.TestCase):
     """A tiny mod with one mistake at a time."""
 
-    def lint(self, effects="", triggers="", decisions="", on_actions="", loc=True, bom=True, events=""):
+    def lint(self, effects="", triggers="", decisions="", on_actions="", loc=True, bom=True, events="", pictures=None):
         tmp = Path(tempfile.mkdtemp())
         files = {
             "common/scripted_effects/e.txt": effects,
@@ -42,7 +46,7 @@ class CatchesTest(unittest.TestCase):
                 path = tmp / "localization" / lang / f"x_l_{lang}.yml"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(BOM + head + '\n dec_a: "A"\n dec_a_desc: "B"\n', encoding="utf-8")
-        return lint_mod.Linter(NAMES, TABLES, mod=tmp).run()
+        return lint_mod.Linter(NAMES, TABLES, mod=tmp, pictures=pictures).run()
 
     def assertCaught(self, problems, fragment):
         self.assertTrue(any(fragment in p for p in problems), problems)
@@ -106,6 +110,13 @@ class CatchesTest(unittest.TestCase):
         self.assertCaught(self.lint(events=good.replace("name = dec_a", "name = nope")), "missing nope")
         self.assertCaught(self.lint(events=good.replace("namespace = my", "namespace = other")), "not in a namespace")
         self.assertCaught(self.lint(events=good.replace("country_event", "province_event")), "type must be")
+
+    def test_event_picture_must_be_one_the_game_ships(self):
+        ev = ("namespace = my\nmy.1 = { type = country_event title = dec_a desc = dec_a_desc "
+              'event_image = { video = "factory_floor" } option = { name = dec_a } }')
+        self.assertCaught(self.lint(events=ev), "can't be checked")
+        self.assertEqual(self.lint(events=ev, pictures={"media_aliases": ["factory_floor"]}), [])
+        self.assertCaught(self.lint(events=ev, pictures={"media_aliases": ["other"]}), "not one the game ships")
 
     def test_missing_bom(self):
         self.assertCaught(self.lint(effects="e = { }", bom=False), "missing UTF-8 BOM")

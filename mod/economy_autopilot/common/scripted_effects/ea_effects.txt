@@ -2,10 +2,7 @@
 # The per-building effects are in ea_generated_effects.txt.
 
 ea_monthly_pass = {
-	if = {
-		limit = { has_variable = ea_verbose }
-		debug_log = "Economy Autopilot: monthly pass"
-	}
+	ea_log_monthly_pass = yes
 	set_variable = { name = ea_built value = 0 }
 	if = {
 		limit = { NOT = { has_variable = ea_upgrades_off } }

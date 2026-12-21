@@ -5,7 +5,6 @@ ea_settings.1 = {
 	type = country_event
 	title = ea_settings.1.t
 	desc = ea_settings.1.d
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 	duration = 3
 	option = {
 		name = ea_settings.1.o0
@@ -37,10 +36,16 @@ ea_settings.1 = {
 	}
 	option = {
 		name = ea_settings.1.o6
-		hidden_effect = { trigger_event = { id = ea_settings.4 popup = yes } }
+		trigger = { has_global_variable = ea_ai_on }
+		hidden_effect = { remove_global_variable = ea_ai_on trigger_event = { id = ea_settings.1 popup = yes } }
 	}
 	option = {
 		name = ea_settings.1.o7
+		trigger = { NOT = { has_global_variable = ea_ai_on } }
+		hidden_effect = { set_global_variable = { name = ea_ai_on value = 1 } trigger_event = { id = ea_settings.1 popup = yes } }
+	}
+	option = {
+		name = ea_settings.1.o8
 		default_option = yes
 	}
 }
@@ -49,7 +54,6 @@ ea_settings.2 = {
 	type = country_event
 	title = ea_settings.2.t
 	desc = ea_settings.2.d
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 	duration = 3
 	option = {
 		name = ea_settings.2.o0
@@ -102,7 +106,6 @@ ea_settings.3 = {
 	type = country_event
 	title = ea_settings.3.t
 	desc = ea_settings.3.d
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 	duration = 3
 	option = {
 		name = ea_settings.3.o0
@@ -146,53 +149,6 @@ ea_settings.3 = {
 	}
 	option = {
 		name = ea_settings.3.o8
-		default_option = yes
-		hidden_effect = { trigger_event = { id = ea_settings.1 popup = yes } }
-	}
-}
-
-ea_settings.4 = {
-	type = country_event
-	title = ea_settings.4.t
-	desc = ea_settings.4.d
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
-	duration = 3
-	option = {
-		name = ea_settings.4.o0
-		trigger = { has_variable = ea_protect_off }
-		hidden_effect = { remove_variable = ea_protect_off trigger_event = { id = ea_settings.4 popup = yes } }
-	}
-	option = {
-		name = ea_settings.4.o1
-		trigger = { NOT = { has_variable = ea_protect_off } }
-		hidden_effect = { set_variable = { name = ea_protect_off value = 1 } trigger_event = { id = ea_settings.4 popup = yes } }
-	}
-	option = {
-		name = ea_settings.4.o2
-		hidden_effect = { every_scope_state = { ea_clear_records = yes } trigger_event = { id = ea_settings.4 popup = yes } }
-	}
-	option = {
-		name = ea_settings.4.o3
-		trigger = { has_variable = ea_verbose }
-		hidden_effect = { remove_variable = ea_verbose trigger_event = { id = ea_settings.4 popup = yes } }
-	}
-	option = {
-		name = ea_settings.4.o4
-		trigger = { NOT = { has_variable = ea_verbose } }
-		hidden_effect = { set_variable = { name = ea_verbose value = 1 } trigger_event = { id = ea_settings.4 popup = yes } }
-	}
-	option = {
-		name = ea_settings.4.o5
-		trigger = { has_global_variable = ea_ai_on }
-		hidden_effect = { remove_global_variable = ea_ai_on trigger_event = { id = ea_settings.4 popup = yes } }
-	}
-	option = {
-		name = ea_settings.4.o6
-		trigger = { NOT = { has_global_variable = ea_ai_on } }
-		hidden_effect = { set_global_variable = { name = ea_ai_on value = 1 } trigger_event = { id = ea_settings.4 popup = yes } }
-	}
-	option = {
-		name = ea_settings.4.o7
 		default_option = yes
 		hidden_effect = { trigger_event = { id = ea_settings.1 popup = yes } }
 	}

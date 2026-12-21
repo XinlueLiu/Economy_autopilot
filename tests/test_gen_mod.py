@@ -81,6 +81,17 @@ class ManagedTest(unittest.TestCase):
         self.assertNotIn("gold", prods)  # not traded
 
 
+class PictureTest(unittest.TestCase):
+    def test_picks_a_factory_and_skips_unhappy_scenes(self):
+        pics = {"media_aliases": ["unspecific_factory_fire", "europenorthamerica_factory_workers", "unspecific_trains"]}
+        self.assertEqual(gen_mod.pick_picture(pics), ("video", "europenorthamerica_factory_workers"))
+
+    def test_textures_and_no_data(self):
+        self.assertEqual(gen_mod.pick_picture({"textures": ["gfx/event_pictures/industrial_town.dds"]}),
+                         ("texture", "gfx/event_pictures/industrial_town.dds"))
+        self.assertIsNone(gen_mod.pick_picture({}))
+
+
 class SettingsWindowTest(unittest.TestCase):
     def setUp(self):
         self.menus = gen_mod.settings_menus()
@@ -106,10 +117,13 @@ class SettingsWindowTest(unittest.TestCase):
                     self.assertTrue(any(negated in other.shown for other in m.options), (m.event, cond))
 
     def test_ai_setting_is_global_and_off_by_default(self):
-        advanced = next(m for m in self.menus if m.number == gen_mod.ADVANCED)
-        turn_on = next(o for o in advanced.options if "NOT = { has_global_variable = ea_ai_on }" in o.shown)
+        main = next(m for m in self.menus if m.number == gen_mod.MAIN)
+        turn_on = next(o for o in main.options if "NOT = { has_global_variable = ea_ai_on }" in o.shown)
         self.assertIn("set_global_variable = { name = ea_ai_on value = 1 }", turn_on.then)
-        self.assertIn("run for them too", turn_on.en)
+        self.assertEqual(turn_on.zh, "也为AI国家运行：关闭（点击开启）")
+
+    def test_no_advanced_menu(self):
+        self.assertEqual([m.number for m in self.menus], [1, 2, 3])
 
 
 if __name__ == "__main__":

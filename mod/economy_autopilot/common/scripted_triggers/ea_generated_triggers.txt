@@ -502,7 +502,6 @@ ea_severe_wood = {
 
 # Production method records and upgrade checks. State scope.
 ea_hands_off_arms_industry_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_arms_industry_0
 	NOT = {
 		OR = {
@@ -514,7 +513,6 @@ ea_hands_off_arms_industry_0 = {
 	}
 }
 ea_hands_off_arms_industry_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_arms_industry_1
 	NOT = {
 		OR = {
@@ -576,7 +574,6 @@ ea_can_upgrade_arms_industry = {
 	}
 }
 ea_hands_off_artillery_foundry_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_artillery_foundry_0
 	NOT = {
 		OR = {
@@ -590,7 +587,6 @@ ea_hands_off_artillery_foundry_0 = {
 	}
 }
 ea_hands_off_artillery_foundry_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_artillery_foundry_1
 	NOT = {
 		OR = {
@@ -669,7 +665,6 @@ ea_can_upgrade_artillery_foundry = {
 	}
 }
 ea_hands_off_automotive_industry_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_automotive_industry_0
 	NOT = {
 		OR = {
@@ -679,7 +674,6 @@ ea_hands_off_automotive_industry_0 = {
 	}
 }
 ea_hands_off_automotive_industry_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_automotive_industry_3
 	NOT = {
 		OR = {
@@ -718,7 +712,6 @@ ea_can_upgrade_automotive_industry = {
 	}
 }
 ea_hands_off_banana_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_banana_plantation_0
 	NOT = {
 		OR = {
@@ -728,7 +721,6 @@ ea_hands_off_banana_plantation_0 = {
 	}
 }
 ea_hands_off_banana_plantation_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_banana_plantation_2
 	NOT = {
 		OR = {
@@ -767,7 +759,6 @@ ea_can_upgrade_banana_plantation = {
 	}
 }
 ea_hands_off_chemical_plant_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_chemical_plant_0
 	NOT = {
 		OR = {
@@ -803,7 +794,6 @@ ea_can_upgrade_chemical_plant = {
 	}
 }
 ea_hands_off_coal_mine_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_coal_mine_0
 	NOT = {
 		OR = {
@@ -815,7 +805,6 @@ ea_hands_off_coal_mine_0 = {
 	}
 }
 ea_hands_off_coal_mine_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_coal_mine_1
 	NOT = {
 		OR = {
@@ -826,7 +815,6 @@ ea_hands_off_coal_mine_1 = {
 	}
 }
 ea_hands_off_coal_mine_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_coal_mine_2
 	NOT = {
 		OR = {
@@ -836,7 +824,6 @@ ea_hands_off_coal_mine_2 = {
 	}
 }
 ea_hands_off_coal_mine_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_coal_mine_3
 	NOT = {
 		OR = {
@@ -919,7 +906,6 @@ ea_can_upgrade_coal_mine = {
 	}
 }
 ea_hands_off_coffee_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_coffee_plantation_0
 	NOT = {
 		OR = {
@@ -930,7 +916,6 @@ ea_hands_off_coffee_plantation_0 = {
 	}
 }
 ea_hands_off_coffee_plantation_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_coffee_plantation_1
 	NOT = {
 		OR = {
@@ -940,7 +925,6 @@ ea_hands_off_coffee_plantation_1 = {
 	}
 }
 ea_hands_off_coffee_plantation_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_coffee_plantation_3
 	NOT = {
 		OR = {
@@ -997,7 +981,6 @@ ea_can_upgrade_coffee_plantation = {
 	}
 }
 ea_hands_off_copper_mine_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_copper_mine_0
 	NOT = {
 		OR = {
@@ -1009,7 +992,6 @@ ea_hands_off_copper_mine_0 = {
 	}
 }
 ea_hands_off_copper_mine_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_copper_mine_1
 	NOT = {
 		OR = {
@@ -1020,7 +1002,6 @@ ea_hands_off_copper_mine_1 = {
 	}
 }
 ea_hands_off_copper_mine_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_copper_mine_2
 	NOT = {
 		OR = {
@@ -1030,7 +1011,6 @@ ea_hands_off_copper_mine_2 = {
 	}
 }
 ea_hands_off_copper_mine_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_copper_mine_3
 	NOT = {
 		OR = {
@@ -1113,7 +1093,6 @@ ea_can_upgrade_copper_mine = {
 	}
 }
 ea_hands_off_cotton_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_cotton_plantation_0
 	NOT = {
 		OR = {
@@ -1123,7 +1102,6 @@ ea_hands_off_cotton_plantation_0 = {
 	}
 }
 ea_hands_off_cotton_plantation_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_cotton_plantation_2
 	NOT = {
 		OR = {
@@ -1162,7 +1140,6 @@ ea_can_upgrade_cotton_plantation = {
 	}
 }
 ea_hands_off_dye_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_dye_plantation_0
 	NOT = {
 		OR = {
@@ -1172,7 +1149,6 @@ ea_hands_off_dye_plantation_0 = {
 	}
 }
 ea_hands_off_dye_plantation_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_dye_plantation_2
 	NOT = {
 		OR = {
@@ -1211,7 +1187,6 @@ ea_can_upgrade_dye_plantation = {
 	}
 }
 ea_hands_off_explosives_factory_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_explosives_factory_0
 	NOT = {
 		OR = {
@@ -1256,7 +1231,6 @@ ea_can_upgrade_explosives_factory = {
 	}
 }
 ea_hands_off_fishing_wharf_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_fishing_wharf_0
 	NOT = {
 		OR = {
@@ -1267,7 +1241,6 @@ ea_hands_off_fishing_wharf_0 = {
 	}
 }
 ea_hands_off_fishing_wharf_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_fishing_wharf_1
 	NOT = {
 		OR = {
@@ -1330,7 +1303,6 @@ ea_can_upgrade_fishing_wharf = {
 	}
 }
 ea_hands_off_food_industry_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_food_industry_0
 	NOT = {
 		OR = {
@@ -1341,7 +1313,6 @@ ea_hands_off_food_industry_0 = {
 	}
 }
 ea_hands_off_food_industry_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_food_industry_1
 	NOT = {
 		OR = {
@@ -1354,7 +1325,6 @@ ea_hands_off_food_industry_1 = {
 	}
 }
 ea_hands_off_food_industry_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_food_industry_3
 	NOT = {
 		OR = {
@@ -1434,7 +1404,6 @@ ea_can_upgrade_food_industry = {
 	}
 }
 ea_hands_off_furniture_manufactory_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_furniture_manufactory_0
 	NOT = {
 		OR = {
@@ -1445,7 +1414,6 @@ ea_hands_off_furniture_manufactory_0 = {
 	}
 }
 ea_hands_off_furniture_manufactory_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_furniture_manufactory_2
 	NOT = {
 		OR = {
@@ -1508,7 +1476,6 @@ ea_can_upgrade_furniture_manufactory = {
 	}
 }
 ea_hands_off_glassworks_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_glassworks_0
 	NOT = {
 		OR = {
@@ -1520,7 +1487,6 @@ ea_hands_off_glassworks_0 = {
 	}
 }
 ea_hands_off_glassworks_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_glassworks_2
 	NOT = {
 		OR = {
@@ -1574,7 +1540,6 @@ ea_can_upgrade_glassworks = {
 	}
 }
 ea_hands_off_gold_mine_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_gold_mine_0
 	NOT = {
 		OR = {
@@ -1586,7 +1551,6 @@ ea_hands_off_gold_mine_0 = {
 	}
 }
 ea_hands_off_gold_mine_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_gold_mine_1
 	NOT = {
 		OR = {
@@ -1597,7 +1561,6 @@ ea_hands_off_gold_mine_1 = {
 	}
 }
 ea_hands_off_gold_mine_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_gold_mine_2
 	NOT = {
 		OR = {
@@ -1607,7 +1570,6 @@ ea_hands_off_gold_mine_2 = {
 	}
 }
 ea_hands_off_gold_mine_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_gold_mine_3
 	NOT = {
 		OR = {
@@ -1690,7 +1652,6 @@ ea_can_upgrade_gold_mine = {
 	}
 }
 ea_hands_off_iron_mine_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_iron_mine_0
 	NOT = {
 		OR = {
@@ -1702,7 +1663,6 @@ ea_hands_off_iron_mine_0 = {
 	}
 }
 ea_hands_off_iron_mine_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_iron_mine_1
 	NOT = {
 		OR = {
@@ -1713,7 +1673,6 @@ ea_hands_off_iron_mine_1 = {
 	}
 }
 ea_hands_off_iron_mine_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_iron_mine_2
 	NOT = {
 		OR = {
@@ -1723,7 +1682,6 @@ ea_hands_off_iron_mine_2 = {
 	}
 }
 ea_hands_off_iron_mine_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_iron_mine_3
 	NOT = {
 		OR = {
@@ -1806,7 +1764,6 @@ ea_can_upgrade_iron_mine = {
 	}
 }
 ea_hands_off_lead_mine_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_lead_mine_0
 	NOT = {
 		OR = {
@@ -1818,7 +1775,6 @@ ea_hands_off_lead_mine_0 = {
 	}
 }
 ea_hands_off_lead_mine_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_lead_mine_1
 	NOT = {
 		OR = {
@@ -1829,7 +1785,6 @@ ea_hands_off_lead_mine_1 = {
 	}
 }
 ea_hands_off_lead_mine_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_lead_mine_2
 	NOT = {
 		OR = {
@@ -1839,7 +1794,6 @@ ea_hands_off_lead_mine_2 = {
 	}
 }
 ea_hands_off_lead_mine_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_lead_mine_3
 	NOT = {
 		OR = {
@@ -1922,7 +1876,6 @@ ea_can_upgrade_lead_mine = {
 	}
 }
 ea_hands_off_livestock_ranch_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_livestock_ranch_0
 	NOT = {
 		OR = {
@@ -1934,7 +1887,6 @@ ea_hands_off_livestock_ranch_0 = {
 	}
 }
 ea_hands_off_livestock_ranch_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_livestock_ranch_2
 	NOT = {
 		OR = {
@@ -1945,7 +1897,6 @@ ea_hands_off_livestock_ranch_2 = {
 	}
 }
 ea_hands_off_livestock_ranch_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_livestock_ranch_3
 	NOT = {
 		OR = {
@@ -2025,7 +1976,6 @@ ea_can_upgrade_livestock_ranch = {
 	}
 }
 ea_hands_off_logging_camp_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_logging_camp_0
 	NOT = {
 		OR = {
@@ -2036,7 +1986,6 @@ ea_hands_off_logging_camp_0 = {
 	}
 }
 ea_hands_off_logging_camp_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_logging_camp_2
 	NOT = {
 		OR = {
@@ -2047,7 +1996,6 @@ ea_hands_off_logging_camp_2 = {
 	}
 }
 ea_hands_off_logging_camp_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_logging_camp_3
 	NOT = {
 		OR = {
@@ -2119,7 +2067,6 @@ ea_can_upgrade_logging_camp = {
 	}
 }
 ea_hands_off_maize_farm_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_maize_farm_0
 	NOT = {
 		OR = {
@@ -2131,7 +2078,6 @@ ea_hands_off_maize_farm_0 = {
 	}
 }
 ea_hands_off_maize_farm_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_maize_farm_2
 	NOT = {
 		OR = {
@@ -2212,7 +2158,6 @@ ea_can_upgrade_maize_farm = {
 	}
 }
 ea_hands_off_millet_farm_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_millet_farm_0
 	NOT = {
 		OR = {
@@ -2224,7 +2169,6 @@ ea_hands_off_millet_farm_0 = {
 	}
 }
 ea_hands_off_millet_farm_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_millet_farm_2
 	NOT = {
 		OR = {
@@ -2305,7 +2249,6 @@ ea_can_upgrade_millet_farm = {
 	}
 }
 ea_hands_off_motor_industry_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_motor_industry_0
 	NOT = {
 		OR = {
@@ -2316,7 +2259,6 @@ ea_hands_off_motor_industry_0 = {
 	}
 }
 ea_hands_off_motor_industry_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_motor_industry_1
 	NOT = {
 		OR = {
@@ -2379,7 +2321,6 @@ ea_can_upgrade_motor_industry = {
 	}
 }
 ea_hands_off_munition_plant_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_munition_plant_0
 	NOT = {
 		OR = {
@@ -2389,7 +2330,6 @@ ea_hands_off_munition_plant_0 = {
 	}
 }
 ea_hands_off_munition_plant_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_munition_plant_1
 	NOT = {
 		OR = {
@@ -2436,7 +2376,6 @@ ea_can_upgrade_munition_plant = {
 	}
 }
 ea_hands_off_oil_rig_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_oil_rig_0
 	NOT = {
 		OR = {
@@ -2446,7 +2385,6 @@ ea_hands_off_oil_rig_0 = {
 	}
 }
 ea_hands_off_oil_rig_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_oil_rig_1
 	NOT = {
 		OR = {
@@ -2493,7 +2431,6 @@ ea_can_upgrade_oil_rig = {
 	}
 }
 ea_hands_off_opium_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_opium_plantation_0
 	NOT = {
 		OR = {
@@ -2503,7 +2440,6 @@ ea_hands_off_opium_plantation_0 = {
 	}
 }
 ea_hands_off_opium_plantation_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_opium_plantation_1
 	NOT = {
 		OR = {
@@ -2542,7 +2478,6 @@ ea_can_upgrade_opium_plantation = {
 	}
 }
 ea_hands_off_paper_mill_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_paper_mill_0
 	NOT = {
 		OR = {
@@ -2553,7 +2488,6 @@ ea_hands_off_paper_mill_0 = {
 	}
 }
 ea_hands_off_paper_mill_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_paper_mill_1
 	NOT = {
 		OR = {
@@ -2607,7 +2541,6 @@ ea_can_upgrade_paper_mill = {
 	}
 }
 ea_hands_off_port_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_port_0
 	NOT = {
 		OR = {
@@ -2652,7 +2585,6 @@ ea_can_upgrade_port = {
 	}
 }
 ea_hands_off_power_plant_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_power_plant_0
 	NOT = {
 		OR = {
@@ -2688,7 +2620,6 @@ ea_can_upgrade_power_plant = {
 	}
 }
 ea_hands_off_railway_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_railway_0
 	NOT = {
 		OR = {
@@ -2703,7 +2634,6 @@ ea_hands_off_railway_0 = {
 	}
 }
 ea_hands_off_railway_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_railway_1
 	NOT = {
 		OR = {
@@ -2794,7 +2724,6 @@ ea_can_upgrade_railway = {
 	}
 }
 ea_hands_off_rice_farm_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_rice_farm_0
 	NOT = {
 		OR = {
@@ -2807,7 +2736,6 @@ ea_hands_off_rice_farm_0 = {
 	}
 }
 ea_hands_off_rice_farm_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_rice_farm_2
 	NOT = {
 		OR = {
@@ -2875,7 +2803,6 @@ ea_can_upgrade_rice_farm = {
 	}
 }
 ea_hands_off_rubber_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_rubber_plantation_0
 	NOT = {
 		OR = {
@@ -2885,7 +2812,6 @@ ea_hands_off_rubber_plantation_0 = {
 	}
 }
 ea_hands_off_rubber_plantation_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_rubber_plantation_2
 	NOT = {
 		OR = {
@@ -2924,7 +2850,6 @@ ea_can_upgrade_rubber_plantation = {
 	}
 }
 ea_hands_off_rye_farm_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_rye_farm_0
 	NOT = {
 		OR = {
@@ -2936,7 +2861,6 @@ ea_hands_off_rye_farm_0 = {
 	}
 }
 ea_hands_off_rye_farm_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_rye_farm_2
 	NOT = {
 		OR = {
@@ -3017,7 +2941,6 @@ ea_can_upgrade_rye_farm = {
 	}
 }
 ea_hands_off_shipyard_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_shipyard_0
 	NOT = {
 		OR = {
@@ -3061,7 +2984,6 @@ ea_can_upgrade_shipyard = {
 	}
 }
 ea_hands_off_silk_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_silk_plantation_0
 	NOT = {
 		OR = {
@@ -3071,7 +2993,6 @@ ea_hands_off_silk_plantation_0 = {
 	}
 }
 ea_hands_off_silk_plantation_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_silk_plantation_1
 	NOT = {
 		OR = {
@@ -3110,7 +3031,6 @@ ea_can_upgrade_silk_plantation = {
 	}
 }
 ea_hands_off_steel_mill_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_steel_mill_0
 	NOT = {
 		OR = {
@@ -3122,7 +3042,6 @@ ea_hands_off_steel_mill_0 = {
 	}
 }
 ea_hands_off_steel_mill_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_steel_mill_1
 	NOT = {
 		OR = {
@@ -3184,7 +3103,6 @@ ea_can_upgrade_steel_mill = {
 	}
 }
 ea_hands_off_sugar_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_sugar_plantation_0
 	NOT = {
 		OR = {
@@ -3194,7 +3112,6 @@ ea_hands_off_sugar_plantation_0 = {
 	}
 }
 ea_hands_off_sugar_plantation_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_sugar_plantation_1
 	NOT = {
 		OR = {
@@ -3206,7 +3123,6 @@ ea_hands_off_sugar_plantation_1 = {
 	}
 }
 ea_hands_off_sugar_plantation_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_sugar_plantation_3
 	NOT = {
 		OR = {
@@ -3271,7 +3187,6 @@ ea_can_upgrade_sugar_plantation = {
 	}
 }
 ea_hands_off_sulfur_mine_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_sulfur_mine_0
 	NOT = {
 		OR = {
@@ -3283,7 +3198,6 @@ ea_hands_off_sulfur_mine_0 = {
 	}
 }
 ea_hands_off_sulfur_mine_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_sulfur_mine_1
 	NOT = {
 		OR = {
@@ -3294,7 +3208,6 @@ ea_hands_off_sulfur_mine_1 = {
 	}
 }
 ea_hands_off_sulfur_mine_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_sulfur_mine_2
 	NOT = {
 		OR = {
@@ -3304,7 +3217,6 @@ ea_hands_off_sulfur_mine_2 = {
 	}
 }
 ea_hands_off_sulfur_mine_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_sulfur_mine_3
 	NOT = {
 		OR = {
@@ -3387,7 +3299,6 @@ ea_can_upgrade_sulfur_mine = {
 	}
 }
 ea_hands_off_tea_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_tea_plantation_0
 	NOT = {
 		OR = {
@@ -3397,7 +3308,6 @@ ea_hands_off_tea_plantation_0 = {
 	}
 }
 ea_hands_off_tea_plantation_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_tea_plantation_2
 	NOT = {
 		OR = {
@@ -3436,7 +3346,6 @@ ea_can_upgrade_tea_plantation = {
 	}
 }
 ea_hands_off_textile_mill_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_textile_mill_0
 	NOT = {
 		OR = {
@@ -3448,7 +3357,6 @@ ea_hands_off_textile_mill_0 = {
 	}
 }
 ea_hands_off_textile_mill_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_textile_mill_2
 	NOT = {
 		OR = {
@@ -3510,7 +3418,6 @@ ea_can_upgrade_textile_mill = {
 	}
 }
 ea_hands_off_tobacco_plantation_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_tobacco_plantation_0
 	NOT = {
 		OR = {
@@ -3520,7 +3427,6 @@ ea_hands_off_tobacco_plantation_0 = {
 	}
 }
 ea_hands_off_tobacco_plantation_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_tobacco_plantation_1
 	NOT = {
 		OR = {
@@ -3531,7 +3437,6 @@ ea_hands_off_tobacco_plantation_1 = {
 	}
 }
 ea_hands_off_tobacco_plantation_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_tobacco_plantation_2
 	NOT = {
 		OR = {
@@ -3543,7 +3448,6 @@ ea_hands_off_tobacco_plantation_2 = {
 	}
 }
 ea_hands_off_tobacco_plantation_3 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_tobacco_plantation_3
 	NOT = {
 		OR = {
@@ -3618,7 +3522,6 @@ ea_can_upgrade_tobacco_plantation = {
 	}
 }
 ea_hands_off_tooling_workshop_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_tooling_workshop_0
 	NOT = {
 		OR = {
@@ -3630,7 +3533,6 @@ ea_hands_off_tooling_workshop_0 = {
 	}
 }
 ea_hands_off_tooling_workshop_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_tooling_workshop_1
 	NOT = {
 		OR = {
@@ -3701,7 +3603,6 @@ ea_can_upgrade_tooling_workshop = {
 	}
 }
 ea_hands_off_vineyard_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_vineyard_0
 	NOT = {
 		OR = {
@@ -3711,7 +3612,6 @@ ea_hands_off_vineyard_0 = {
 	}
 }
 ea_hands_off_vineyard_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_vineyard_1
 	NOT = {
 		OR = {
@@ -3750,7 +3650,6 @@ ea_can_upgrade_vineyard = {
 	}
 }
 ea_hands_off_whaling_station_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_whaling_station_0
 	NOT = {
 		OR = {
@@ -3761,7 +3660,6 @@ ea_hands_off_whaling_station_0 = {
 	}
 }
 ea_hands_off_whaling_station_1 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_whaling_station_1
 	NOT = {
 		OR = {
@@ -3824,7 +3722,6 @@ ea_can_upgrade_whaling_station = {
 	}
 }
 ea_hands_off_wheat_farm_0 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_wheat_farm_0
 	NOT = {
 		OR = {
@@ -3837,7 +3734,6 @@ ea_hands_off_wheat_farm_0 = {
 	}
 }
 ea_hands_off_wheat_farm_2 = {
-	owner = { NOT = { has_variable = ea_protect_off } }
 	has_variable = ea_r_wheat_farm_2
 	NOT = {
 		OR = {

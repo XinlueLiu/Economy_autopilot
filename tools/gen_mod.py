@@ -30,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "data" / "tables.json"
+PICTURES = ROOT / "data" / "event_pictures.json"
 MOD = ROOT / "mod" / "economy_autopilot"
 
 BOM = "\ufeff"
@@ -47,6 +48,7 @@ BUILD_STATE_COOLDOWN_DAYS = 120  # one queued level per building type and state
 GOOD_DONE_DAYS = 25  # one queued level per good per monthly pass
 UPGRADES_PER_TYPE_PER_PASS = 2  # states switched per building type per pass
 STAFFED_OCCUPANCY = 0.8
+DEBUG_LOG = True  # test builds write each change to the game's debug log; set False for a release
 WAGE_PER_WORKER = 0.05  # rough weekly wage, so methods that free workers rank higher  # an existing building this full and profitable grows first
 
 # Groups whose methods follow laws or ownership, not technology: never touched.
@@ -312,9 +314,8 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
         groups = [g for g in building_groups(b, tables) if g.kind != "skip"]
         for group in groups:
             # The player changed this group by hand if it no longer runs the
-            # method the mod last set.
+            # method the mod last set; the mod then leaves it alone for good.
             s.open(hands_off(group))
-            s.line("owner = { NOT = { has_variable = ea_protect_off } }")
             s.line(f"has_variable = {record_var(group)}")
             s.open("NOT")
             s.open("OR")
@@ -401,7 +402,8 @@ def _upgrade_options(tables: dict, group: Group) -> list[tuple[str, list[tuple[s
 
 
 def _log(s: Script, message: str) -> None:
-    s.line(f'if = {{ limit = {{ owner = {{ has_variable = ea_verbose }} }} debug_log = "{message}" }}')
+    if DEBUG_LOG:
+        s.line(f'debug_log = "{message}"')
 
 
 def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[str]]) -> str:
@@ -513,6 +515,12 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
     s.close()
     s.line()
 
+    s.line("# Country scope: one log line per monthly pass (empty when DEBUG_LOG is off).")
+    s.open("ea_log_monthly_pass")
+    _log(s, "Economy Autopilot: monthly pass")
+    s.close()
+    s.line()
+
     s.line("# Auto-build. State scope: queue one level and count it.")
     builders = sorted({b for bs in prods.values() for b in bs})
     for b in builders:
@@ -570,17 +578,6 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
             )
     s.close()
 
-    s.line()
-    s.line("# State scope: forget every method record (decision 'release my changes').")
-    s.open("ea_clear_records")
-    for b in managed:
-        for group in building_groups(b, tables):
-            if group.kind != "skip":
-                s.line(f"remove_variable = {record_var(group)}")
-                s.line(f"remove_variable = {strike_var(group)}")
-        if any(g.kind != "skip" for g in building_groups(b, tables)):
-            s.line(f"remove_variable = ea_cd_{short(b)}")
-    s.close()
     return HEADER + s.text()
 
 
@@ -588,7 +585,32 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
 # Settings: one decision opens a window (an event) with a few menus.
 
 EVENTS_NS = "ea_settings"
-MAIN, BUILDINGS, CONSTRUCTION, ADVANCED = 1, 2, 3, 4
+
+# Picture for the settings window: the first of the game's own event pictures
+# whose name has one of these words (Lue picked "factory floor"), skipping
+# names with any of the AVOID words. data/event_pictures.json lists what the
+# installed game has; without it the window has no picture.
+PICTURE_WANT = ("factory", "industr", "assembly", "workshop", "machin", "worker")
+PICTURE_AVOID = ("fire", "strike", "riot", "explo", "accident", "child", "protest", "death", "dead", "war", "revolt")
+
+
+def load_pictures(path: Path = PICTURES) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def pick_picture(pictures: dict) -> tuple[str, str] | None:
+    """Return ("video" or "texture", value) for the settings window, or None."""
+    def name(item: str) -> str:
+        return item.rsplit("/", 1)[-1].lower()
+
+    for word in PICTURE_WANT:
+        for kind, key in (("video", "media_aliases"), ("video", "videos"), ("texture", "textures")):
+            for item in pictures.get(key, []):
+                n = name(item)
+                if word in n and not any(bad in n for bad in PICTURE_AVOID):
+                    return kind, item
+    return None
+MAIN, BUILDINGS, CONSTRUCTION = 1, 2, 3
 
 
 @dataclass
@@ -671,9 +693,12 @@ def settings_menus() -> list[Menu]:
         + [
             Option([], [], BUILDINGS, "Which buildings it manages...", "管理哪些建筑……"),
             Option([], [], CONSTRUCTION, "Building speed, queue limit, who pays...", "建造速度、队列上限、出资方……"),
-            Option([], [], ADVANCED, "Advanced...", "高级设置……"),
-            Option([], [], None, "Done", "完成", default=True),
-        ],
+        ]
+        + _switch("ea_ai_on", MAIN,
+                  ("Also run for AI countries: ON (turn off)", "也为AI国家运行：开启（点击关闭）"),
+                  ("Also run for AI countries: OFF (turn on)", "也为AI国家运行：关闭（点击开启）"),
+                  is_global=True)
+        + [Option([], [], None, "Done", "完成", default=True)],
     )
     cats = (
         ("factories", "Factories", "工厂"),
@@ -733,31 +758,7 @@ def settings_menus() -> list[Menu]:
                   ("Paid by: the government (switch to the investment pool)", "出资方：政府（点击改为投资池）"))
         + [Option([], [], MAIN, back_en, back_zh, default=True)],
     )
-    advanced = Menu(
-        ADVANCED,
-        ("Economy Autopilot: advanced", "经济托管：高级设置"),
-        ("When you change a production method by hand, the autopilot leaves that building's method alone "
-         "in that state unless you turn this protection off.",
-         "你手动更改过的生产方式，经济托管不会再动（除非你关闭这项保护）。"),
-        _switch("ea_protect_off", ADVANCED,
-                ("Methods I set by hand: the autopilot may change them (protect them)",
-                 "我手动设置的生产方式：经济托管可以修改（点击保护）"),
-                ("Methods I set by hand: protected (let the autopilot change them)",
-                 "我手动设置的生产方式：受保护（点击允许经济托管修改）"))
-        + [Option([], ["every_scope_state = { ea_clear_records = yes }"], ADVANCED,
-                  "Forget which methods I set by hand", "忘记我手动设置过哪些生产方式")]
-        + _switch("ea_verbose", ADVANCED,
-                  ("Write each change to the debug log: ON (turn off)", "把每次更改写入调试日志：开启（点击关闭）"),
-                  ("Write each change to the debug log: OFF (turn on)", "把每次更改写入调试日志：关闭（点击开启）"))
-        + _switch("ea_ai_on", ADVANCED,
-                  ("AI countries: the autopilot runs for them too (players only)",
-                   "AI国家：经济托管也为它们运行（点击改为只为玩家运行）"),
-                  ("AI countries: the autopilot does not run for them (run for them too)",
-                   "AI国家：经济托管不为它们运行（点击也为它们运行）"),
-                  is_global=True)
-        + [Option([], [], MAIN, back_en, back_zh, default=True)],
-    )
-    return [main, buildings, construction, advanced]
+    return [main, buildings, construction]
 
 
 DECISION = "ea_dec_settings"
@@ -782,7 +783,7 @@ def write_decisions() -> str:
     return HEADER + s.text()
 
 
-def write_events(menus: list[Menu]) -> str:
+def write_events(menus: list[Menu], picture: tuple[str, str] | None = None) -> str:
     s = Script()
     s.line(f"namespace = {EVENTS_NS}")
     s.line()
@@ -791,7 +792,8 @@ def write_events(menus: list[Menu]) -> str:
         s.line("type = country_event")
         s.line(f"title = {menu.event}.t")
         s.line(f"desc = {menu.event}.d")
-        s.line('icon = "gfx/interface/icons/event_icons/event_industry.dds"')
+        if picture:
+            s.line(f'event_image = {{ {picture[0]} = "{picture[1]}" }}')
         s.line("duration = 3")
         for i, opt in enumerate(menu.options):
             s.open("option")
@@ -881,7 +883,7 @@ def write_rules_doc(tables: dict, managed: dict[str, str], prods: dict[str, list
 # --------------------------------------------------------------------------
 
 
-def outputs(tables: dict) -> dict[Path, str]:
+def outputs(tables: dict, pictures: dict | None = None) -> dict[Path, str]:
     managed = managed_buildings(tables)
     prods = producers(tables, managed)
     menus = settings_menus()
@@ -889,7 +891,7 @@ def outputs(tables: dict) -> dict[Path, str]:
         MOD / "common/scripted_triggers/ea_generated_triggers.txt": BOM + write_triggers(tables, managed, prods),
         MOD / "common/scripted_effects/ea_generated_effects.txt": BOM + write_effects(tables, managed, prods),
         MOD / "common/decisions/ea_settings_decisions.txt": BOM + write_decisions(),
-        MOD / "events/ea_settings_events.txt": BOM + write_events(menus),
+        MOD / "events/ea_settings_events.txt": BOM + write_events(menus, pick_picture(load_pictures() if pictures is None else pictures)),
         MOD / "localization/english/ea_generated_l_english.yml": write_loc(menus, "english"),
         MOD / "localization/simp_chinese/ea_generated_l_simp_chinese.yml": write_loc(menus, "simp_chinese"),
         ROOT / "docs/upgrade_rules.md": write_rules_doc(tables, managed, prods),
@@ -901,6 +903,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="fail if a generated file is out of date")
     parser.add_argument("--tables", type=Path, default=TABLES)
     args = parser.parse_args(argv)
+    picture = pick_picture(load_pictures())
+    print(f"settings window picture: {picture[1] if picture else 'none (no matching data/event_pictures.json)'}")
     stale = []
     for path, text in outputs(load_tables(args.tables)).items():
         old = path.read_text(encoding="utf-8") if path.exists() else None

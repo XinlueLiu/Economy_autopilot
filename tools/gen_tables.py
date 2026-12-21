@@ -322,11 +322,40 @@ def script_names(docs: Path) -> dict[str, list[str]]:
     return names
 
 
+def event_pictures(gfx: Path) -> dict[str, list[str]]:
+    """Names of the event pictures the game ships, for checking event_image.
+
+    Records file paths only (no contents): videos (.bk2) and textures (.dds)
+    under any event_pictures folder, as `gfx/...` paths, and the names defined
+    in media alias files (any .txt under a folder whose name contains
+    media_alias), which events can use as `video = name`.
+    """
+    videos, textures, aliases = set(), set(), set()
+    for path in gfx.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = "gfx/" + path.relative_to(gfx).as_posix()
+        parts = [p.lower() for p in path.relative_to(gfx).parts]
+        if any("event_pictures" in p for p in parts[:-1]):
+            if path.suffix.lower() == ".bk2":
+                videos.add(rel)
+            elif path.suffix.lower() == ".dds":
+                textures.add(rel)
+        if path.suffix.lower() == ".txt" and any("media_alias" in p for p in parts[:-1]):
+            try:
+                pairs = parse(path.read_text(encoding="utf-8-sig", errors="replace"))
+            except ParseError:
+                continue
+            aliases.update(k for k, v in pairs if isinstance(v, list))
+    return {"media_aliases": sorted(aliases), "textures": sorted(textures), "videos": sorted(videos)}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--common", required=True, type=Path, help="the game's common folder, or a copy of it")
     parser.add_argument("--out", default=Path("data/tables.json"), type=Path)
     parser.add_argument("--docs", type=Path, help="folder holding the script_docs logs (searched recursively)")
+    parser.add_argument("--gfx", type=Path, help="the game's gfx folder; writes event_pictures.json beside --out")
     args = parser.parse_args(argv)
 
     tables = build_tables(args.common)
@@ -340,6 +369,14 @@ def main(argv: list[str] | None = None) -> int:
         for log, entries in names.items():
             if not entries:
                 print(f"warning: no {log}.log found under {args.docs}", file=sys.stderr)
+    if args.gfx is not None:
+        pictures = event_pictures(args.gfx)
+        pics_out = args.out.with_name("event_pictures.json")
+        pics_out.parent.mkdir(parents=True, exist_ok=True)
+        pics_out.write_text(json.dumps(pictures, indent=1) + "\n", encoding="utf-8")
+        print(", ".join(f"{len(v)} {k}" for k, v in pictures.items()) + f" -> {pics_out}")
+        if not any(pictures.values()):
+            print(f"warning: no event pictures found under {args.gfx}", file=sys.stderr)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(tables, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     print(

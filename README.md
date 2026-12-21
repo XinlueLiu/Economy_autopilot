@@ -54,23 +54,25 @@ that can only be confirmed in game; see [What to check in game](#what-to-check-i
 
 ## Settings
 
-Open the Decisions panel and take **Economy Autopilot settings**. A window
-opens; every line shows how a setting is now and clicking it changes it (the
-window reopens so you see the new value). Rarely used settings sit behind
-three sub-menus.
+Open the Decisions panel and take **Economy Autopilot settings** (经济托管设置).
+A window opens; every line shows how a setting is now and clicking it changes
+it (the window reopens so you see the new value).
 
 | Where | Setting | Default |
 |---|---|---|
 | Main window | Smart upgrades | on |
 | Main window | Auto-build | on |
+| Main window | Also run for AI countries (applies to every country) | off |
 | Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants | all managed |
 | Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
 | Building speed, queue limit, who pays | Wait while the construction queue is over 13, 26 or 52 weeks | 26 |
 | Building speed, queue limit, who pays | Paid by the government or the investment pool | government |
-| Advanced | Methods I set by hand are protected | on |
-| Advanced | Forget which methods I set by hand | (one-off) |
-| Advanced | Write each change to the debug log | off |
-| Advanced | Also run for AI countries (applies to every country) | off |
+
+A production method you change by hand is always left alone from then on.
+
+This test build writes every change and a "monthly pass" line to the game's
+debug log. To build a release without it, set `DEBUG_LOG = False` at the top
+of `tools/gen_mod.py` and run `py tools\gen_mod.py`.
 
 Auto-build also waits while you are in default or have no gold reserves.
 Barracks, naval bases, government buildings, universities, the construction
@@ -104,16 +106,15 @@ value at base prices after a rough wage bill. Groups that choose a product
 lists, for every building, which groups it manages and in what order.
 
 If you change a method by hand, the mod leaves that method group in that
-state alone from then on (unless you turn protection off or take "Forget my
-manual method changes").
+state alone from then on.
 
 ## Test in game
 
 1. Start a new game with only this mod (any country; Great Britain 1836 has a
    lot to upgrade). It also works on an existing save.
 2. Open Decisions: you should see one decision, Economy Autopilot settings
-   (in Chinese if your game is in Chinese). Take it, open Advanced and turn on
-   "write each change to the debug log". Click Back and Done.
+   (经济托管设置 in Chinese). Take it: the window should show a factory
+   picture and the settings. Click Done.
 3. Unpause and let three months pass.
 4. Check: the construction queue gains up to 3 levels a month from the mod
    and stops adding while it is longer than 26 weeks; farms move to tools,
@@ -145,10 +146,9 @@ The first list shows which files the last session wrote. The second command
 shows errors that come from this mod (empty is good); it reads only
 `error.log` and the most recently written debug log, so old runs don't show
 up. The third
-shows what the mod did, if you took "write each change to the debug log".
+shows what the mod did (test builds log every change).
 
-**Did the monthly pass run?** With the debug log setting on, every managed
-country writes `Economy Autopilot: monthly pass` once a month, even when
+**Did the monthly pass run?** In a test build every managed country writes `Economy Autopilot: monthly pass` once a month, even when
 nothing changes, so after three months you should see about three such lines.
 Without it, look in game: levels you didn't queue appear in the construction
 queue (up to 3 a month), and buildings switch methods (for example farms to
@@ -165,11 +165,10 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    `on_actions = { ... }` list, which the engine merges with the game's own.
    If nothing ever happens and error.log mentions `ea_on_monthly_pulse`, this
    is the cause.
-2. **The settings window.** It is an event opened with
-   `trigger_event = { id = ... popup = yes }`. If taking the decision shows
-   nothing, or the window opens only as a notification, that's the part to
-   fix; error.log would also name a missing icon file if
-   `event_icons/event_industry.dds` isn't in 1.15.
+2. **The settings window.** Confirmed in game: the decision opens it with
+   `trigger_event = { id = ... popup = yes }`. Its picture is chosen from
+   `data/event_pictures.json`, the list of pictures your install ships (see
+   Development), so the lint can check it exists.
 3. **Decision file keys.** Confirmed in the first test: 1.15 takes `ai_chance`
    as a script value (`{ value = 0 }`), not `{ base = 0 }`. `is_shown`,
    `possible` and `when_taken` match the vic3-tiger linter's decision rules.
@@ -195,7 +194,9 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
 ## Development
 
 - `tools/gen_tables.py` builds `data/tables.json` and `data/script_names.json`
-  from the game's files (see [docs/design.md](docs/design.md)). Standard
+  from the game's files (see [docs/design.md](docs/design.md)); with
+  `--gfx` it also lists the event pictures the game ships in
+  `data/event_pictures.json` (file and alias names only). Standard
   library only. Paradox's own files are never committed.
 - `tools/gen_mod.py` writes the per-building script, the settings decision
   and window, their English and Chinese text and `docs/upgrade_rules.md` from
