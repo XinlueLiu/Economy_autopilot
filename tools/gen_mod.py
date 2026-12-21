@@ -411,6 +411,22 @@ def _upgrade_options(tables: dict, group: Group) -> list[tuple[str, list[tuple[s
 # Effects
 
 
+LOG_MESSAGES = {
+    "money_pause": "auto-build paused (losing money, borrowing or gold below a quarter of its limit)",
+    "money_income": "  money check: weekly balance is negative",
+    "money_loans": "  money check: taking loans",
+    "money_gold": "  money check: gold reserves below a quarter of their limit",
+    "cs_queue_short": "construction sector: queue is under the limit, no new level needed",
+    "cs_queue_first": "construction sector: queue over the limit, will add levels if it still is next month",
+    "cs_build_off": "construction sector: skipped, auto-build is off or the construction sector is left to you",
+    "cs_money": "construction sector: skipped for money",
+    "cs_no_state": "construction sector: no state can take another level",
+    "cs_queued": "construction sector: queued a level",
+    "admin_queued": "queued government administration",
+    "admin_no_state": "government administration: no state can take another level",
+}
+
+
 def _log(s: Script, message: str) -> None:
     if DEBUG_LOG:
         s.line(f'debug_log = "{message}"')
@@ -529,10 +545,11 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
     s.open("ea_log_monthly_pass")
     _log(s, "Economy Autopilot: monthly pass")
     s.close()
-    s.line("# Country scope: logged when auto-build skips a month for money.")
-    s.open("ea_log_money_pause")
-    _log(s, "Economy Autopilot: auto-build paused (losing money, borrowing or gold below a quarter of its limit)")
-    s.close()
+    s.line("# Log lines the hand-written effects call (empty when DEBUG_LOG is off).")
+    for name, message in LOG_MESSAGES.items():
+        s.open(f"ea_log_{name}")
+        _log(s, f"Economy Autopilot: {message}")
+        s.close()
     s.line()
 
     s.line("# Auto-build. State scope: queue one level and count it.")

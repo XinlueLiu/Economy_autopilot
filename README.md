@@ -11,9 +11,10 @@ your time on diplomacy and war:
   is short of. It grows a staffed, profitable building first, and otherwise
   starts one in a state that has none, so you don't have to seed one building
   per state and turn on auto-expand.
-- **Bureaucracy top-up:** while your bureaucracy is short, adds up to two
-  government administration levels a month, in the most populous states
-  first, until it is back above zero with a small buffer.
+- **Bureaucracy top-up:** while your bureaucracy is short, adds government
+  administration levels in the most populous states first, more per month
+  the bigger the shortfall (2 a month when slightly short, up to 40 when
+  thousands short), until it is back above zero with a small buffer.
 - **Settings:** one decision opens a window to turn each part on or off and
   choose which kinds of building it manages, how fast it builds and who pays.
 
@@ -82,9 +83,10 @@ Auto-build also pauses while money is short: while you lose money each week,
 are taking loans, have gold reserves below a quarter of their limit, or are
 in default. Smart upgrades and the bureaucracy top-up keep running.
 Barracks, naval bases, universities, trade centers and monuments are never
-touched. The construction sector gets one new level a month (government
+touched. The construction sector gets up to two new levels a month (government
 paid) while your construction queue has stayed longer than the limit for two
-monthly checks and money is fine, and its methods (wooden, iron-frame,
+monthly checks and money is fine (the debug log says which of these stopped
+it in a month it didn't build), and its methods (wooden, iron-frame,
 steel-frame, arc-welded) are upgraded like any other building. Government administration is built only by
 the bureaucracy top-up (always paid by the government), and its paperwork
 methods (filing cabinets, switchboards) are upgraded like any other building
@@ -111,9 +113,11 @@ Monthly, for each country it manages:
    transportation or electricity. One level per building type per state every
    four months.
 4. **Bureaucracy.** While bureaucracy is below 20 or the game warns it is
-   running short, up to two government administration levels in incorporated
-   states with over 2 million people first (then 1 million, 300,000, any),
-   one per state every four months, within the queue limit.
+   running short, government administration levels in incorporated states
+   with over 2 million people first (then 1 million, 300,000, any), within
+   the queue limit. Per month: 2, or 5 below -100, 10 below -500, 20 below
+   -2,000, 40 below -5,000. Below -500 a state can take several levels at
+   once; otherwise each state waits four months between levels.
 
 "Better" means later in the game's list and, for groups that make goods, more
 value at base prices after a rough wage bill. Groups that choose a product

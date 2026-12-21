@@ -1,6 +1,6 @@
 ﻿# Economy Autopilot settings. Country scope unless noted.
-# Settings are country variables set by the decisions in
-# common/decisions/ea_settings_decisions.txt; no variable means the default.
+# Settings are country variables set from the settings window
+# (events/ea_settings_events.txt); no variable means the default.
 
 ea_is_managed_country = {
 	OR = {
@@ -44,20 +44,45 @@ ea_short_of_bureaucracy = {
 	}
 }
 
-# May the bureaucracy top-up queue a government administration level now?
+# May the bureaucracy top-up queue another government administration level
+# this month? The monthly cap grows with the deficit, so a large shortfall
+# (Qing starts thousands short) is closed in months, not years.
 ea_admin_room = {
 	ea_manage_bureaucracy = yes
 	in_default = no
 	ea_queue_ok = yes
 	has_variable = ea_admin_built
-	var:ea_admin_built < 2
+	OR = {
+		AND = {
+			bureaucracy < -5000
+			var:ea_admin_built < 40
+		}
+		AND = {
+			bureaucracy < -2000
+			var:ea_admin_built < 20
+		}
+		AND = {
+			bureaucracy < -500
+			var:ea_admin_built < 10
+		}
+		AND = {
+			bureaucracy < -100
+			var:ea_admin_built < 5
+		}
+		var:ea_admin_built < 2
+	}
 }
 
 # State scope: a state that can take one more government administration level.
+# Each state normally waits four months between levels; with a deficit over
+# 500 states may take several levels at once.
 ea_admin_state = {
 	is_incorporated = yes
-	NOT = { has_variable = ea_bcd_government_administration_admin }
 	can_construct_building = building_government_administration
+	OR = {
+		owner = { bureaucracy < -500 }
+		NOT = { has_variable = ea_bcd_government_administration_admin }
+	}
 }
 
 # Money is fine for new buildings: not losing money each week, not borrowing,

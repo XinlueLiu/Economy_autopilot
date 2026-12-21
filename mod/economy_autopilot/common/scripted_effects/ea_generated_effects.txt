@@ -9581,9 +9581,42 @@ ea_upgrade_pass = {
 ea_log_monthly_pass = {
 	debug_log = "Economy Autopilot: monthly pass"
 }
-# Country scope: logged when auto-build skips a month for money.
+# Log lines the hand-written effects call (empty when DEBUG_LOG is off).
 ea_log_money_pause = {
 	debug_log = "Economy Autopilot: auto-build paused (losing money, borrowing or gold below a quarter of its limit)"
+}
+ea_log_money_income = {
+	debug_log = "Economy Autopilot:   money check: weekly balance is negative"
+}
+ea_log_money_loans = {
+	debug_log = "Economy Autopilot:   money check: taking loans"
+}
+ea_log_money_gold = {
+	debug_log = "Economy Autopilot:   money check: gold reserves below a quarter of their limit"
+}
+ea_log_cs_queue_short = {
+	debug_log = "Economy Autopilot: construction sector: queue is under the limit, no new level needed"
+}
+ea_log_cs_queue_first = {
+	debug_log = "Economy Autopilot: construction sector: queue over the limit, will add levels if it still is next month"
+}
+ea_log_cs_build_off = {
+	debug_log = "Economy Autopilot: construction sector: skipped, auto-build is off or the construction sector is left to you"
+}
+ea_log_cs_money = {
+	debug_log = "Economy Autopilot: construction sector: skipped for money"
+}
+ea_log_cs_no_state = {
+	debug_log = "Economy Autopilot: construction sector: no state can take another level"
+}
+ea_log_cs_queued = {
+	debug_log = "Economy Autopilot: construction sector: queued a level"
+}
+ea_log_admin_queued = {
+	debug_log = "Economy Autopilot: queued government administration"
+}
+ea_log_admin_no_state = {
+	debug_log = "Economy Autopilot: government administration: no state can take another level"
 }
 
 # Auto-build. State scope: queue one level and count it.
