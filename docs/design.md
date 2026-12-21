@@ -164,6 +164,7 @@ Defaults come from a game rule, so a new game starts the way the player likes.
 ```
 mod/economy_autopilot/                       the folder that goes in the game's mod folder
   .metadata/metadata.json
+  thumbnail.png                              Steam Workshop and launcher picture (512x512)
   common/on_actions/ea_on_actions.txt        monthly pulse, tech hook
   common/scripted_effects/ea_effects.txt     the monthly pass
   common/scripted_triggers/ea_triggers.txt   settings, build limits
