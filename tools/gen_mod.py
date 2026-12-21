@@ -656,7 +656,7 @@ def settings_menus() -> list[Menu]:
     back_en, back_zh = "Back", "返回"
     main = Menu(
         MAIN,
-        ("Economy Autopilot", "经济自动驾驶"),
+        ("Economy Autopilot", "经济托管"),
         ("Pick a line to change it. Each line shows how it is set now.\n\n"
          "Smart upgrades move your buildings to better production methods where the inputs are available. "
          "Auto-build adds building levels for goods your market is short of.",
@@ -685,15 +685,15 @@ def settings_menus() -> list[Menu]:
     for cat, en, zh in cats:
         building_options += _switch(
             f"ea_skip_{cat}", BUILDINGS,
-            (f"{en}: left to me (let the autopilot manage them)", f"{zh}：由我管理（点击交给自动驾驶）"),
-            (f"{en}: managed by the autopilot (leave them to me)", f"{zh}：由自动驾驶管理（点击交还给我）"),
+            (f"{en}: left to me (let the autopilot manage them)", f"{zh}：由我管理（点击交给托管）"),
+            (f"{en}: managed by the autopilot (leave them to me)", f"{zh}：已托管（点击交还给我）"),
         )
     buildings = Menu(
         BUILDINGS,
-        ("Economy Autopilot: buildings", "经济自动驾驶：管理的建筑"),
+        ("Economy Autopilot: buildings", "经济托管：管理的建筑"),
         ("Choose which kinds of building the autopilot may upgrade and build. "
          "Barracks, naval bases, government buildings and monuments are never touched.",
-         "选择自动驾驶可以升级和建造哪些建筑。兵营、海军基地、政府建筑和奇观永远不会被改动。"),
+         "选择经济托管可以升级和建造哪些建筑。兵营、海军基地、政府建筑和奇观永远不会被改动。"),
         building_options + [Option([], [], MAIN, back_en, back_zh, default=True)],
     )
     speed_en = {
@@ -722,7 +722,7 @@ def settings_menus() -> list[Menu]:
     }
     construction = Menu(
         CONSTRUCTION,
-        ("Economy Autopilot: construction", "经济自动驾驶：建造"),
+        ("Economy Autopilot: construction", "经济托管：建造"),
         ("Auto-build adds levels only while your construction queue is shorter than the limit, "
          "and never while you are in default or out of gold.",
          "只有当建造队列短于上限时才会自动建造；处于违约或国库没有黄金储备时不会建造。"),
@@ -735,15 +735,15 @@ def settings_menus() -> list[Menu]:
     )
     advanced = Menu(
         ADVANCED,
-        ("Economy Autopilot: advanced", "经济自动驾驶：高级设置"),
+        ("Economy Autopilot: advanced", "经济托管：高级设置"),
         ("When you change a production method by hand, the autopilot leaves that building's method alone "
          "in that state unless you turn this protection off.",
-         "你手动更改过的生产方式，自动驾驶不会再动（除非你关闭这项保护）。"),
+         "你手动更改过的生产方式，经济托管不会再动（除非你关闭这项保护）。"),
         _switch("ea_protect_off", ADVANCED,
                 ("Methods I set by hand: the autopilot may change them (protect them)",
-                 "我手动设置的生产方式：自动驾驶可以修改（点击保护）"),
+                 "我手动设置的生产方式：经济托管可以修改（点击保护）"),
                 ("Methods I set by hand: protected (let the autopilot change them)",
-                 "我手动设置的生产方式：受保护（点击允许自动驾驶修改）"))
+                 "我手动设置的生产方式：受保护（点击允许经济托管修改）"))
         + [Option([], ["every_scope_state = { ea_clear_records = yes }"], ADVANCED,
                   "Forget which methods I set by hand", "忘记我手动设置过哪些生产方式")]
         + _switch("ea_verbose", ADVANCED,
@@ -751,9 +751,9 @@ def settings_menus() -> list[Menu]:
                   ("Write each change to the debug log: OFF (turn on)", "把每次更改写入调试日志：关闭（点击开启）"))
         + _switch("ea_ai_on", ADVANCED,
                   ("AI countries: the autopilot runs for them too (players only)",
-                   "AI国家：自动驾驶也为它们运行（点击改为只为玩家运行）"),
+                   "AI国家：经济托管也为它们运行（点击改为只为玩家运行）"),
                   ("AI countries: the autopilot does not run for them (run for them too)",
-                   "AI国家：自动驾驶不为它们运行（点击也为它们运行）"),
+                   "AI国家：经济托管不为它们运行（点击也为它们运行）"),
                   is_global=True)
         + [Option([], [], MAIN, back_en, back_zh, default=True)],
     )
@@ -763,7 +763,7 @@ def settings_menus() -> list[Menu]:
 DECISION = "ea_dec_settings"
 DECISION_TEXT = {
     "english": ("Economy Autopilot settings", "Open the Economy Autopilot window to turn its parts on or off and choose what it manages."),
-    "simp_chinese": ("经济自动驾驶设置", "打开经济自动驾驶窗口，开关各项功能并选择它管理的内容。"),
+    "simp_chinese": ("经济托管设置", "打开经济托管窗口，开关各项功能并选择它管理的内容。"),
 }
 
 
