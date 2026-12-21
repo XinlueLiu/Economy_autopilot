@@ -9441,6 +9441,10 @@ ea_upgrade_pass = {
 ea_log_monthly_pass = {
 	debug_log = "Economy Autopilot: monthly pass"
 }
+# Country scope: logged when auto-build skips a month for money.
+ea_log_money_pause = {
+	debug_log = "Economy Autopilot: auto-build paused (losing money, borrowing or gold below a quarter of its limit)"
+}
 
 # Auto-build. State scope: queue one level and count it.
 ea_queue_arms_industry = {

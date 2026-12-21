@@ -59,11 +59,20 @@ ea_admin_state = {
 	can_construct_building = building_government_administration
 }
 
+# Money is fine for new buildings: not losing money each week, not borrowing,
+# and gold reserves at least a quarter of their limit. Only auto-build checks
+# this; smart upgrades and the bureaucracy top-up keep running.
+ea_money_ok = {
+	in_default = no
+	net_total_income >= 0
+	taking_loans = no
+	scaled_gold_reserves >= 0.25
+}
+
 # May auto-build queue one more level now?
 ea_build_room = {
 	NOT = { has_variable = ea_build_off }
-	in_default = no
-	gold_reserves > 0
+	ea_money_ok = yes
 	ea_queue_ok = yes
 	# Levels queued this month below the limit (default 3).
 	has_variable = ea_built

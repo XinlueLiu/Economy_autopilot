@@ -10,8 +10,15 @@ ea_monthly_pass = {
 		ea_upgrade_pass = yes
 	}
 	if = {
-		limit = { NOT = { has_variable = ea_build_off } }
+		limit = {
+			NOT = { has_variable = ea_build_off }
+			ea_money_ok = yes
+		}
 		ea_build_pass = yes
+	}
+	else_if = {
+		limit = { NOT = { has_variable = ea_build_off } }
+		ea_log_money_pause = yes
 	}
 	set_variable = { name = ea_admin_built value = 0 }
 	ea_build_bureaucracy = yes

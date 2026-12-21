@@ -78,7 +78,9 @@ This test build writes every change and a "monthly pass" line to the game's
 debug log. To build a release without it, set `DEBUG_LOG = False` at the top
 of `tools/gen_mod.py` and run `py tools\gen_mod.py`.
 
-Auto-build also waits while you are in default or have no gold reserves.
+Auto-build also pauses while money is short: while you lose money each week,
+are taking loans, have gold reserves below a quarter of their limit, or are
+in default. Smart upgrades and the bureaucracy top-up keep running.
 Barracks, naval bases, universities, the construction sector, trade centers
 and monuments are never touched. Government administration is built only by
 the bureaucracy top-up (always paid by the government), and its paperwork
@@ -195,14 +197,18 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    starts with (the upgrade step improves them afterwards).
 8. **Buildings owned by foreign companies or investors.** Whether
    `activate_production_method` changes them like your own.
-9. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
+9. **Money check.** Auto-build reads `net_total_income` (weekly balance),
+   `taking_loans` and `scaled_gold_reserves` (gold as a share of its limit,
+   0.25 = a quarter). If it never builds although your treasury looks
+   healthy, the log line "auto-build paused" shows this check stopped it.
+10. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
    your balance (what the top bar shows) and also reacts to
    `approaching_bureaucracy_shortage`. If it builds while your balance is
    clearly positive, or never builds while it's negative, this is why.
-10. **The game changing a method itself** (for example a new law bans one).
+11. **The game changing a method itself** (for example a new law bans one).
    The mod then treats that group as changed by hand and leaves it; "Forget my
    manual method changes" resets this.
-11. **The debug log file.** `debug_log` lines may land in `game.log` or
+12. **The debug log file.** `debug_log` lines may land in `game.log` or
    `debug.log`, and may need the game started with `-debug_mode`; the search
    above looks in every log.
 

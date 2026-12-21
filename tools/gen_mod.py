@@ -524,6 +524,10 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
     s.open("ea_log_monthly_pass")
     _log(s, "Economy Autopilot: monthly pass")
     s.close()
+    s.line("# Country scope: logged when auto-build skips a month for money.")
+    s.open("ea_log_money_pause")
+    _log(s, "Economy Autopilot: auto-build paused (losing money, borrowing or gold below a quarter of its limit)")
+    s.close()
     s.line()
 
     s.line("# Auto-build. State scope: queue one level and count it.")
