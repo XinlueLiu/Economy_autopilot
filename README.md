@@ -79,9 +79,9 @@ This test build writes every change and a "monthly pass" line to the game's
 debug log. To build a release without it, set `DEBUG_LOG = False` at the top
 of `tools/gen_mod.py` and run `py tools\gen_mod.py`.
 
-Auto-build also pauses while money is short: while you lose money each week,
-are taking loans, have gold reserves below a quarter of their limit, or are
-in default. Smart upgrades and the bureaucracy top-up keep running.
+Auto-build also pauses while money is short: while you are taking loans or
+in default, or while you lose money each week and your gold reserves would
+cover that loss for less than about a year. Smart upgrades and the bureaucracy top-up keep running.
 Barracks, naval bases, trade centers and monuments are never touched.
 Universities get one new level a month (government paid) while paper is
 available at most 10% above base, money is fine, the queue is under the
@@ -208,9 +208,11 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
 8. **Buildings owned by foreign companies or investors.** Whether
    `activate_production_method` changes them like your own.
 9. **Money check.** Auto-build reads `net_total_income` (weekly balance),
-   `taking_loans` and `scaled_gold_reserves` (gold as a share of its limit,
-   0.25 = a quarter). If it never builds although your treasury looks
-   healthy, the log line "auto-build paused" shows this check stopped it.
+   `gold_reserves` and `taking_loans`. A weekly loss is fine while gold
+   covers 52 weeks of it, checked in bands (loss up to 1,000 needs 52,000
+   gold; up to 5,000 needs 260,000; up to 20,000 needs 1.04M; up to 100,000
+   needs 5.2M). The log line "auto-build paused for money" and the reason
+   under it show when this check stopped it.
 10. **University limit.** Victoria 3's research cap isn't readable from
     script, so the literacy tiers above stand in for it, reading
     `literacy_rate` as a fraction (0.2 = 20%) and `country_innovation` as

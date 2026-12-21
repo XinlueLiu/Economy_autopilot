@@ -419,10 +419,10 @@ def _upgrade_options(tables: dict, group: Group) -> list[tuple[str, list[tuple[s
 
 
 LOG_MESSAGES = {
-    "money_pause": "auto-build paused (losing money, borrowing or gold below a quarter of its limit)",
-    "money_income": "  money check: weekly balance is negative",
+    "money_pause": "auto-build paused for money",
+    "money_income": "  money check: weekly balance is negative and gold covers less than a year of it",
     "money_loans": "  money check: taking loans",
-    "money_gold": "  money check: gold reserves below a quarter of their limit",
+    "money_default": "  money check: in default",
     "cs_queue_short": "construction sector: queue is under the limit, no new level needed",
     "cs_queue_first": "construction sector: queue over the limit, will add levels if it still is next month",
     "cs_build_off": "construction sector: skipped, auto-build is off or the construction sector is left to you",

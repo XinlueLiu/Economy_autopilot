@@ -88,7 +88,10 @@ ea_queue_admin = {
 # Country scope: log which part of the money check failed.
 ea_log_money_reasons = {
 	if = {
-		limit = { net_total_income < 0 }
+		limit = {
+			net_total_income < 0
+			ea_gold_runway = no
+		}
 		ea_log_money_income = yes
 	}
 	if = {
@@ -96,8 +99,8 @@ ea_log_money_reasons = {
 		ea_log_money_loans = yes
 	}
 	if = {
-		limit = { scaled_gold_reserves < 0.25 }
-		ea_log_money_gold = yes
+		limit = { in_default = yes }
+		ea_log_money_default = yes
 	}
 }
 

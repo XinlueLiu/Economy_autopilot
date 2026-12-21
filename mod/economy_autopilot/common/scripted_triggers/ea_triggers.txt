@@ -86,14 +86,41 @@ ea_admin_state = {
 	}
 }
 
-# Money is fine for new buildings: not losing money each week, not borrowing,
-# and gold reserves at least a quarter of their limit. Only auto-build checks
-# this; smart upgrades and the bureaucracy top-up keep running.
+# Money is fine for new buildings: not in default, not taking loans, and
+# either the weekly balance is not negative or gold reserves cover the weekly
+# deficit for about a year (ea_gold_runway). Only auto-build checks this;
+# smart upgrades and the bureaucracy top-up keep running.
 ea_money_ok = {
 	in_default = no
-	net_total_income >= 0
 	taking_loans = no
-	scaled_gold_reserves >= 0.25
+	OR = {
+		net_total_income >= 0
+		ea_gold_runway = yes
+	}
+}
+
+# Gold reserves cover at least 52 weeks of the current weekly deficit. Script
+# can't divide here, so the deficit is sorted into bands and each band needs
+# 52 times its largest deficit in gold.
+ea_gold_runway = {
+	OR = {
+		AND = {
+			net_total_income >= -1000
+			gold_reserves >= 52000
+		}
+		AND = {
+			net_total_income >= -5000
+			gold_reserves >= 260000
+		}
+		AND = {
+			net_total_income >= -20000
+			gold_reserves >= 1040000
+		}
+		AND = {
+			net_total_income >= -100000
+			gold_reserves >= 5200000
+		}
+	}
 }
 
 # May auto-build queue one more level now?

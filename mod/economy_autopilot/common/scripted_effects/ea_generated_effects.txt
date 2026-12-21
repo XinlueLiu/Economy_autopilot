@@ -9669,16 +9669,16 @@ ea_log_monthly_pass = {
 }
 # Log lines the hand-written effects call (empty when DEBUG_LOG is off).
 ea_log_money_pause = {
-	debug_log = "Economy Autopilot: auto-build paused (losing money, borrowing or gold below a quarter of its limit)"
+	debug_log = "Economy Autopilot: auto-build paused for money"
 }
 ea_log_money_income = {
-	debug_log = "Economy Autopilot:   money check: weekly balance is negative"
+	debug_log = "Economy Autopilot:   money check: weekly balance is negative and gold covers less than a year of it"
 }
 ea_log_money_loans = {
 	debug_log = "Economy Autopilot:   money check: taking loans"
 }
-ea_log_money_gold = {
-	debug_log = "Economy Autopilot:   money check: gold reserves below a quarter of their limit"
+ea_log_money_default = {
+	debug_log = "Economy Autopilot:   money check: in default"
 }
 ea_log_cs_queue_short = {
 	debug_log = "Economy Autopilot: construction sector: queue is under the limit, no new level needed"
