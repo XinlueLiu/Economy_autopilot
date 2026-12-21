@@ -133,8 +133,7 @@ ea_log_money_reasons = {
 }
 
 # Construction sector: up to two levels a month while construction is the
-# bottleneck (the government queue or the whole queue is over the limit) and
-# money is fine. It runs before everything else, so while the queue is long
+# bottleneck (the government queue is full at the limit) and money is fine. It runs before everything else, so while the queue is long
 # its levels are the only new ones and reach the front within the limit.
 # Part of auto-build, so its switch and the building-kind switch apply. The
 # government pays. Each skip writes its reason to the debug log.

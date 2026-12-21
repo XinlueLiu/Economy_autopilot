@@ -9788,7 +9788,7 @@ ea_log_money_default = {
 	if = { limit = { is_player = yes } debug_log = "Economy Autopilot:   money check: in default" }
 }
 ea_log_cs_queue_short = {
-	if = { limit = { is_player = yes } debug_log = "Economy Autopilot: construction sector: queues are under the limit, no new level needed" }
+	if = { limit = { is_player = yes } debug_log = "Economy Autopilot: construction sector: everything fits in the government queue limit, no new level needed" }
 }
 ea_log_cs_build_off = {
 	if = { limit = { is_player = yes } debug_log = "Economy Autopilot: construction sector: skipped, auto-build is off or the construction sector is left to you" }

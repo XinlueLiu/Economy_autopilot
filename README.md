@@ -93,8 +93,8 @@ available at most 10% above base, money is fine, the queue is under the
 limit and weekly research is below a limit set by literacy (under 100 below
 20% literacy, 150 below 40%, 250 below 60%, 450 above), most populous states
 first. The construction sector gets up to two new levels a month (government
-paid) while the government queue or the whole queue is longer than the limit
-and money is fine; it is queued before anything else that month, since it
+paid) while the government queue is full at the limit (what the mod wants to
+build no longer fits in about six months of work) and money is fine; it is queued before anything else that month, since it
 makes the rest finish sooner (the debug log says why in a month it didn't
 build), and its methods (wooden, iron-frame,
 steel-frame, arc-welded) are upgraded like any other building. Government administration is built only by
@@ -216,8 +216,7 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
 9. **Queue reading.** The first Qing test showed `construction_queue_duration`
    includes the private queue, so the mod now checks
    `construction_queue_government_duration` (or the private one when the
-   investment pool pays) and treats an empty queue as fine; only the
-   construction sector looks at the total. Each month the debug log says
+   investment pool pays) and treats an empty queue as fine. Each month the debug log says
    whether the government and private queues are empty, under or over the
    limit.
 10. **Money check.** Auto-build reads `net_total_income` (weekly balance),

@@ -24,26 +24,6 @@ ea_manage_schools = { NOT = { has_variable = ea_schools_off } }
 # blocked everything. So the mod's own government-paid building checks only
 # the government queue, and an empty queue always passes.
 
-# Total queue (government and private) shorter than the limit. Used by the
-# construction sector, which helps both.
-ea_total_queue_short = {
-	OR = {
-		AND = {
-			has_variable = ea_queue_13
-			construction_queue_duration < 13
-		}
-		AND = {
-			has_variable = ea_queue_52
-			construction_queue_duration < 52
-		}
-		AND = {
-			NOT = { has_variable = ea_queue_13 }
-			NOT = { has_variable = ea_queue_52 }
-			construction_queue_duration < 26
-		}
-	}
-}
-
 ea_gov_queue_short = {
 	OR = {
 		AND = {
@@ -95,13 +75,11 @@ ea_gov_queue_ok = {
 	}
 }
 
-# Construction is the bottleneck: the government queue or the whole queue
-# (government and private) is longer than the limit.
+# Construction is the bottleneck: what the mod wants to build no longer fits
+# in the government queue limit (about six months of work), so the queue is
+# full. If everything fits within the limit, no extra construction sector.
 ea_construction_short = {
-	OR = {
-		ea_gov_queue_ok = no
-		ea_total_queue_short = no
-	}
+	ea_gov_queue_ok = no
 }
 
 # The queue auto-build pays into (government by default, or the investment
