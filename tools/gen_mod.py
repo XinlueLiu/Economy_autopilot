@@ -51,7 +51,7 @@ BUILD_STATE_COOLDOWN_DAYS = 120  # one queued level per building type and state
 GOOD_DONE_DAYS = 25  # one queued level per good per monthly pass
 UPGRADES_PER_TYPE_PER_PASS = 2  # states switched per building type per pass
 STAFFED_OCCUPANCY = 0.8  # an existing building this full and profitable grows first
-DEBUG_LOG = True  # test builds write each change to the game's debug log; set False for a release
+DEBUG_LOG = False  # True writes each change to the game's debug log, for test builds; False for releases
 WAGE_PER_WORKER = 0.05  # rough weekly wage, so methods that free workers rank higher
 
 # Groups whose methods follow laws or ownership, not technology: never touched.

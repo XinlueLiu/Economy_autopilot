@@ -25,9 +25,11 @@ it (the window reopens so you see the new value).
 
 A production method you change by hand is always left alone from then on.
 
-This test build writes every change and a "monthly pass" line to the game's
-debug log. To build a release without it, set `DEBUG_LOG = False` at the top
-of `tools/gen_mod.py` and run `py tools\gen_mod.py`.
+Release builds write nothing to the game's logs. For a test build that writes
+every change and a "monthly pass" line to the debug log, set `DEBUG_LOG = True`
+at the top of `tools/gen_mod.py`, run `py tools\gen_mod.py` and recopy the mod.
+Set it back to `False` before a release. The log lines this page mentions
+appear only in a test build.
 
 Auto-build also pauses while money is short: while you are taking loans or
 in default, or while you lose money each week and your gold reserves would
@@ -120,12 +122,13 @@ Select-String -Path "$logs\*.log" -Pattern "Economy Autopilot:" | Select-Object 
 The first list shows which files the last session wrote. The second command
 shows errors that come from this mod (empty is good); it reads only
 `error.log` and the most recently written debug log, so old runs don't show
-up. The third
-shows what the mod did (test builds log every change).
+up. The third shows what the mod did; it finds lines only in a test build
+(`DEBUG_LOG = True`).
 
-**Did the monthly pass run?** In a test build every managed country writes `Economy Autopilot: monthly pass` once a month, even when
-nothing changes, so after three months you should see about three such lines.
-Without it, look in game: levels you didn't queue appear in the construction
+**Did the monthly pass run?** In a test build every managed country writes
+`Economy Autopilot: monthly pass` once a month, even when nothing changes, so
+after three months you should see about three such lines. In a release build,
+or without those lines, look in game: levels you didn't queue appear in the construction
 queue (up to 3 a month), and buildings switch methods (for example farms to
 tools). If neither happens and there's no "monthly pass" line, the hook isn't
 running; paste the error search.

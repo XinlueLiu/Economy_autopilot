@@ -76,11 +76,23 @@ class GeneratedTest(unittest.TestCase):
         self.assertIn("NOT = { has_building = building_food_industry } has_variable = ea_r_food_industry_0", text)
 
     def test_logs_only_for_players(self):
-        text = gen_mod.write_effects(*self._args())
-        if gen_mod.DEBUG_LOG:
-            for line in text.splitlines():
-                if "debug_log" in line:
-                    self.assertIn("is_player = yes", line)
+        saved, gen_mod.DEBUG_LOG = gen_mod.DEBUG_LOG, True
+        try:
+            text = gen_mod.write_effects(*self._args())
+        finally:
+            gen_mod.DEBUG_LOG = saved
+        lines = [line for line in text.splitlines() if "debug_log" in line]
+        self.assertTrue(lines)
+        for line in lines:
+            self.assertIn("is_player = yes", line)
+
+    def test_release_build_writes_no_log_lines(self):
+        saved, gen_mod.DEBUG_LOG = gen_mod.DEBUG_LOG, False
+        try:
+            text = gen_mod.write_effects(*self._args())
+        finally:
+            gen_mod.DEBUG_LOG = saved
+        self.assertNotIn("debug_log", text)
 
     def _args(self):
         tables = gen_mod.load_tables()
