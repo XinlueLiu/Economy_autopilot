@@ -82,6 +82,16 @@ class CatchesTest(unittest.TestCase):
         decision = "dec_b = { is_shown = { always = yes } when_taken = { set_variable = { name = x value = 1 } } }"
         self.assertCaught(self.lint(decisions=decision), "missing dec_b_desc")
 
+    def test_decision_ai_chance_is_a_script_value(self):
+        base = 'dec_a = { is_shown = { always = yes } when_taken = { } ai_chance = { base = 0 } }'
+        self.assertCaught(self.lint(decisions=base), "unknown ai_chance key base")
+        good = 'dec_a = { is_shown = { always = yes } when_taken = { } ai_chance = { value = 0 } }'
+        self.assertEqual(self.lint(decisions=good), [])
+
+    def test_unknown_decision_key(self):
+        bad = 'dec_a = { is_shown = { always = yes } cooldown_weeks = 3 }'
+        self.assertCaught(self.lint(decisions=bad), "unknown decision key cooldown_weeks")
+
     def test_hooking_a_game_on_action_with_effect(self):
         self.assertCaught(self.lint(on_actions="on_monthly_pulse_country = { effect = { } }"), "hook with on_actions")
         self.assertCaught(self.lint(on_actions="on_monthly_pulse_country = { on_actions = { nope } }"), "unknown on_action")

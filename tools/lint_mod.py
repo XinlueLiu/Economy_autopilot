@@ -53,9 +53,11 @@ BUILDING_VALUE = {
 METHOD_VALUE = {"production_method", "has_active_production_method"}
 GOOD_PREFIXES = {"mg", "sg"}
 ON_ACTION_KEYS = {"effect": "effect", "trigger": "trigger"}
-ON_ACTION_LISTS = {"on_actions", "events", "random_events", "random_on_actions"}
+# Jomini on_action list fields (per vic3-tiger); definitions with the same name merge their lists.
+ON_ACTION_LISTS = {"on_actions", "events", "random_events", "first_valid", "random_on_action", "first_valid_on_action"}
 DECISION_KEYS = {"is_shown": "trigger", "possible": "trigger", "when_taken": "effect"}
-AI_CHANCE_KEYS = {"base", "value", "add", "multiply", "factor", "modifier"}
+# ai_chance is a script value (1.15 rejects `base`, the CK3-style key).
+AI_CHANCE_KEYS = {"value", "add", "subtract", "multiply", "divide", "min", "max"}
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 
 
@@ -156,6 +158,10 @@ class Linter:
             if key in DECISION_KEYS:
                 self.block(value, DECISION_KEYS[key])
             elif key == "ai_chance":
+                if not isinstance(value, list):
+                    if not NUMBER.match(str(value)):
+                        self.problem(f"{self.where}: ai_chance should be a number or a script value block")
+                    continue
                 for k, _ in value:
                     if k not in AI_CHANCE_KEYS:
                         self.problem(f"{self.where}: unknown ai_chance key {k}")

@@ -124,19 +124,30 @@ manual method changes").
 
 ### Reading the logs
 
-The logs are in `Documents\Paradox Interactive\Victoria 3\logs`. Quit the game
-first (it writes the files as it goes), then in PowerShell:
+The logs are in `Documents\Paradox Interactive\Victoria 3\logs`. Victoria 3
+1.15 writes script load errors to `error.log` and also to `debug.log`
+(older runs are kept as `debug.1.log`, `debug.2.log` and so on, newest
+without a number). Quit the game first, then in PowerShell:
 
 ```powershell
 $logs = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Paradox Interactive\Victoria 3\logs"
-Select-String -Path "$logs\error.log" -Pattern "ea_|economy_autopilot|Economy Autopilot" | Select-Object -First 50
-Select-String -Path "$logs\*.log" -Pattern "Economy Autopilot:" | Select-Object -First 30
+Get-ChildItem $logs -Filter *.log | Sort-Object LastWriteTime | Select-Object Name, LastWriteTime
+Select-String -Path "$logs\error.log", "$logs\debug.log" -Pattern "Error.*(ea_|economy_autopilot)|ea_\w+.*(unknown|unexpected|invalid)" | Select-Object -First 60
+Select-String -Path "$logs\*.log" -Pattern "Economy Autopilot:" | Select-Object -Last 30
 ```
 
-The first command shows script errors that come from this mod (empty is
-good). The second shows what the mod did, if the debug log setting is on.
-`error.log` is rewritten each time the game starts, so read it after the test
-session and before starting the game again.
+The first list shows which files the last session wrote. The second command
+shows errors that come from this mod (empty is good); it reads only the
+newest `error.log` and `debug.log`, so old runs don't show up. The third
+shows what the mod did, if you took "write each change to the debug log".
+
+**Did the monthly pass run?** With the debug log setting on, every managed
+country writes `Economy Autopilot: monthly pass` once a month, even when
+nothing changes, so after three months you should see about three such lines.
+Without it, look in game: levels you didn't queue appear in the construction
+queue (up to 3 a month), and buildings switch methods (for example farms to
+tools). If neither happens and there's no "monthly pass" line, the hook isn't
+running; paste the error search.
 
 ## What to check in game
 
@@ -148,9 +159,9 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    `on_actions = { ... }` list, which the engine merges with the game's own.
    If nothing ever happens and error.log mentions `ea_on_monthly_pulse`, this
    is the cause.
-2. **Decision file keys.** `ai_chance = { base = 0 }`, `is_shown`, `possible`
-   and `when_taken` are what 1.15 decisions use as far as I know; error.log
-   would name an unknown key.
+2. **Decision file keys.** Confirmed in the first test: 1.15 takes `ai_chance`
+   as a script value (`{ value = 0 }`), not `{ base = 0 }`. `is_shown`,
+   `possible` and `when_taken` match the vic3-tiger linter's decision rules.
 3. **Timed variables.** Waiting periods use `set_variable` with `days = N`.
 4. **Price rule.** `market_goods_pricier` is read as "fraction above base
    price" (0.25 = 25% above). If upgrades never happen, or happen everywhere,
@@ -167,7 +178,8 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    The mod then treats that group as changed by hand and leaves it; "Forget my
    manual method changes" resets this.
 9. **The debug log file.** `debug_log` lines may land in `game.log` or
-   `debug.log`; the search above looks in every log.
+   `debug.log`, and may need the game started with `-debug_mode`; the search
+   above looks in every log.
 
 ## Development
 

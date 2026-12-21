@@ -760,7 +760,7 @@ def write_decisions(choices: list[Choice]) -> str:
         for eff in ch.then:
             s.line(eff)
         s.close()
-        s.line("ai_chance = { base = 0 }")
+        s.line("ai_chance = { value = 0 }")  # a script value in 1.15, not { base = N }
         s.close()
     return HEADER + s.text()
 

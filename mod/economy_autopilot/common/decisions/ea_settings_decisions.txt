@@ -10,7 +10,7 @@ ea_dec_upgrades_off = {
 	when_taken = {
 		set_variable = { name = ea_upgrades_off value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_upgrades_on = {
 	is_shown = {
@@ -23,7 +23,7 @@ ea_dec_upgrades_on = {
 	when_taken = {
 		remove_variable = ea_upgrades_off
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_build_off = {
 	is_shown = {
@@ -36,7 +36,7 @@ ea_dec_build_off = {
 	when_taken = {
 		set_variable = { name = ea_build_off value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_build_on = {
 	is_shown = {
@@ -49,7 +49,7 @@ ea_dec_build_on = {
 	when_taken = {
 		remove_variable = ea_build_off
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_skip_factories_off = {
 	is_shown = {
@@ -62,7 +62,7 @@ ea_dec_skip_factories_off = {
 	when_taken = {
 		set_variable = { name = ea_skip_factories value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_skip_factories_on = {
 	is_shown = {
@@ -75,7 +75,7 @@ ea_dec_skip_factories_on = {
 	when_taken = {
 		remove_variable = ea_skip_factories
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_skip_farms_off = {
 	is_shown = {
@@ -88,7 +88,7 @@ ea_dec_skip_farms_off = {
 	when_taken = {
 		set_variable = { name = ea_skip_farms value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_skip_farms_on = {
 	is_shown = {
@@ -101,7 +101,7 @@ ea_dec_skip_farms_on = {
 	when_taken = {
 		remove_variable = ea_skip_farms
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_skip_resources_off = {
 	is_shown = {
@@ -114,7 +114,7 @@ ea_dec_skip_resources_off = {
 	when_taken = {
 		set_variable = { name = ea_skip_resources value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_skip_resources_on = {
 	is_shown = {
@@ -127,7 +127,7 @@ ea_dec_skip_resources_on = {
 	when_taken = {
 		remove_variable = ea_skip_resources
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_skip_infrastructure_off = {
 	is_shown = {
@@ -140,7 +140,7 @@ ea_dec_skip_infrastructure_off = {
 	when_taken = {
 		set_variable = { name = ea_skip_infrastructure value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_skip_infrastructure_on = {
 	is_shown = {
@@ -153,7 +153,7 @@ ea_dec_skip_infrastructure_on = {
 	when_taken = {
 		remove_variable = ea_skip_infrastructure
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_queue_13 = {
 	is_shown = {
@@ -167,7 +167,7 @@ ea_dec_queue_13 = {
 		remove_variable = ea_queue_13
 		remove_variable = ea_queue_52
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_queue_26 = {
 	is_shown = {
@@ -183,7 +183,7 @@ ea_dec_queue_26 = {
 		remove_variable = ea_queue_52
 		set_variable = { name = ea_queue_52 value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_queue_52 = {
 	is_shown = {
@@ -198,7 +198,7 @@ ea_dec_queue_52 = {
 		remove_variable = ea_queue_52
 		set_variable = { name = ea_queue_13 value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_rate_1 = {
 	is_shown = {
@@ -212,7 +212,7 @@ ea_dec_rate_1 = {
 		remove_variable = ea_rate_1
 		remove_variable = ea_rate_6
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_rate_3 = {
 	is_shown = {
@@ -228,7 +228,7 @@ ea_dec_rate_3 = {
 		remove_variable = ea_rate_6
 		set_variable = { name = ea_rate_6 value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_rate_6 = {
 	is_shown = {
@@ -243,7 +243,7 @@ ea_dec_rate_6 = {
 		remove_variable = ea_rate_6
 		set_variable = { name = ea_rate_1 value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_fund_off = {
 	is_shown = {
@@ -256,7 +256,7 @@ ea_dec_fund_off = {
 	when_taken = {
 		remove_variable = ea_fund_private
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_fund_on = {
 	is_shown = {
@@ -269,7 +269,7 @@ ea_dec_fund_on = {
 	when_taken = {
 		set_variable = { name = ea_fund_private value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_protect_off = {
 	is_shown = {
@@ -282,7 +282,7 @@ ea_dec_protect_off = {
 	when_taken = {
 		set_variable = { name = ea_protect_off value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_protect_on = {
 	is_shown = {
@@ -295,7 +295,7 @@ ea_dec_protect_on = {
 	when_taken = {
 		remove_variable = ea_protect_off
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_verbose_off = {
 	is_shown = {
@@ -308,7 +308,7 @@ ea_dec_verbose_off = {
 	when_taken = {
 		remove_variable = ea_verbose
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_verbose_on = {
 	is_shown = {
@@ -321,7 +321,7 @@ ea_dec_verbose_on = {
 	when_taken = {
 		set_variable = { name = ea_verbose value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_ai_off = {
 	is_shown = {
@@ -334,7 +334,7 @@ ea_dec_ai_off = {
 	when_taken = {
 		remove_global_variable = ea_ai_on
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_ai_on = {
 	is_shown = {
@@ -347,7 +347,7 @@ ea_dec_ai_on = {
 	when_taken = {
 		set_global_variable = { name = ea_ai_on value = 1 }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
 ea_dec_release = {
 	is_shown = {
@@ -359,5 +359,5 @@ ea_dec_release = {
 	when_taken = {
 		every_scope_state = { ea_clear_records = yes }
 	}
-	ai_chance = { base = 0 }
+	ai_chance = { value = 0 }
 }
