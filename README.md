@@ -75,7 +75,7 @@ it (the window reopens so you see the new value).
 | Main window | Also run for AI countries (applies to every country) | off |
 | Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants / construction sector / universities | all managed |
 | Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
-| Building speed, queue limit, who pays | Wait while the queue it pays into (government, or private if the investment pool pays) is over 13, 26 or 52 weeks; an empty queue always passes | 26 |
+| Building speed, queue limit, who pays | Wait while the queue it pays into (government, or private if the investment pool pays) is over 13, 26 or 52 weeks (or holds 60 government levels); an empty queue always passes. Applies to every government-paid feature | 26 |
 | Building speed, queue limit, who pays | Paid by the government or the investment pool | government |
 
 A production method you change by hand is always left alone from then on.
@@ -93,9 +93,10 @@ available at most 10% above base, money is fine, the queue is under the
 limit and weekly research is below a limit set by literacy (under 100 below
 20% literacy, 150 below 40%, 250 below 60%, 450 above), most populous states
 first. The construction sector gets up to two new levels a month (government
-paid) while your construction queue has stayed longer than the limit for two
-monthly checks and money is fine (the debug log says which of these stopped
-it in a month it didn't build), and its methods (wooden, iron-frame,
+paid) while the government queue or the whole queue is longer than the limit
+and money is fine; it is queued before anything else that month, since it
+makes the rest finish sooner (the debug log says why in a month it didn't
+build), and its methods (wooden, iron-frame,
 steel-frame, arc-welded) are upgraded like any other building. Government administration is built only by
 the bureaucracy top-up (always paid by the government), and its paperwork
 methods (filing cabinets, switchboards) are upgraded like any other building
@@ -124,7 +125,7 @@ Monthly, for each country it manages:
 4. **Bureaucracy.** While bureaucracy is below 20 or the game warns it is
    running short, government administration levels in incorporated states
    with over 2 million people first (then 1 million, 300,000, any), within
-   the queue limit (ignored below -500, where it can't wait). Per month: 2, or 5 below -100, 10 below -500, 20 below
+   the queue limit. Per month: 2, or 5 below -100, 10 below -500, 20 below
    -2,000, 40 below -5,000. Below -500 a state can take several levels at
    once; otherwise each state waits four months between levels.
 

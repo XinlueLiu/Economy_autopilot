@@ -26,9 +26,10 @@ def keys(block):
 
 
 class MonthlyPassTest(unittest.TestCase):
-    def test_bureaucracy_builds_before_ordinary_auto_build(self):
+    def test_construction_then_bureaucracy_then_the_rest(self):
         order = keys(EFFECTS["ea_monthly_pass"])
-        self.assertLess(order.index("ea_build_bureaucracy"), order.index("ea_build_construction"))
+        self.assertLess(order.index("ea_build_construction"), order.index("ea_build_bureaucracy"))
+        self.assertLess(order.index("ea_build_bureaucracy"), order.index("ea_build_university"))
         self.assertLess(order.index("ea_build_university"), order.index("if", order.index("ea_build_university")))
 
     def test_counters_reset_each_month(self):
@@ -46,6 +47,19 @@ class QueueTest(unittest.TestCase):
             section = body[body.index(f"{name} = {{"):]
             section = section[: section.index("\n}\n")]
             self.assertNotIn("ea_queue_ok", section.replace("ea_gov_queue_ok", ""), name)
+
+
+    def test_bureaucracy_never_skips_the_queue_limit(self):
+        text = (MOD / "common/scripted_triggers/ea_triggers.txt").read_text(encoding="utf-8")
+        room = text[text.index("ea_admin_room = {"):]
+        room = room[: room.index("\n}\n")]
+        self.assertIn("ea_gov_queue_ok = yes", room)
+        self.assertNotIn("bureaucracy < -500\n\t}", room)
+
+    def test_government_queue_has_a_level_backstop(self):
+        text = (MOD / "common/scripted_triggers/ea_triggers.txt").read_text(encoding="utf-8")
+        gov_ok = text[text.index("ea_gov_queue_ok = {"):]
+        self.assertIn("construction_queue_num_queued_government_levels < 60", gov_ok[:400])
 
 
 class SchoolTest(unittest.TestCase):

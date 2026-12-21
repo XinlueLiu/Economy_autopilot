@@ -80,11 +80,27 @@ ea_private_queue_short = {
 	}
 }
 
-# Government queue empty or shorter than the limit.
+# Government queue empty, or shorter than the limit (default 26 weeks, about
+# six months of work at your current construction) and under 60 queued
+# levels. Every government-paid feature checks this, so the queue never grows
+# far past what your construction can finish. The level count is a backstop
+# in case the queue's length doesn't update until the next day.
 ea_gov_queue_ok = {
 	OR = {
 		construction_queue_num_queued_government_levels < 1
-		ea_gov_queue_short = yes
+		AND = {
+			ea_gov_queue_short = yes
+			construction_queue_num_queued_government_levels < 60
+		}
+	}
+}
+
+# Construction is the bottleneck: the government queue or the whole queue
+# (government and private) is longer than the limit.
+ea_construction_short = {
+	OR = {
+		ea_gov_queue_ok = no
+		ea_total_queue_short = no
 	}
 }
 
@@ -121,11 +137,7 @@ ea_short_of_bureaucracy = {
 ea_admin_room = {
 	ea_manage_bureaucracy = yes
 	in_default = no
-	# A deficit over 500 can't wait for the queue: the monthly cap still applies.
-	OR = {
-		ea_gov_queue_ok = yes
-		bureaucracy < -500
-	}
+	ea_gov_queue_ok = yes
 	has_variable = ea_admin_built
 	OR = {
 		AND = {

@@ -10,11 +10,13 @@ ea_monthly_pass = {
 		ea_revert_pass = yes
 		ea_upgrade_pass = yes
 	}
-	# Building, most urgent first: they share the government queue, and each
-	# checks the queue limit, so bureaucracy goes before everything else and
-	# ordinary auto-build comes last.
-	ea_build_bureaucracy = yes
+	# Building, most urgent first. They share the government queue and each
+	# checks the queue limit. The construction sector goes first while
+	# construction is the bottleneck, since it makes everything else finish
+	# sooner (the game has no effect to move it up an existing queue); then
+	# bureaucracy, universities, and ordinary auto-build last.
 	ea_build_construction = yes
+	ea_build_bureaucracy = yes
 	ea_build_university = yes
 	if = {
 		limit = {
@@ -55,7 +57,6 @@ ea_build_bureaucracy = {
 		limit = {
 			ea_short_of_bureaucracy = yes
 			ea_gov_queue_ok = no
-			bureaucracy >= -500
 		}
 		ea_log_admin_queue = yes
 	}
@@ -131,20 +132,16 @@ ea_log_money_reasons = {
 	}
 }
 
-# Construction sector: up to two levels a month while the construction queue
-# has been longer than the limit on two monthly checks in a row and money is
-# fine. Part of auto-build, so its switch and the building-kind switch both
-# apply. The government pays. Each skip writes its reason to the debug log.
+# Construction sector: up to two levels a month while construction is the
+# bottleneck (the government queue or the whole queue is over the limit) and
+# money is fine. It runs before everything else, so while the queue is long
+# its levels are the only new ones and reach the front within the limit.
+# Part of auto-build, so its switch and the building-kind switch apply. The
+# government pays. Each skip writes its reason to the debug log.
 ea_build_construction = {
 	if = {
-		limit = { ea_total_queue_short = yes }
-		remove_variable = ea_queue_long
+		limit = { ea_construction_short = no }
 		ea_log_cs_queue_short = yes
-	}
-	else_if = {
-		limit = { NOT = { has_variable = ea_queue_long } }
-		set_variable = { name = ea_queue_long value = 1 days = 45 }
-		ea_log_cs_queue_first = yes
 	}
 	else_if = {
 		limit = {
@@ -153,17 +150,14 @@ ea_build_construction = {
 				ea_manage_construction = no
 			}
 		}
-		set_variable = { name = ea_queue_long value = 1 days = 45 }
 		ea_log_cs_build_off = yes
 	}
 	else_if = {
 		limit = { ea_money_ok = no }
-		set_variable = { name = ea_queue_long value = 1 days = 45 }
 		ea_log_cs_money = yes
 		ea_log_money_reasons = yes
 	}
 	else = {
-		set_variable = { name = ea_queue_long value = 1 days = 45 }
 		ea_build_one_construction = yes
 		ea_build_one_construction = yes
 	}
