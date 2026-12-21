@@ -1,5 +1,6 @@
 """Tests for tools/gen_mod.py, run with: python3 -m unittest discover -s tests"""
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -27,6 +28,41 @@ class GeneratedFilesTest(unittest.TestCase):
             if not path.exists() or path.read_text(encoding="utf-8") != text
         ]
         self.assertEqual(stale, [], "run python3 tools/gen_mod.py")
+
+
+class TranslationTest(unittest.TestCase):
+    """data/translations holds one machine-assisted file per extra language."""
+
+    ENGLISH = [en for _, en, _ in gen_mod.loc_entries(gen_mod.settings_menus())]
+    TRANSLATIONS = gen_mod.load_translations()
+
+    def test_every_language_covers_exactly_the_english_lines(self):
+        for lang, table in self.TRANSLATIONS.items():
+            with self.subTest(lang=lang):
+                self.assertEqual(set(table), set(self.ENGLISH), "add or remove lines to match the English")
+
+    def test_numbers_and_line_breaks_are_kept(self):
+        digits = re.compile(r"\d+")
+        for lang, table in self.TRANSLATIONS.items():
+            for en, text in table.items():
+                with self.subTest(lang=lang, en=en):
+                    self.assertTrue(text.strip())
+                    self.assertEqual(sorted(digits.findall(text)), sorted(digits.findall(en)))
+                    self.assertEqual(text.count("\n"), en.count("\n"))
+                    self.assertNotIn('"', text)
+
+    def test_files_use_the_game_folders_and_headers(self):
+        files = gen_mod.outputs(TABLES)
+        for lang in ["english", "simp_chinese", *gen_mod.TRANSLATED_LANGS]:
+            path = gen_mod.MOD / f"localization/{lang}/ea_generated_l_{lang}.yml"
+            self.assertTrue(files[path].startswith(f"{gen_mod.BOM}l_{lang}:\n"), lang)
+        self.assertIn("braz_por", gen_mod.TRANSLATED_LANGS)
+
+    def test_a_missing_translation_stops_the_generator(self):
+        table = dict(self.TRANSLATIONS["german"])
+        del table["Back"]
+        with self.assertRaisesRegex(ValueError, "german.json has no translation for: 'Back'"):
+            gen_mod.write_loc(gen_mod.settings_menus(), "german", table)
 
 
 class ClassifyTest(unittest.TestCase):

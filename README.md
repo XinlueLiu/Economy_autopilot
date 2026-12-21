@@ -25,6 +25,10 @@ your time on diplomacy and war:
 It runs for player countries only, unless you turn on the AI setting. It has
 nothing country-specific, so it works for any country and beside other mods.
 
+Localized in English and Simplified Chinese, plus machine-assisted Japanese,
+Korean, Russian, German, French, Spanish, Brazilian Portuguese, Polish and
+Turkish (corrections welcome).
+
 Version 0.1.0, first playable version. Some behaviour depends on game rules
 that can only be confirmed in game; see [What to check in game](#what-to-check-in-game).
 
@@ -256,14 +260,17 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
   `data/event_pictures.json` (file and alias names only). Standard
   library only. Paradox's own files are never committed.
 - `tools/gen_mod.py` writes the per-building script, the settings decision
-  and window, their English and Chinese text and `docs/upgrade_rules.md` from
-  `data/tables.json`. Run it after changing the tables or the rules; the
+  and window, their text in every language and `docs/upgrade_rules.md` from
+  `data/tables.json`. English and Chinese text lives in the script; the other
+  nine languages come from `data/translations/<language>.json`, which maps each
+  English line to its translation. Change an English line and the generator
+  stops until each of those files has the new line. Run it after changing the tables or the rules; the
   constants at its top hold the thresholds.
 - `tools/lint_mod.py` checks every effect, trigger, on_action and scope link
   against `data/script_names.json` (effects only in effect blocks, triggers
   only in trigger blocks), every building, method and good against
   `data/tables.json`, method/building pairs, decision and event fields (as
   vic3-tiger accepts them), event ids, UTF-8 BOMs and that every decision,
-  event title and option has text in both languages.
+  event title and option has text in all eleven languages.
 - Tests: `python3 -m unittest discover -s tests` (includes the lint and a
   check that the generated files are up to date).

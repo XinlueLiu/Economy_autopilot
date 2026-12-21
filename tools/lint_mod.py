@@ -5,7 +5,8 @@ Victoria 3 1.15.3 defines (data/script_names.json, from the game's
 script_docs), used where it belongs: effects in effect blocks, triggers in
 trigger blocks. Every building, production method and good key must exist in
 data/tables.json, and a production method must belong to the building it is
-paired with. Every decision needs English and Simplified Chinese text.
+paired with. Every decision, event title and option needs text in all eleven
+languages the mod ships (English, Simplified Chinese and nine machine-assisted).
 
 Usage:
     python3 tools/lint_mod.py          print problems, exit 1 if any
@@ -26,7 +27,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import gen_tables  # noqa: E402  (the parser)
 
 MOD = ROOT / "mod" / "economy_autopilot"
-LANGS = {"english": "l_english:", "simp_chinese": "l_simp_chinese:"}
+LANGS = {lang: f"l_{lang}:" for lang in (
+    "english", "simp_chinese", "japanese", "korean", "russian", "german",
+    "french", "spanish", "braz_por", "polish", "turkish")}
 
 # Keys that are part of a block's syntax, not effects or triggers.
 LOGIC = {"AND", "OR", "NOT", "NOR", "NAND"}

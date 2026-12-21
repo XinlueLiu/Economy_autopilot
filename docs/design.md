@@ -170,11 +170,12 @@ mod/economy_autopilot/                       the folder that goes in the game's 
   common/scripted_effects/ea_generated_effects.txt    per-building branches (generated)
   common/scripted_triggers/ea_generated_triggers.txt  per-method input checks (generated)
   common/decisions/ea_settings_decisions.txt          settings (generated)
-  localization/english, localization/simp_chinese     decision text (generated)
+  localization/<language>/                            window text in 11 languages (generated)
 tools/gen_tables.py                          reads the game's files, writes the tables
 tools/gen_mod.py                             writes the generated files and docs/upgrade_rules.md
 tools/lint_mod.py                            checks names and keys against data/
 data/tables.json, data/script_names.json     generator output (committed)
+data/translations/<language>.json            machine-assisted text for 9 languages
 ```
 
 Changes from the sketch: settings are decisions setting country variables
