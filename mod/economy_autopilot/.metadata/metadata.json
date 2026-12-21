@@ -1,0 +1,12 @@
+{
+  "name": "Economy Autopilot",
+  "id": "economy_autopilot",
+  "version": "0.1.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Moves buildings to better production methods where inputs allow, and builds where goods are short. Player countries only by default.",
+  "tags": ["Economy", "Gameplay"],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

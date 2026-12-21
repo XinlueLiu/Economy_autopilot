@@ -1,0 +1,15 @@
+﻿# Economy Autopilot: the monthly pass. Country scope.
+# The per-building effects are in ea_generated_effects.txt.
+
+ea_monthly_pass = {
+	set_variable = { name = ea_built value = 0 }
+	if = {
+		limit = { NOT = { has_variable = ea_upgrades_off } }
+		ea_revert_pass = yes
+		ea_upgrade_pass = yes
+	}
+	if = {
+		limit = { NOT = { has_variable = ea_build_off } }
+		ea_build_pass = yes
+	}
+}

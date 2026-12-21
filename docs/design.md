@@ -1,7 +1,8 @@
 # Economy Autopilot: feasibility and design
 
-Status: design, nothing built yet. Target game version: Victoria 3 1.15.x.
-Written 2026-12-20.
+Status: version 0.1.0 built (2026-12-21); see the README for what it does and
+what to check in game. This file keeps the feasibility findings. Target game
+version: Victoria 3 1.15.x. Written 2026-12-20.
 
 ## Goal
 
@@ -158,21 +159,30 @@ prove awkward):
 
 Defaults come from a game rule, so a new game starts the way the player likes.
 
-## Files
+## Files (as built in 0.1.0)
 
 ```
-descriptor / .metadata/metadata.json
-common/on_actions/ea_on_actions.txt          monthly pulse, tech hook
-common/scripted_effects/ea_*.txt             upgrade, build, seed passes
-common/scripted_effects/ea_generated_*.txt   per-building branches (generated)
-common/scripted_triggers/ea_generated_*.txt  per-method input checks (generated)
-common/script_values/ea_values.txt           margins, caps
-common/journal_entries/ea_settings.txt       settings
-common/game_rules/ea_rules.txt               defaults
-localization/english, localization/simp_chinese
+mod/economy_autopilot/                       the folder that goes in the game's mod folder
+  .metadata/metadata.json
+  common/on_actions/ea_on_actions.txt        monthly pulse, tech hook
+  common/scripted_effects/ea_effects.txt     the monthly pass
+  common/scripted_triggers/ea_triggers.txt   settings, build limits
+  common/scripted_effects/ea_generated_effects.txt    per-building branches (generated)
+  common/scripted_triggers/ea_generated_triggers.txt  per-method input checks (generated)
+  common/decisions/ea_settings_decisions.txt          settings (generated)
+  localization/english, localization/simp_chinese     decision text (generated)
 tools/gen_tables.py                          reads the game's files, writes the tables
+tools/gen_mod.py                             writes the generated files and docs/upgrade_rules.md
+tools/lint_mod.py                            checks names and keys against data/
 data/tables.json, data/script_names.json     generator output (committed)
 ```
+
+Changes from the sketch: settings are decisions setting country variables
+(the AI setting is a global variable), not a journal entry and game rule,
+because decisions are the simplest settings UI 1.15 is known to have. The
+"seed" option is folded into auto-build, which starts a building in a state
+without one when no existing building can grow. The two-month profit trial is
+not in 0.1.0; upgrades use the base-price value instead.
 
 Prefix `ea_` on everything to avoid clashes with other mods.
 

@@ -1,0 +1,55 @@
+﻿# Economy Autopilot settings. Country scope unless noted.
+# Settings are country variables set by the decisions in
+# common/decisions/ea_settings_decisions.txt; no variable means the default.
+
+ea_is_managed_country = {
+	OR = {
+		is_player = yes
+		has_global_variable = ea_ai_on
+	}
+}
+
+ea_manage_factories = { NOT = { has_variable = ea_skip_factories } }
+ea_manage_farms = { NOT = { has_variable = ea_skip_farms } }
+ea_manage_resources = { NOT = { has_variable = ea_skip_resources } }
+ea_manage_infrastructure = { NOT = { has_variable = ea_skip_infrastructure } }
+
+# May auto-build queue one more level now?
+ea_build_room = {
+	NOT = { has_variable = ea_build_off }
+	in_default = no
+	gold_reserves > 0
+	# Construction queue no longer than the limit (default 26 weeks).
+	OR = {
+		AND = {
+			has_variable = ea_queue_13
+			construction_queue_duration < 13
+		}
+		AND = {
+			has_variable = ea_queue_52
+			construction_queue_duration < 52
+		}
+		AND = {
+			NOT = { has_variable = ea_queue_13 }
+			NOT = { has_variable = ea_queue_52 }
+			construction_queue_duration < 26
+		}
+	}
+	# Levels queued this month below the limit (default 3).
+	has_variable = ea_built
+	OR = {
+		AND = {
+			has_variable = ea_rate_1
+			var:ea_built < 1
+		}
+		AND = {
+			has_variable = ea_rate_6
+			var:ea_built < 6
+		}
+		AND = {
+			NOT = { has_variable = ea_rate_1 }
+			NOT = { has_variable = ea_rate_6 }
+			var:ea_built < 3
+		}
+	}
+}

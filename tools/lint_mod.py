@@ -1,0 +1,296 @@
+"""Check Economy Autopilot's script against the game's own names.
+
+Every effect, trigger, on_action and scope link the mod uses must be one that
+Victoria 3 1.15.3 defines (data/script_names.json, from the game's
+script_docs), used where it belongs: effects in effect blocks, triggers in
+trigger blocks. Every building, production method and good key must exist in
+data/tables.json, and a production method must belong to the building it is
+paired with. Every decision needs English and Simplified Chinese text.
+
+Usage:
+    python3 tools/lint_mod.py          print problems, exit 1 if any
+
+Standard library only.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import gen_tables  # noqa: E402  (the parser)
+
+MOD = ROOT / "mod" / "economy_autopilot"
+LANGS = {"english": "l_english:", "simp_chinese": "l_simp_chinese:"}
+
+# Keys that are part of a block's syntax, not effects or triggers.
+LOGIC = {"AND", "OR", "NOT", "NOR", "NAND"}
+CONTROL_EFFECTS = {"if", "else_if", "else", "hidden_effect", "while"}
+# Effects and triggers whose block holds named parameters, with the parameters allowed.
+PARAM_BLOCKS = {
+    "set_variable": {"name", "value", "days", "weeks", "months", "years"},
+    "set_global_variable": {"name", "value", "days", "weeks", "months", "years"},
+    "change_variable": {"name", "add", "subtract", "multiply", "divide"},
+    "change_global_variable": {"name", "add", "subtract", "multiply", "divide"},
+    "activate_production_method": {"building_type", "production_method"},
+    "is_production_method_active": {"building_type", "production_method"},
+    "can_activate_production_method": {"building_type", "production_method"},
+}
+# Keys whose value must be a building, method or good key.
+BUILDING_VALUE = {
+    "has_building",
+    "is_building_type",
+    "can_construct_building",
+    "start_building_construction",
+    "start_privately_funded_building_construction",
+    "building_type",
+}
+METHOD_VALUE = {"production_method", "has_active_production_method"}
+GOOD_PREFIXES = {"mg", "sg"}
+ON_ACTION_KEYS = {"effect": "effect", "trigger": "trigger"}
+ON_ACTION_LISTS = {"on_actions", "events", "random_events", "random_on_actions"}
+DECISION_KEYS = {"is_shown": "trigger", "possible": "trigger", "when_taken": "effect"}
+AI_CHANCE_KEYS = {"base", "value", "add", "multiply", "factor", "modifier"}
+NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
+
+
+class Linter:
+    def __init__(self, names: dict, tables: dict, mod: Path = MOD) -> None:
+        self.effects = set(names["effects"])
+        self.triggers = set(names["triggers"])
+        self.game_on_actions = set(names["on_actions"])
+        self.targets = set(names["event_targets"])
+        self.tables = tables
+        self.mod = mod
+        self.problems: list[str] = []
+        self.where = ""
+        self.mod_effects: dict[str, list] = {}
+        self.mod_triggers: dict[str, list] = {}
+        self.mod_on_actions: dict[str, list] = {}
+        self.decisions: dict[str, list] = {}
+        self.methods_of = {
+            b: {m for g in info["production_method_groups"] for m in tables["production_method_groups"][g]["production_methods"]}
+            for b, info in tables["buildings"].items()
+        }
+
+    # ------------------------------------------------------------------ load
+
+    def _read(self, path: Path) -> list:
+        text = path.read_text(encoding="utf-8")
+        if not text.startswith("\ufeff"):
+            self.problem(f"{self.rel(path)}: missing UTF-8 BOM")
+        try:
+            return gen_tables.parse(text.lstrip("\ufeff"))
+        except gen_tables.ParseError as exc:
+            self.problem(f"{self.rel(path)}: {exc}")
+            return []
+
+    def rel(self, path: Path) -> str:
+        try:
+            return str(path.relative_to(self.mod))
+        except ValueError:
+            return str(path)
+
+    def _collect(self, folder: str, into: dict) -> None:
+        for path in sorted((self.mod / "common" / folder).glob("*.txt")):
+            for key, value in self._read(path):
+                if key in into:
+                    self.problem(f"{self.rel(path)}: {key} defined twice")
+                into[key] = (path, value)
+
+    def load(self) -> None:
+        self._collect("scripted_effects", self.mod_effects)
+        self._collect("scripted_triggers", self.mod_triggers)
+        self._collect("decisions", self.decisions)
+        for path in sorted((self.mod / "common" / "on_actions").glob("*.txt")):
+            for key, value in self._read(path):
+                self.mod_on_actions.setdefault(key, []).append((path, value))
+
+    # ----------------------------------------------------------------- check
+
+    def problem(self, text: str) -> None:
+        self.problems.append(text)
+
+    def run(self) -> list[str]:
+        self.load()
+        for name, (path, body) in self.mod_effects.items():
+            self.where = f"{self.rel(path)}: {name}"
+            self.block(body, "effect")
+        for name, (path, body) in self.mod_triggers.items():
+            self.where = f"{self.rel(path)}: {name}"
+            self.block(body, "trigger")
+        for name, entries in self.mod_on_actions.items():
+            for path, body in entries:
+                self.where = f"{self.rel(path)}: {name}"
+                self.on_action(name, body)
+        for name, (path, body) in self.decisions.items():
+            self.where = f"{self.rel(path)}: {name}"
+            self.decision(body)
+        self.localization()
+        return self.problems
+
+    def on_action(self, name: str, body) -> None:
+        if not isinstance(body, list):
+            self.problem(f"{self.where}: expected a block")
+            return
+        hooks_game = name in self.game_on_actions
+        for key, value in body:
+            if key in ON_ACTION_LISTS:
+                for target, _ in value if isinstance(value, list) else []:
+                    if target not in self.game_on_actions and target not in self.mod_on_actions:
+                        self.problem(f"{self.where}: unknown on_action {target}")
+            elif key in ON_ACTION_KEYS:
+                if hooks_game:
+                    self.problem(f"{self.where}: {key} in a game on_action replaces nothing safely; hook with on_actions")
+                self.block(value, ON_ACTION_KEYS[key])
+            else:
+                self.problem(f"{self.where}: unknown on_action key {key}")
+
+    def decision(self, body) -> None:
+        for key, value in body:
+            if key in DECISION_KEYS:
+                self.block(value, DECISION_KEYS[key])
+            elif key == "ai_chance":
+                for k, _ in value:
+                    if k not in AI_CHANCE_KEYS:
+                        self.problem(f"{self.where}: unknown ai_chance key {k}")
+            else:
+                self.problem(f"{self.where}: unknown decision key {key}")
+
+    def block(self, body, ctx: str) -> None:
+        if not isinstance(body, list):
+            self.problem(f"{self.where}: expected a block, got {body!r}")
+            return
+        for key, value in body:
+            self.entry(key, value, ctx)
+
+    def entry(self, key: str, value, ctx: str) -> None:
+        if key.startswith("var:"):
+            if ctx != "trigger":
+                self.problem(f"{self.where}: comparison {key} outside a trigger block")
+            return
+        if ":" in key:
+            prefix, _, rest = key.partition(":")
+            if prefix not in self.targets:
+                self.problem(f"{self.where}: unknown scope prefix {prefix}:")
+            if prefix in GOOD_PREFIXES and rest not in self.tables["goods"]:
+                self.problem(f"{self.where}: unknown good {rest}")
+            self.block(value, ctx)
+            return
+        if key in LOGIC:
+            if ctx != "trigger":
+                self.problem(f"{self.where}: {key} outside a trigger block")
+            self.block(value, "trigger")
+            return
+        if ctx == "effect" and key in CONTROL_EFFECTS:
+            self.control(key, value)
+            return
+        if key in PARAM_BLOCKS:
+            self.known(key, ctx)
+            self.params(key, value)
+            return
+        if self.is_iterator(key, ctx):
+            self.known(key, ctx)
+            for k, v in value:
+                if k == "limit":
+                    self.block(v, "trigger")
+                else:
+                    self.entry(k, v, ctx)
+            return
+        if key in self.mod_effects or key in self.mod_triggers:
+            mine = self.mod_effects if ctx == "effect" else self.mod_triggers
+            if key not in mine:
+                kind, block = ("trigger", "an effect") if ctx == "effect" else ("effect", "a trigger")
+                self.problem(f"{self.where}: scripted {kind} {key} used in {block} block")
+            if value not in ("yes", "no"):
+                self.problem(f"{self.where}: {key} should be called with yes or no")
+            return
+        if key in self.targets and isinstance(value, list):
+            self.block(value, ctx)  # scope change, same kind of block
+            return
+        self.known(key, ctx)
+        self.value(key, value)
+
+    def control(self, key: str, value) -> None:
+        if key in ("if", "else_if", "while"):
+            if not any(k == "limit" for k, _ in value):
+                self.problem(f"{self.where}: {key} without limit")
+        for k, v in value:
+            if k == "limit":
+                self.block(v, "trigger")
+            else:
+                self.entry(k, v, "effect")
+
+    def is_iterator(self, key: str, ctx: str) -> bool:
+        if ctx == "effect":
+            return key.startswith(("every_", "random_", "ordered_")) and key in self.effects
+        return key.startswith("any_") and key in self.triggers
+
+    def known(self, key: str, ctx: str) -> None:
+        names = self.effects if ctx == "effect" else self.triggers
+        if key not in names:
+            other = self.triggers if ctx == "effect" else self.effects
+            hint = f" ({'a trigger' if ctx == 'effect' else 'an effect'})" if key in other else ""
+            self.problem(f"{self.where}: unknown {ctx} {key}{hint}")
+
+    def params(self, key: str, value) -> None:
+        if not isinstance(value, list):
+            return
+        allowed = PARAM_BLOCKS[key]
+        pairs = dict(value)
+        for k, v in value:
+            if k not in allowed:
+                self.problem(f"{self.where}: {key} has unknown parameter {k}")
+            self.value(k, v)
+        b, m = pairs.get("building_type"), pairs.get("production_method")
+        if b and m and b in self.methods_of and m not in self.methods_of[b]:
+            self.problem(f"{self.where}: {m} is not a method of {b}")
+
+    def value(self, key: str, value) -> None:
+        if key in BUILDING_VALUE and value not in self.tables["buildings"]:
+            self.problem(f"{self.where}: unknown building {value}")
+        if key in METHOD_VALUE and value not in self.tables["production_methods"]:
+            self.problem(f"{self.where}: unknown production method {value}")
+
+    def localization(self) -> None:
+        for lang, header in LANGS.items():
+            keys: set[str] = set()
+            files = sorted((self.mod / "localization" / lang).glob(f"*_l_{lang}.yml"))
+            if not files:
+                self.problem(f"localization/{lang}: no files")
+            for path in files:
+                text = path.read_text(encoding="utf-8")
+                if not text.startswith("\ufeff"):
+                    self.problem(f"{self.rel(path)}: missing UTF-8 BOM")
+                lines = text.lstrip("\ufeff").splitlines()
+                if not lines or lines[0].strip() != header:
+                    self.problem(f"{self.rel(path)}: first line must be {header}")
+                for line in lines[1:]:
+                    m = re.match(r'^\s+([\w.]+):\d*\s+"(.*)"\s*$', line)
+                    if m:
+                        keys.add(m.group(1))
+                    elif line.strip() and not line.strip().startswith("#"):
+                        self.problem(f"{self.rel(path)}: can't read line {line!r}")
+            for name in self.decisions:
+                for k in (name, f"{name}_desc"):
+                    if k not in keys:
+                        self.problem(f"localization/{lang}: missing {k}")
+
+
+def main() -> int:
+    names = json.loads((ROOT / "data" / "script_names.json").read_text(encoding="utf-8"))
+    tables = json.loads((ROOT / "data" / "tables.json").read_text(encoding="utf-8"))
+    problems = Linter(names, tables).run()
+    for p in problems:
+        print(p)
+    print(f"{len(problems)} problem(s)", file=sys.stderr)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

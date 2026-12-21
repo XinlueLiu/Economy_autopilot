@@ -1,0 +1,94 @@
+"""Tests for tools/lint_mod.py, run with: python3 -m unittest discover -s tests"""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import lint_mod  # noqa: E402
+
+NAMES = json.loads((ROOT / "data" / "script_names.json").read_text(encoding="utf-8"))
+TABLES = json.loads((ROOT / "data" / "tables.json").read_text(encoding="utf-8"))
+BOM = "\ufeff"
+
+
+class RealModTest(unittest.TestCase):
+    def test_mod_is_clean(self):
+        self.assertEqual(lint_mod.Linter(NAMES, TABLES).run(), [])
+
+
+class CatchesTest(unittest.TestCase):
+    """A tiny mod with one mistake at a time."""
+
+    def lint(self, effects="", triggers="", decisions="", on_actions="", loc=True, bom=True):
+        tmp = Path(tempfile.mkdtemp())
+        files = {
+            "common/scripted_effects/e.txt": effects,
+            "common/scripted_triggers/t.txt": triggers,
+            "common/decisions/d.txt": decisions,
+            "common/on_actions/o.txt": on_actions,
+        }
+        for rel, text in files.items():
+            path = tmp / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text((BOM if bom else "") + text, encoding="utf-8")
+        if loc:
+            for lang, head in lint_mod.LANGS.items():
+                path = tmp / "localization" / lang / f"x_l_{lang}.yml"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(BOM + head + '\n dec_a: "A"\n dec_a_desc: "B"\n', encoding="utf-8")
+        return lint_mod.Linter(NAMES, TABLES, mod=tmp).run()
+
+    def assertCaught(self, problems, fragment):
+        self.assertTrue(any(fragment in p for p in problems), problems)
+
+    def test_clean_example(self):
+        effects = (
+            "my_e = { every_scope_state = { limit = { has_building = building_food_industry my_t = yes } "
+            "activate_production_method = { building_type = building_food_industry production_method = pm_sweeteners } } }"
+        )
+        triggers = "my_t = { market = { mg:sugar = { market_goods_pricier < 0.1 } } var:x = 1 }"
+        self.assertEqual(self.lint(effects, triggers), [])
+
+    def test_unknown_effect(self):
+        self.assertCaught(self.lint(effects="my_e = { make_money_fast = yes }"), "unknown effect make_money_fast")
+
+    def test_trigger_in_effect_block(self):
+        self.assertCaught(self.lint(effects="my_e = { is_player = yes }"), "(a trigger)")
+
+    def test_scripted_trigger_in_effect_block(self):
+        problems = self.lint(effects="my_e = { my_t = yes }", triggers="my_t = { always = yes }")
+        self.assertCaught(problems, "used in an effect block")
+
+    def test_unknown_building_and_method(self):
+        self.assertCaught(self.lint(triggers="t = { has_building = building_moon_base }"), "unknown building")
+        problems = self.lint(
+            effects="e = { every_scope_state = { activate_production_method = { "
+            "building_type = building_iron_mine production_method = pm_sweeteners } } }"
+        )
+        self.assertCaught(problems, "is not a method of building_iron_mine")
+
+    def test_unknown_good(self):
+        self.assertCaught(self.lint(triggers="t = { market = { mg:unobtainium = { always = yes } } }"), "unknown good")
+
+    def test_if_needs_limit(self):
+        self.assertCaught(self.lint(effects="e = { if = { set_variable = { name = x value = 1 } } }"), "without limit")
+
+    def test_decision_needs_text_in_both_languages(self):
+        decision = "dec_b = { is_shown = { always = yes } when_taken = { set_variable = { name = x value = 1 } } }"
+        self.assertCaught(self.lint(decisions=decision), "missing dec_b_desc")
+
+    def test_hooking_a_game_on_action_with_effect(self):
+        self.assertCaught(self.lint(on_actions="on_monthly_pulse_country = { effect = { } }"), "hook with on_actions")
+        self.assertCaught(self.lint(on_actions="on_monthly_pulse_country = { on_actions = { nope } }"), "unknown on_action")
+
+    def test_missing_bom(self):
+        self.assertCaught(self.lint(effects="e = { }", bom=False), "missing UTF-8 BOM")
+
+
+if __name__ == "__main__":
+    unittest.main()

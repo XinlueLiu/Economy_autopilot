@@ -1,0 +1,33 @@
+﻿# Economy Autopilot hooks. Adds to the game's on_actions; does not replace them.
+
+on_monthly_pulse_country = {
+	on_actions = { ea_on_monthly_pulse }
+}
+
+on_acquired_technology = {
+	on_actions = { ea_on_acquired_technology }
+}
+
+# Root: the country.
+ea_on_monthly_pulse = {
+	effect = {
+		if = {
+			limit = { ea_is_managed_country = yes }
+			ea_monthly_pass = yes
+		}
+	}
+}
+
+# Root: the country that got the technology. Upgrades only, so the
+# step-back check keeps its monthly rhythm.
+ea_on_acquired_technology = {
+	effect = {
+		if = {
+			limit = {
+				ea_is_managed_country = yes
+				NOT = { has_variable = ea_upgrades_off }
+			}
+			ea_upgrade_pass = yes
+		}
+	}
+}

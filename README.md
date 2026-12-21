@@ -3,21 +3,185 @@
 A Victoria 3 mod (game 1.15) that runs the economy for you, so you can spend
 your time on diplomacy and war:
 
-- **Smart upgrades:** moves a state's buildings to newer production methods
-  only where their inputs are available, and back if they run short.
-- **Auto-build:** queues new building levels where goods are short and the
-  building would pay, so you don't have to seed one building per state for
-  auto-expand.
-- **Settings:** choose which parts run, which building groups it manages and
-  how much construction it may use.
+- **Smart upgrades:** moves each state's buildings to better production
+  methods once technology unlocks them, but only where the new inputs are
+  available (for example sugar for sweeteners), a couple of states per
+  building type each month, and steps back if an input runs short.
+- **Auto-build:** each month queues new building levels for goods your market
+  is short of. It grows a staffed, profitable building first, and otherwise
+  starts one in a state that has none, so you don't have to seed one building
+  per state and turn on auto-expand.
+- **Settings:** decisions to turn each part on or off, choose which kinds of
+  building it manages, how much construction it may use and who pays.
 
-It only manages player countries and works for any country.
+It runs for player countries only, unless you turn on the AI setting. It has
+nothing country-specific, so it works for any country and beside other mods.
 
-Status: design. See [docs/design.md](docs/design.md) for what the game's
-script allows, the plan, and how to produce the game tables on your computer.
+Version 0.1.0, first playable version. Some behaviour depends on game rules
+that can only be confirmed in game; see [What to check in game](#what-to-check-in-game).
+
+## Install on Windows
+
+1. Get the repo (once), in PowerShell:
+
+   ```powershell
+   cd $HOME
+   git clone https://github.com/XinlueLiu/Economy_autopilot.git
+   ```
+
+   Later, to update: `cd $HOME\Economy_autopilot` then `git pull`.
+
+2. Copy the mod folder into the game's mod folder. Run this again after every
+   `git pull`:
+
+   ```powershell
+   $mods = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Paradox Interactive\Victoria 3\mod"
+   New-Item -ItemType Directory -Force $mods | Out-Null
+   Remove-Item -Recurse -Force "$mods\economy_autopilot" -ErrorAction SilentlyContinue
+   Copy-Item -Recurse "$HOME\Economy_autopilot\mod\economy_autopilot" "$mods\economy_autopilot"
+   Get-ChildItem "$mods\economy_autopilot\.metadata"
+   ```
+
+   `[Environment]::GetFolderPath('MyDocuments')` follows a Documents folder
+   that OneDrive has moved, so this lands in
+   `...\OneDrive\Documents\Paradox Interactive\Victoria 3\mod\economy_autopilot`.
+   The last line should list `metadata.json`. The folder must hold
+   `.metadata`, `common` and `localization` directly, not another
+   `economy_autopilot` folder inside.
+
+3. Start the launcher, open your playset, add **Economy Autopilot** (it is
+   under local mods) and play.
+
+## Settings
+
+Open the Decisions panel. Each setting is one decision whose name says what
+taking it does; taking it flips the setting and the other side appears.
+
+| Setting | Default |
+|---|---|
+| Smart upgrades | on |
+| Auto-build | on |
+| Manage factories / farms, plantations and ranches / mines, logging, fishing and oil / railways, ports and power plants | all on |
+| Construction queue limit (13, 26 or 52 weeks): auto-build waits while your queue is longer | 26 weeks |
+| Auto-build speed (1, 3 or 6 levels a month) | 3 |
+| Who pays for auto-build: government or investment pool | government |
+| Protect methods I set by hand | on |
+| Write each change to the debug log | off |
+| Also run for AI countries (applies to every country) | off |
+| Forget my manual method changes | (one-off action) |
+
+Auto-build also waits while you are in default or have no gold reserves.
+Barracks, naval bases, government buildings, universities, the construction
+sector, trade centers and monuments are never touched. Arms, munitions and
+artillery factories count as factories.
+
+## How it decides
+
+Monthly, for each country it manages:
+
+1. **Step back.** For each method the mod chose, if an input that method
+   added is in shortage or costs more than 40% above base on two checks in a
+   row, it moves to the best lower method whose inputs are fine (or the base
+   method), then leaves that building alone for a year.
+2. **Upgrade.** For each building type, up to two states move to the best
+   better method whose new inputs cost at most 10% above base, are not in
+   shortage and have some supply in the market (local goods such as
+   electricity and transportation are checked in the state). Then that
+   building waits six months. A new technology triggers this step at once.
+3. **Build.** For goods more than 50% above base first, then goods in
+   shortage or more than 25% above base: one level per good, in a state whose
+   building of that type is at least 80% staffed and profitable, otherwise in
+   a state without one. Then railways and power plants in states short of
+   transportation or electricity. One level per building type per state every
+   four months.
+
+"Better" means later in the game's list and, for groups that make goods, more
+value at base prices after a rough wage bill. Groups that choose a product
+(distillery, hardwood, luxury goods, secondary crops) or follow laws
+(ownership, slavery) are left alone. [docs/upgrade_rules.md](docs/upgrade_rules.md)
+lists, for every building, which groups it manages and in what order.
+
+If you change a method by hand, the mod leaves that method group in that
+state alone from then on (unless you turn protection off or take "Forget my
+manual method changes").
+
+## Test in game
+
+1. Start a new game with only this mod (any country; Great Britain 1836 has a
+   lot to upgrade). It also works on an existing save.
+2. Open Decisions: you should see the Economy Autopilot decisions, in Chinese
+   if your game is in Chinese. Take "write each change to the debug log".
+3. Unpause and let three months pass.
+4. Check: the construction queue gains up to 3 levels a month from the mod
+   and stops adding while it is longer than 26 weeks; farms move to tools,
+   and buildings move to better methods in states where their inputs are
+   cheap.
+5. Change one building's method by hand, wait two months: the mod should
+   leave it.
+6. Take "turn off auto-build": no new levels should appear the next month.
+7. Save, load the save, and check the settings stayed.
+8. Read the logs (below) and paste anything that mentions the mod.
+
+### Reading the logs
+
+The logs are in `Documents\Paradox Interactive\Victoria 3\logs`. Quit the game
+first (it writes the files as it goes), then in PowerShell:
+
+```powershell
+$logs = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Paradox Interactive\Victoria 3\logs"
+Select-String -Path "$logs\error.log" -Pattern "ea_|economy_autopilot|Economy Autopilot" | Select-Object -First 50
+Select-String -Path "$logs\*.log" -Pattern "Economy Autopilot:" | Select-Object -First 30
+```
+
+The first command shows script errors that come from this mod (empty is
+good). The second shows what the mod did, if the debug log setting is on.
+`error.log` is rewritten each time the game starts, so read it after the test
+session and before starting the game again.
+
+## What to check in game
+
+These depend on game behaviour that the engine docs name but that I couldn't
+run here. Each shows up as an error.log line or as the mod not doing its job:
+
+1. **Hooking the monthly pulse.** The mod adds itself to
+   `on_monthly_pulse_country` and `on_acquired_technology` with an
+   `on_actions = { ... }` list, which the engine merges with the game's own.
+   If nothing ever happens and error.log mentions `ea_on_monthly_pulse`, this
+   is the cause.
+2. **Decision file keys.** `ai_chance = { base = 0 }`, `is_shown`, `possible`
+   and `when_taken` are what 1.15 decisions use as far as I know; error.log
+   would name an unknown key.
+3. **Timed variables.** Waiting periods use `set_variable` with `days = N`.
+4. **Price rule.** `market_goods_pricier` is read as "fraction above base
+   price" (0.25 = 25% above). If upgrades never happen, or happen everywhere,
+   this is the first thing to check.
+5. **Production method triggers in state scope.** `is_production_method_active`
+   and `can_activate_production_method` take `building_type` and
+   `production_method` in state scope.
+6. **Who may build.** Whether `start_building_construction` respects your
+   laws and treasury by itself, and which methods a newly built building
+   starts with (the upgrade step improves them afterwards).
+7. **Buildings owned by foreign companies or investors.** Whether
+   `activate_production_method` changes them like your own.
+8. **The game changing a method itself** (for example a new law bans one).
+   The mod then treats that group as changed by hand and leaves it; "Forget my
+   manual method changes" resets this.
+9. **The debug log file.** `debug_log` lines may land in `game.log` or
+   `debug.log`; the search above looks in every log.
 
 ## Development
 
-- `tools/gen_tables.py` builds `data/tables.json` (and `data/script_names.json`)
-  from the game's files. Standard library only.
-- Tests: `python3 -m unittest discover -s tests`
+- `tools/gen_tables.py` builds `data/tables.json` and `data/script_names.json`
+  from the game's files (see [docs/design.md](docs/design.md)). Standard
+  library only. Paradox's own files are never committed.
+- `tools/gen_mod.py` writes the per-building script, the settings decisions,
+  their English and Chinese text and `docs/upgrade_rules.md` from
+  `data/tables.json`. Run it after changing the tables or the rules; the
+  constants at its top hold the thresholds.
+- `tools/lint_mod.py` checks every effect, trigger, on_action and scope link
+  against `data/script_names.json` (effects only in effect blocks, triggers
+  only in trigger blocks), every building, method and good against
+  `data/tables.json`, method/building pairs, UTF-8 BOMs and that every
+  decision has text in both languages.
+- Tests: `python3 -m unittest discover -s tests` (includes the lint and a
+  check that the generated files are up to date).
