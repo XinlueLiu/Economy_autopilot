@@ -126,13 +126,14 @@ manual method changes").
 
 The logs are in `Documents\Paradox Interactive\Victoria 3\logs`. Victoria 3
 1.15 writes script load errors to `error.log` and also to `debug.log`
-(earlier runs are kept as `debug.1.log`, `debug.2.log` and so on). Quit the game first, then in PowerShell:
+(earlier runs are kept as `debug.1.log`, `debug.2.log` and so on). Quit the
+game first, then in PowerShell:
 
 ```powershell
 $logs = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Paradox Interactive\Victoria 3\logs"
 $debug = Get-ChildItem $logs -Filter "debug*.log" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 Get-ChildItem $logs -Filter *.log | Sort-Object LastWriteTime | Select-Object Name, LastWriteTime
-Select-String -Path "$logs\error.log", $debug.FullName -Pattern "Error.*(ea_|economy_autopilot)|ea_\w+.*(unknown|unexpected|invalid)" | Select-Object -First 60
+Select-String -Path "$logs\error.log", $debug.FullName -Pattern "Error.*(\bea_|economy_autopilot)|\bea_\w+.*(unknown|unexpected|invalid)" | Select-Object -First 60
 Select-String -Path "$logs\*.log" -Pattern "Economy Autopilot:" | Select-Object -Last 30
 ```
 
