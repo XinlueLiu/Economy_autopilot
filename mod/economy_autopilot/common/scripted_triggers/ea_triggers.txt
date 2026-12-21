@@ -18,8 +18,15 @@ ea_manage_construction = { NOT = { has_variable = ea_skip_construction } }
 ea_manage_universities = { NOT = { has_variable = ea_skip_universities } }
 ea_manage_schools = { NOT = { has_variable = ea_schools_off } }
 
-# Construction queue no longer than the limit (default 26 weeks).
-ea_queue_ok = {
+# Construction queue limits (default 26 weeks).
+# The first Qing test showed construction_queue_duration counts the private
+# queue too: with an empty government queue it was still over 26 weeks, which
+# blocked everything. So the mod's own government-paid building checks only
+# the government queue, and an empty queue always passes.
+
+# Total queue (government and private) shorter than the limit. Used by the
+# construction sector, which helps both.
+ea_total_queue_short = {
 	OR = {
 		AND = {
 			has_variable = ea_queue_13
@@ -33,6 +40,68 @@ ea_queue_ok = {
 			NOT = { has_variable = ea_queue_13 }
 			NOT = { has_variable = ea_queue_52 }
 			construction_queue_duration < 26
+		}
+	}
+}
+
+ea_gov_queue_short = {
+	OR = {
+		AND = {
+			has_variable = ea_queue_13
+			construction_queue_government_duration < 13
+		}
+		AND = {
+			has_variable = ea_queue_52
+			construction_queue_government_duration < 52
+		}
+		AND = {
+			NOT = { has_variable = ea_queue_13 }
+			NOT = { has_variable = ea_queue_52 }
+			construction_queue_government_duration < 26
+		}
+	}
+}
+
+ea_private_queue_short = {
+	OR = {
+		AND = {
+			has_variable = ea_queue_13
+			construction_queue_private_duration < 13
+		}
+		AND = {
+			has_variable = ea_queue_52
+			construction_queue_private_duration < 52
+		}
+		AND = {
+			NOT = { has_variable = ea_queue_13 }
+			NOT = { has_variable = ea_queue_52 }
+			construction_queue_private_duration < 26
+		}
+	}
+}
+
+# Government queue empty or shorter than the limit.
+ea_gov_queue_ok = {
+	OR = {
+		construction_queue_num_queued_government_levels < 1
+		ea_gov_queue_short = yes
+	}
+}
+
+# The queue auto-build pays into (government by default, or the investment
+# pool) is empty or shorter than the limit.
+ea_queue_ok = {
+	OR = {
+		AND = {
+			NOT = { has_variable = ea_fund_private }
+			ea_gov_queue_ok = yes
+		}
+		AND = {
+			has_variable = ea_fund_private
+			OR = {
+				construction_queue_num_queued_private_levels < 1
+				ea_private_queue_short = yes
+			}
 		}
 	}
 }
@@ -52,7 +121,7 @@ ea_short_of_bureaucracy = {
 ea_admin_room = {
 	ea_manage_bureaucracy = yes
 	in_default = no
-	ea_queue_ok = yes
+	ea_gov_queue_ok = yes
 	has_variable = ea_admin_built
 	OR = {
 		AND = {

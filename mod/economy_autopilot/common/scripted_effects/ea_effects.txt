@@ -3,6 +3,7 @@
 
 ea_monthly_pass = {
 	ea_log_monthly_pass = yes
+	ea_log_queue_state = yes
 	set_variable = { name = ea_built value = 0 }
 	if = {
 		limit = { NOT = { has_variable = ea_upgrades_off } }
@@ -34,6 +35,27 @@ ea_monthly_pass = {
 ea_build_bureaucracy = {
 	set_variable = { name = ea_admin_built value = 0 }
 	if = {
+		limit = {
+			ea_short_of_bureaucracy = yes
+			ea_manage_bureaucracy = no
+		}
+		ea_log_admin_off = yes
+	}
+	else_if = {
+		limit = {
+			ea_short_of_bureaucracy = yes
+			in_default = yes
+		}
+		ea_log_admin_default = yes
+	}
+	else_if = {
+		limit = {
+			ea_short_of_bureaucracy = yes
+			ea_gov_queue_ok = no
+		}
+		ea_log_admin_queue = yes
+	}
+	else_if = {
 		limit = { ea_short_of_bureaucracy = yes }
 		while = {
 			limit = { ea_admin_room = yes }
@@ -111,7 +133,7 @@ ea_log_money_reasons = {
 # apply. The government pays. Each skip writes its reason to the debug log.
 ea_build_construction = {
 	if = {
-		limit = { ea_queue_ok = yes }
+		limit = { ea_total_queue_short = yes }
 		remove_variable = ea_queue_long
 		ea_log_cs_queue_short = yes
 	}
@@ -186,9 +208,12 @@ ea_build_university = {
 		limit = {
 			NOT = { has_variable = ea_build_off }
 			ea_manage_universities = yes
-			ea_queue_ok = yes
 		}
 		if = {
+			limit = { ea_gov_queue_ok = no }
+			ea_log_uni_queue = yes
+		}
+		else_if = {
 			limit = { ea_research_room = no }
 			ea_log_uni_enough = yes
 		}
@@ -269,5 +294,31 @@ ea_school_funding = {
 			set_variable = { name = ea_school_wait value = 1 days = 180 }
 			ea_log_school_up = yes
 		}
+	}
+}
+
+# Country scope: write what the construction queues look like this month.
+ea_log_queue_state = {
+	if = {
+		limit = { construction_queue_num_queued_government_levels < 1 }
+		ea_log_queue_gov_empty = yes
+	}
+	else_if = {
+		limit = { ea_gov_queue_short = yes }
+		ea_log_queue_gov_short = yes
+	}
+	else = {
+		ea_log_queue_gov_long = yes
+	}
+	if = {
+		limit = { construction_queue_num_queued_private_levels < 1 }
+		ea_log_queue_private_empty = yes
+	}
+	else_if = {
+		limit = { ea_private_queue_short = yes }
+		ea_log_queue_private_short = yes
+	}
+	else = {
+		ea_log_queue_private_long = yes
 	}
 }

@@ -437,6 +437,17 @@ LOG_MESSAGES = {
     "uni_paper": "universities: skipped, paper is short or expensive",
     "uni_money": "universities: skipped for money",
     "admin_no_state": "government administration: no state can take another level",
+    "admin_off": "government administration: skipped, bureaucracy top-up is off",
+    "admin_default": "government administration: skipped, in default",
+    "admin_queue": "government administration: skipped, government queue over the limit",
+    "uni_queue": "universities: skipped, government queue over the limit",
+    "build_queue": "auto-build: skipped, the queue it pays into is over the limit",
+    "queue_gov_empty": "queue: government queue empty",
+    "queue_gov_short": "queue: government queue under the limit",
+    "queue_gov_long": "queue: government queue over the limit",
+    "queue_private_empty": "queue: private queue empty",
+    "queue_private_short": "queue: private queue under the limit",
+    "queue_private_long": "queue: private queue over the limit",
 }
 
 
@@ -605,6 +616,7 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
         s.close()
 
     s.open("ea_build_pass")
+    s.line("if = { limit = { ea_queue_ok = no } ea_log_build_queue = yes }")
     traded = [g for g in sorted(prods) if not tables["goods"][g]["local"]]
     s.line("# Goods far above base price first, then the rest that are short.")
     for g in traded:

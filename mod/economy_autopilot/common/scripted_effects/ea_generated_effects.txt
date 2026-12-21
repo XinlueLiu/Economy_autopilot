@@ -9722,6 +9722,39 @@ ea_log_uni_money = {
 ea_log_admin_no_state = {
 	debug_log = "Economy Autopilot: government administration: no state can take another level"
 }
+ea_log_admin_off = {
+	debug_log = "Economy Autopilot: government administration: skipped, bureaucracy top-up is off"
+}
+ea_log_admin_default = {
+	debug_log = "Economy Autopilot: government administration: skipped, in default"
+}
+ea_log_admin_queue = {
+	debug_log = "Economy Autopilot: government administration: skipped, government queue over the limit"
+}
+ea_log_uni_queue = {
+	debug_log = "Economy Autopilot: universities: skipped, government queue over the limit"
+}
+ea_log_build_queue = {
+	debug_log = "Economy Autopilot: auto-build: skipped, the queue it pays into is over the limit"
+}
+ea_log_queue_gov_empty = {
+	debug_log = "Economy Autopilot: queue: government queue empty"
+}
+ea_log_queue_gov_short = {
+	debug_log = "Economy Autopilot: queue: government queue under the limit"
+}
+ea_log_queue_gov_long = {
+	debug_log = "Economy Autopilot: queue: government queue over the limit"
+}
+ea_log_queue_private_empty = {
+	debug_log = "Economy Autopilot: queue: private queue empty"
+}
+ea_log_queue_private_short = {
+	debug_log = "Economy Autopilot: queue: private queue under the limit"
+}
+ea_log_queue_private_long = {
+	debug_log = "Economy Autopilot: queue: private queue over the limit"
+}
 
 # Auto-build. State scope: queue one level and count it.
 ea_queue_arms_industry = {
@@ -10935,6 +10968,7 @@ ea_build_wood = {
 	}
 }
 ea_build_pass = {
+	if = { limit = { ea_queue_ok = no } ea_log_build_queue = yes }
 	# Goods far above base price first, then the rest that are short.
 	if = { limit = { ea_severe_ammunition = yes } ea_build_ammunition = yes }
 	if = { limit = { ea_severe_artillery = yes } ea_build_artillery = yes }

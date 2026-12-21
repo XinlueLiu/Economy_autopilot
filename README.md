@@ -75,7 +75,7 @@ it (the window reopens so you see the new value).
 | Main window | Also run for AI countries (applies to every country) | off |
 | Which buildings it manages | Factories / farms, plantations, ranches / mines, logging, fishing, oil / railways, ports, power plants / construction sector / universities | all managed |
 | Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
-| Building speed, queue limit, who pays | Wait while the construction queue is over 13, 26 or 52 weeks | 26 |
+| Building speed, queue limit, who pays | Wait while the queue it pays into (government, or private if the investment pool pays) is over 13, 26 or 52 weeks; an empty queue always passes | 26 |
 | Building speed, queue limit, who pays | Paid by the government or the investment pool | government |
 
 A production method you change by hand is always left alone from then on.
@@ -212,32 +212,39 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    starts with (the upgrade step improves them afterwards).
 8. **Buildings owned by foreign companies or investors.** Whether
    `activate_production_method` changes them like your own.
-9. **Money check.** Auto-build reads `net_total_income` (weekly balance),
+9. **Queue reading.** The first Qing test showed `construction_queue_duration`
+   includes the private queue, so the mod now checks
+   `construction_queue_government_duration` (or the private one when the
+   investment pool pays) and treats an empty queue as fine; only the
+   construction sector looks at the total. Each month the debug log says
+   whether the government and private queues are empty, under or over the
+   limit.
+10. **Money check.** Auto-build reads `net_total_income` (weekly balance),
    `gold_reserves` and `taking_loans`. A weekly loss is fine while gold
    covers 52 weeks of it, checked in bands (loss up to 1,000 needs 52,000
    gold; up to 5,000 needs 260,000; up to 20,000 needs 1.04M; up to 100,000
    needs 5.2M). The log line "auto-build paused for money" and the reason
    under it show when this check stopped it.
-10. **School funding.** It uses
+11. **School funding.** It uses
     `change_institution_investment_level = { institution = institution_schools investment = 1 }`
     (the wiki's syntax) and `has_institution = institution_schools`. I
     couldn't confirm the key `institution_schools` or what happens past the
     law's maximum; error.log would name either. The mod raises one level at
     most every six months, so at worst it tries once per six months at the
     maximum.
-11. **University limit.** Victoria 3's research cap isn't readable from
+12. **University limit.** Victoria 3's research cap isn't readable from
     script, so the literacy tiers above stand in for it, reading
     `literacy_rate` as a fraction (0.2 = 20%) and `country_innovation` as
     weekly research. If universities stop far too early or never stop, these
     numbers are the ones to tune.
-12. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
+13. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
    your balance (what the top bar shows) and also reacts to
    `approaching_bureaucracy_shortage`. If it builds while your balance is
    clearly positive, or never builds while it's negative, this is why.
-13. **The game changing a method itself** (for example a new law bans one).
+14. **The game changing a method itself** (for example a new law bans one).
    The mod then treats that group as changed by hand and leaves it; "Forget my
    manual method changes" resets this.
-14. **The debug log file.** `debug_log` lines may land in `game.log` or
+15. **The debug log file.** `debug_log` lines may land in `game.log` or
    `debug.log`, and may need the game started with `-debug_mode`; the search
    above looks in every log.
 
