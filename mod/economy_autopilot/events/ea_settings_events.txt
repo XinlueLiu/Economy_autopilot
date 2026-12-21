@@ -5,6 +5,7 @@ ea_settings.1 = {
 	type = country_event
 	title = ea_settings.1.t
 	desc = ea_settings.1.d
+	event_image = { video = "ip2_india_factory_floor" }
 	duration = 3
 	option = {
 		name = ea_settings.1.o0
@@ -54,6 +55,7 @@ ea_settings.2 = {
 	type = country_event
 	title = ea_settings.2.t
 	desc = ea_settings.2.d
+	event_image = { video = "ip2_india_factory_floor" }
 	duration = 3
 	option = {
 		name = ea_settings.2.o0
@@ -106,6 +108,7 @@ ea_settings.3 = {
 	type = country_event
 	title = ea_settings.3.t
 	desc = ea_settings.3.d
+	event_image = { video = "ip2_india_factory_floor" }
 	duration = 3
 	option = {
 		name = ea_settings.3.o0
