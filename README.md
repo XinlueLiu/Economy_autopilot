@@ -61,7 +61,7 @@ that can only be confirmed in game; see [What to check in game](#what-to-check-i
    `.metadata`, `common` and `localization` directly, not another
    `economy_autopilot` folder inside.
 
-3. Start the launcher, open your playset, add **Economy Autopilot** (it is
+3. Start the launcher, open your playset, add **Economy Autopilot / 经济托管** (it is
    under local mods) and play.
 
 ## Settings
