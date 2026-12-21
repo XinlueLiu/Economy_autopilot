@@ -2,7 +2,7 @@
 # Goods. State scope: ea_ok_X (fine to start using more), ea_bad_X (running short).
 # Country or state scope: ea_short_X (worth building more of).
 ea_ok_ammunition = {
-	market = { mg:ammunition = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:ammunition = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_ammunition = {
 	market = { mg:ammunition = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -14,7 +14,7 @@ ea_severe_ammunition = {
 	market = { mg:ammunition = { market_goods_pricier > 0.5 } }
 }
 ea_ok_artillery = {
-	market = { mg:artillery = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:artillery = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_artillery = {
 	market = { mg:artillery = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -26,7 +26,7 @@ ea_severe_artillery = {
 	market = { mg:artillery = { market_goods_pricier > 0.5 } }
 }
 ea_ok_automobiles = {
-	market = { mg:automobiles = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:automobiles = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_automobiles = {
 	market = { mg:automobiles = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -38,7 +38,7 @@ ea_severe_automobiles = {
 	market = { mg:automobiles = { market_goods_pricier > 0.5 } }
 }
 ea_ok_clippers = {
-	market = { mg:clippers = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:clippers = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_clippers = {
 	market = { mg:clippers = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -50,7 +50,7 @@ ea_severe_clippers = {
 	market = { mg:clippers = { market_goods_pricier > 0.5 } }
 }
 ea_ok_clothes = {
-	market = { mg:clothes = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:clothes = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_clothes = {
 	market = { mg:clothes = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -62,7 +62,7 @@ ea_severe_clothes = {
 	market = { mg:clothes = { market_goods_pricier > 0.5 } }
 }
 ea_ok_coal = {
-	market = { mg:coal = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:coal = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_coal = {
 	market = { mg:coal = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -74,7 +74,7 @@ ea_severe_coal = {
 	market = { mg:coal = { market_goods_pricier > 0.5 } }
 }
 ea_ok_coffee = {
-	market = { mg:coffee = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:coffee = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_coffee = {
 	market = { mg:coffee = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -86,7 +86,7 @@ ea_severe_coffee = {
 	market = { mg:coffee = { market_goods_pricier > 0.5 } }
 }
 ea_ok_copper = {
-	market = { mg:copper = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:copper = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_copper = {
 	market = { mg:copper = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -98,7 +98,7 @@ ea_severe_copper = {
 	market = { mg:copper = { market_goods_pricier > 0.5 } }
 }
 ea_ok_dye = {
-	market = { mg:dye = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:dye = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_dye = {
 	market = { mg:dye = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -110,13 +110,13 @@ ea_severe_dye = {
 	market = { mg:dye = { market_goods_pricier > 0.5 } }
 }
 ea_ok_electricity = {
-	sg:electricity = { state_goods_has_local_goods_shortage = no state_goods_pricier < 0.1 state_goods_production > 0 }
+	sg:electricity = { state_goods_has_local_goods_shortage = no state_goods_pricier <= 0.35 state_goods_production > 0 }
 }
 ea_bad_electricity = {
 	sg:electricity = { OR = { state_goods_has_local_goods_shortage = yes state_goods_pricier > 0.4 } }
 }
 ea_ok_engines = {
-	market = { mg:engines = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:engines = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_engines = {
 	market = { mg:engines = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -128,7 +128,7 @@ ea_severe_engines = {
 	market = { mg:engines = { market_goods_pricier > 0.5 } }
 }
 ea_ok_explosives = {
-	market = { mg:explosives = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:explosives = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_explosives = {
 	market = { mg:explosives = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -140,7 +140,7 @@ ea_severe_explosives = {
 	market = { mg:explosives = { market_goods_pricier > 0.5 } }
 }
 ea_ok_fabric = {
-	market = { mg:fabric = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:fabric = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_fabric = {
 	market = { mg:fabric = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -152,7 +152,7 @@ ea_severe_fabric = {
 	market = { mg:fabric = { market_goods_pricier > 0.5 } }
 }
 ea_ok_fertilizer = {
-	market = { mg:fertilizer = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:fertilizer = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_fertilizer = {
 	market = { mg:fertilizer = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -164,7 +164,7 @@ ea_severe_fertilizer = {
 	market = { mg:fertilizer = { market_goods_pricier > 0.5 } }
 }
 ea_ok_fish = {
-	market = { mg:fish = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:fish = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_fish = {
 	market = { mg:fish = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -176,7 +176,7 @@ ea_severe_fish = {
 	market = { mg:fish = { market_goods_pricier > 0.5 } }
 }
 ea_ok_fruit = {
-	market = { mg:fruit = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:fruit = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_fruit = {
 	market = { mg:fruit = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -188,7 +188,7 @@ ea_severe_fruit = {
 	market = { mg:fruit = { market_goods_pricier > 0.5 } }
 }
 ea_ok_furniture = {
-	market = { mg:furniture = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:furniture = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_furniture = {
 	market = { mg:furniture = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -200,7 +200,7 @@ ea_severe_furniture = {
 	market = { mg:furniture = { market_goods_pricier > 0.5 } }
 }
 ea_ok_glass = {
-	market = { mg:glass = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:glass = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_glass = {
 	market = { mg:glass = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -212,7 +212,7 @@ ea_severe_glass = {
 	market = { mg:glass = { market_goods_pricier > 0.5 } }
 }
 ea_ok_grain = {
-	market = { mg:grain = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:grain = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_grain = {
 	market = { mg:grain = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -224,7 +224,7 @@ ea_severe_grain = {
 	market = { mg:grain = { market_goods_pricier > 0.5 } }
 }
 ea_ok_groceries = {
-	market = { mg:groceries = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:groceries = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_groceries = {
 	market = { mg:groceries = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -236,13 +236,13 @@ ea_severe_groceries = {
 	market = { mg:groceries = { market_goods_pricier > 0.5 } }
 }
 ea_ok_hardwood = {
-	market = { mg:hardwood = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:hardwood = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_hardwood = {
 	market = { mg:hardwood = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
 }
 ea_ok_iron = {
-	market = { mg:iron = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:iron = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_iron = {
 	market = { mg:iron = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -254,7 +254,7 @@ ea_severe_iron = {
 	market = { mg:iron = { market_goods_pricier > 0.5 } }
 }
 ea_ok_lead = {
-	market = { mg:lead = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:lead = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_lead = {
 	market = { mg:lead = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -266,7 +266,7 @@ ea_severe_lead = {
 	market = { mg:lead = { market_goods_pricier > 0.5 } }
 }
 ea_ok_meat = {
-	market = { mg:meat = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:meat = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_meat = {
 	market = { mg:meat = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -278,7 +278,7 @@ ea_severe_meat = {
 	market = { mg:meat = { market_goods_pricier > 0.5 } }
 }
 ea_ok_merchant_marine = {
-	market = { mg:merchant_marine = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:merchant_marine = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_merchant_marine = {
 	market = { mg:merchant_marine = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -290,7 +290,7 @@ ea_severe_merchant_marine = {
 	market = { mg:merchant_marine = { market_goods_pricier > 0.5 } }
 }
 ea_ok_oil = {
-	market = { mg:oil = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:oil = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_oil = {
 	market = { mg:oil = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -302,7 +302,7 @@ ea_severe_oil = {
 	market = { mg:oil = { market_goods_pricier > 0.5 } }
 }
 ea_ok_opium = {
-	market = { mg:opium = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:opium = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_opium = {
 	market = { mg:opium = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -314,7 +314,7 @@ ea_severe_opium = {
 	market = { mg:opium = { market_goods_pricier > 0.5 } }
 }
 ea_ok_paper = {
-	market = { mg:paper = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:paper = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_paper = {
 	market = { mg:paper = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -326,13 +326,13 @@ ea_severe_paper = {
 	market = { mg:paper = { market_goods_pricier > 0.5 } }
 }
 ea_ok_radios = {
-	market = { mg:radios = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:radios = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_radios = {
 	market = { mg:radios = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
 }
 ea_ok_rubber = {
-	market = { mg:rubber = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:rubber = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_rubber = {
 	market = { mg:rubber = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -344,13 +344,13 @@ ea_severe_rubber = {
 	market = { mg:rubber = { market_goods_pricier > 0.5 } }
 }
 ea_ok_services = {
-	sg:services = { state_goods_has_local_goods_shortage = no state_goods_pricier < 0.1 state_goods_production > 0 }
+	sg:services = { state_goods_has_local_goods_shortage = no state_goods_pricier <= 0.35 state_goods_production > 0 }
 }
 ea_bad_services = {
 	sg:services = { OR = { state_goods_has_local_goods_shortage = yes state_goods_pricier > 0.4 } }
 }
 ea_ok_silk = {
-	market = { mg:silk = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:silk = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_silk = {
 	market = { mg:silk = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -362,7 +362,7 @@ ea_severe_silk = {
 	market = { mg:silk = { market_goods_pricier > 0.5 } }
 }
 ea_ok_small_arms = {
-	market = { mg:small_arms = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:small_arms = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_small_arms = {
 	market = { mg:small_arms = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -374,7 +374,7 @@ ea_severe_small_arms = {
 	market = { mg:small_arms = { market_goods_pricier > 0.5 } }
 }
 ea_ok_steamers = {
-	market = { mg:steamers = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:steamers = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_steamers = {
 	market = { mg:steamers = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -386,7 +386,7 @@ ea_severe_steamers = {
 	market = { mg:steamers = { market_goods_pricier > 0.5 } }
 }
 ea_ok_steel = {
-	market = { mg:steel = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:steel = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_steel = {
 	market = { mg:steel = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -398,7 +398,7 @@ ea_severe_steel = {
 	market = { mg:steel = { market_goods_pricier > 0.5 } }
 }
 ea_ok_sugar = {
-	market = { mg:sugar = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:sugar = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_sugar = {
 	market = { mg:sugar = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -410,7 +410,7 @@ ea_severe_sugar = {
 	market = { mg:sugar = { market_goods_pricier > 0.5 } }
 }
 ea_ok_sulfur = {
-	market = { mg:sulfur = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:sulfur = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_sulfur = {
 	market = { mg:sulfur = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -422,7 +422,7 @@ ea_severe_sulfur = {
 	market = { mg:sulfur = { market_goods_pricier > 0.5 } }
 }
 ea_ok_tea = {
-	market = { mg:tea = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:tea = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_tea = {
 	market = { mg:tea = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -434,7 +434,7 @@ ea_severe_tea = {
 	market = { mg:tea = { market_goods_pricier > 0.5 } }
 }
 ea_ok_telephones = {
-	market = { mg:telephones = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:telephones = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_telephones = {
 	market = { mg:telephones = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -446,7 +446,7 @@ ea_severe_telephones = {
 	market = { mg:telephones = { market_goods_pricier > 0.5 } }
 }
 ea_ok_tobacco = {
-	market = { mg:tobacco = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:tobacco = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_tobacco = {
 	market = { mg:tobacco = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -458,7 +458,7 @@ ea_severe_tobacco = {
 	market = { mg:tobacco = { market_goods_pricier > 0.5 } }
 }
 ea_ok_tools = {
-	market = { mg:tools = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:tools = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_tools = {
 	market = { mg:tools = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -470,13 +470,13 @@ ea_severe_tools = {
 	market = { mg:tools = { market_goods_pricier > 0.5 } }
 }
 ea_ok_transportation = {
-	sg:transportation = { state_goods_has_local_goods_shortage = no state_goods_pricier < 0.1 state_goods_production > 0 }
+	sg:transportation = { state_goods_has_local_goods_shortage = no state_goods_pricier <= 0.35 state_goods_production > 0 }
 }
 ea_bad_transportation = {
 	sg:transportation = { OR = { state_goods_has_local_goods_shortage = yes state_goods_pricier > 0.4 } }
 }
 ea_ok_wine = {
-	market = { mg:wine = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:wine = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_wine = {
 	market = { mg:wine = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }
@@ -488,7 +488,7 @@ ea_severe_wine = {
 	market = { mg:wine = { market_goods_pricier > 0.5 } }
 }
 ea_ok_wood = {
-	market = { mg:wood = { market_goods_has_goods_shortage = no market_goods_pricier < 0.1 market_goods_sell_orders > 0 } }
+	market = { mg:wood = { market_goods_has_goods_shortage = no market_goods_pricier <= 0.35 market_goods_sell_orders > 0 } }
 }
 ea_bad_wood = {
 	market = { mg:wood = { OR = { market_goods_has_goods_shortage = yes market_goods_pricier > 0.4 } } }

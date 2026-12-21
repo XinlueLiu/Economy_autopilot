@@ -115,7 +115,7 @@ For each managed building type, for each state that has it:
 1. Find the next method up in each method group the state can activate
    (`can_activate_production_method`).
 2. Switch only if every *new* input of that method is available: not short in
-   the state and not priced more than a set margin (default +25%) above base.
+   the state and not priced more than a set margin (default +35%) above base.
    Goods the old method already used don't count against it.
 3. If the building is short of an input (`building_has_goods_shortage`) for two
    checks in a row on a method the mod chose, step back one method.

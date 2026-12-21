@@ -89,7 +89,7 @@ in default, or while you lose money each week and your gold reserves would
 cover that loss for less than about a year. Smart upgrades and the bureaucracy top-up keep running.
 Barracks, naval bases, trade centers and monuments are never touched.
 Universities get one new level a month (government paid) while paper is
-available at most 10% above base, money is fine, the queue is under the
+available at most 35% above base, money is fine, the queue is under the
 limit and weekly research is below a limit set by literacy (under 100 below
 20% literacy, 150 below 40%, 250 below 60%, 450 above), most populous states
 first. The construction sector gets up to two new levels a month (government
@@ -112,7 +112,7 @@ Monthly, for each country it manages:
    row, it moves to the best lower method whose inputs are fine (or the base
    method), then leaves that building alone for a year.
 2. **Upgrade.** For each building type, up to two states move to the best
-   better method whose new inputs cost at most 10% above base, are not in
+   better method whose new inputs cost at most 35% above base, are not in
    shortage and have some supply in the market (local goods such as
    electricity and transportation are checked in the state). Then that
    building waits six months. A new technology triggers this step at once.

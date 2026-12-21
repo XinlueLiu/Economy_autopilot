@@ -36,7 +36,7 @@ MOD = ROOT / "mod" / "economy_autopilot"
 BOM = "\ufeff"
 
 # Price rules, as a fraction above the good's base price.
-UPGRADE_MAX_PRICIER = 0.10  # a new input may cost at most this much above base
+UPGRADE_MAX_PRICIER = 0.35  # a new input may cost at most this much above base
 REVERT_PRICIER = 0.40  # an input this much above base counts as running short
 BUILD_PRICIER = 0.25  # a good this much above base is short enough to build for
 SEVERE_PRICIER = 0.50  # these goods are built for first
@@ -293,7 +293,7 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
         if goods[g]["local"]:
             ok = (
                 f"sg:{g} = {{ state_goods_has_local_goods_shortage = no "
-                f"state_goods_pricier < {UPGRADE_MAX_PRICIER} state_goods_production > 0 }}"
+                f"state_goods_pricier <= {UPGRADE_MAX_PRICIER} state_goods_production > 0 }}"
             )
             bad = (
                 f"sg:{g} = {{ OR = {{ state_goods_has_local_goods_shortage = yes "
@@ -302,7 +302,7 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
         else:
             ok = (
                 f"market = {{ mg:{g} = {{ market_goods_has_goods_shortage = no "
-                f"market_goods_pricier < {UPGRADE_MAX_PRICIER} market_goods_sell_orders > 0 }} }}"
+                f"market_goods_pricier <= {UPGRADE_MAX_PRICIER} market_goods_sell_orders > 0 }} }}"
             )
             bad = (
                 f"market = {{ mg:{g} = {{ OR = {{ market_goods_has_goods_shortage = yes "

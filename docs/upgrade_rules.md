@@ -6,7 +6,7 @@ leaves the others alone. Value is outputs minus inputs at base prices,
 minus a rough wage bill of 0.05 a worker, per level per week. A
 method is an upgrade only if it comes later in the game's list and (for
 groups that make goods) adds value. "Checks" are the inputs
-that must cost at most 10% above base, with no shortage and some supply.
+that must cost at most 35% above base, with no shortage and some supply.
 
 ## building_arms_industry (factories)
 
