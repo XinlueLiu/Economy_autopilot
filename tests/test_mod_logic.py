@@ -102,3 +102,40 @@ class GeneratedTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConstructionRuleTest(unittest.TestCase):
+    def section(self, name):
+        body = (MOD / "common/scripted_effects/ea_effects.txt").read_text(encoding="utf-8")
+        section = body[body.index(f"{name} = {{"):]
+        return section[: section.index("\n}\n")]
+
+    def test_two_months_cap_and_inputs_before_building(self):
+        text = self.section("ea_build_construction")
+        first = text.index("NOT = { has_variable = ea_cs_strike }")
+        self.assertLess(first, text.index("ea_cs_under_cap = no"))
+        self.assertLess(text.index("ea_cs_under_cap = no"), text.index("ea_cs_inputs_ok = no"))
+        self.assertLess(text.index("ea_cs_inputs_ok = no"), text.index("ea_build_one_construction = yes"))
+
+    def test_short_queue_clears_the_first_month_mark(self):
+        text = self.section("ea_build_construction")
+        short = text[text.index("ea_construction_short = no"):text.index("ea_log_cs_queue_short")]
+        self.assertIn("remove_variable = ea_cs_strike", short)
+
+    def test_queued_levels_count_toward_the_cap(self):
+        text = self.section("ea_queue_construction")
+        self.assertIn("change_variable = { name = ea_cs_recent add = 1 }", text)
+        self.assertIn("set_variable = { name = ea_cs_recent_timer value = 1 days = 180 }", text)
+
+
+class PushRoomTest(unittest.TestCase):
+    def test_push_runs_after_the_build_pass_and_under_half_the_queue(self):
+        order = (MOD / "common/scripted_effects/ea_effects.txt").read_text(encoding="utf-8")
+        self.assertLess(order.index("ea_build_pass = yes"), order.index("ea_push_pass = yes"))
+        text = (MOD / "common/scripted_triggers/ea_triggers.txt").read_text(encoding="utf-8")
+        room = text[text.index("ea_push_room = {"):]
+        room = room[: room.index("\n}\n")]
+        self.assertIn("ea_build_room = yes", room)
+        self.assertIn("construction_queue_government_duration < 13", room)
+        self.assertIn("NOT = { has_variable = ea_push_done }", room)
+

@@ -22,6 +22,7 @@ it (the window reopens so you see the new value).
 | Building speed, queue limit, who pays | Speed: up to 1, 3 or 6 new levels a month | 3 |
 | Building speed, queue limit, who pays | Wait while the queue it pays into (government, or private if the investment pool pays) is over 13, 26 or 52 weeks (or holds 60 government levels); an empty queue always passes. Applies to every government-paid feature | 26 |
 | Building speed, queue limit, who pays | Paid by the government or the investment pool | government |
+| Building speed, queue limit, who pays | Cheaper government goods: off, Mild (down to 10% below base) or Strong (down to 25% below base) | off |
 
 A production method you change by hand is always left alone from then on.
 
@@ -40,8 +41,14 @@ available at most 35% above base, money is fine, the queue is under the
 limit and weekly research is below a limit set by literacy (under 100 below
 20% literacy, 150 below 40%, 250 below 60%, 450 above), most populous states
 first. The construction sector gets up to two new levels a month (government
-paid) while the government queue is full at the limit (what the mod wants to
-build no longer fits in about six months of work) and money is fine; it is queued before anything else that month, since it
+paid) while the government queue has been full at the limit on two monthly
+checks in a row (what the mod wants to build no longer fits in about six months
+of work), money is fine, the inputs of the best construction method you've
+researched aren't short or over 40% above base, and the country is under a cap
+for its size: 2 levels under 2 million people, 4 under 5 million, 8 under 10
+million, 15 under 20 million, 30 under 40 million, 50 under 80 million and no
+cap above that. Levels the mod queued count toward the cap until 180 days after
+its last one, since they may still be under construction. It is queued before anything else that month, since it
 makes the rest finish sooner (the debug log says why in a month it didn't
 build), and its methods (wooden, iron-frame,
 steel-frame, arc-welded) are upgraded like any other building. Government administration is built only by
@@ -80,6 +87,15 @@ Monthly, for each country it manages:
    plant), and, for ammunition, small arms and artillery, waits while you're
    at war. Hardwood, which arms factories and artillery foundries use, isn't
    built by the mod, so a hardwood shortage stops new ones.
+   Then, if Cheaper government goods is on (Mild or Strong in the construction
+   menu; off by default), one more level a month for the first government good,
+   most spent on first, whose price is above the target (10% or 25% below base)
+   and that has a producer at least 90% staffed and profitable. The goods are
+   every traded input of the construction sector, government administration,
+   universities, railways, ports and power plants that the mod has a producer
+   for, each only once you've researched a method that uses it. It never starts
+   a new building, waits while the queue it pays into is over half its limit,
+   and stops by itself once oversupply takes the producers' profit.
 4. **Bureaucracy.** While bureaucracy is below 20 or the game warns it is
    running short, government administration levels in incorporated states
    with over 2 million people first (then 1 million, 300,000, any), within
@@ -196,17 +212,23 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
     `literacy_rate` as a fraction (0.2 = 20%) and `country_innovation` as
     weekly research. If universities stop far too early or never stop, these
     numbers are the ones to tune.
-13. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
+13. **Construction sector cap and cheaper goods.** The cap reads
+   `country_has_building_type_levels = { target = bt:building_construction_sector value < N }`
+   and `total_population`; the price target reads `market_goods_cheaper` as the
+   fraction below base (0.1 = 10% below; at or above base it should read 0 or
+   less). error.log names a wrong syntax; if the cap never stops the mod or
+   always does, check these first.
+14. **Bureaucracy reading.** The top-up treats the `bureaucracy` trigger as
    your balance (what the top bar shows) and also reacts to
    `approaching_bureaucracy_shortage`. If it builds while your balance is
    clearly positive, or never builds while it's negative, this is why.
-14. **The game changing a method itself** (for example a new law bans one).
+15. **The game changing a method itself** (for example a new law bans one).
    If the method the mod set is no longer active and can no longer be used,
    the mod drops its record and manages the group again; otherwise a group
    whose method differs from the record counts as changed by hand and is left
    alone for good. Still to confirm in game: which method the game switches
    a building to when a law bans its active one.
-15. **The debug log file.** `debug_log` lines may land in `game.log` or
+16. **The debug log file.** `debug_log` lines may land in `game.log` or
    `debug.log`, and may need the game started with `-debug_mode`; the search
    above looks in every log.
 

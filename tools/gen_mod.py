@@ -78,6 +78,34 @@ UNIVERSITY_BUILDING = "building_university"
 # Local goods are priced per state; build their producers state by state.
 LOCAL_BUILD_GOODS = ("transportation", "electricity")
 
+# Cheaper government goods (a setting, off by default): keep growing staffed,
+# profitable producers of the goods the government buys until the price is
+# this far below base. The goods come from these buildings' methods.
+GOVERNMENT_BUILDINGS = (
+    "building_construction_sector",
+    "building_government_administration",
+    "building_university",
+    "building_railway",
+    "building_port",
+    "building_power_plant",
+)
+PUSH_TARGETS = {"mild": 0.10, "strong": 0.25}  # fraction below base to aim for
+PUSH_OCCUPANCY = 0.9  # a producer this full and profitable may grow for the push
+PUSH_DONE_DAYS = 25  # one push level per monthly pass
+
+# Construction sector: levels allowed for the country's size, about one per
+# million people. (population below, levels); no cap from the last bound up.
+CS_POP_BANDS = (
+    (2_000_000, 2),
+    (5_000_000, 4),
+    (10_000_000, 8),
+    (20_000_000, 15),
+    (40_000_000, 30),
+    (80_000_000, 50),
+)
+# The rest of the rule (two monthly checks in a row, recent levels counted for
+# 180 days) is hand-written in ea_effects.txt, ea_build_construction.
+
 # Goods whose price jumps in a war. While at war the mod only grows existing,
 # staffed, profitable producers of these; it starts no new ones, which would
 # be finished after the war and lose money.
@@ -300,6 +328,44 @@ def rival_producers(building: str, prods: dict[str, list[str]]) -> list[str]:
     return sorted({b for bs in prods.values() if building in bs for b in bs} - {building})
 
 
+def government_goods(tables: dict, prods: dict[str, list[str]]) -> dict[str, list[list[str]]]:
+    """Traded goods the government's own buildings consume, with the technologies of each use.
+
+    Good -> one technology list per method that uses it (the building's
+    technologies plus the method's). Ordered by the most one level of a
+    government building spends on the good per week at base prices, most
+    first, so construction goods come before the rest. Goods the mod has
+    no producer for, and local goods, are left out.
+    """
+    uses: dict[str, list[list[str]]] = {}
+    weight: dict[str, float] = {}
+    goods = tables["goods"]
+    for b in GOVERNMENT_BUILDINGS:
+        btechs = tables["buildings"][b]["unlocking_technologies"]
+        for gk in tables["buildings"][b]["production_method_groups"]:
+            for m in tables["production_method_groups"][gk]["production_methods"]:
+                info = tables["production_methods"][m]
+                for g, n in info["inputs"].items():
+                    if n <= 0 or g not in goods or goods[g]["local"] or not goods[g]["tradeable"] or g not in prods:
+                        continue
+                    techs = sorted(set(btechs) | set(info["unlocking_technologies"]))
+                    if techs not in uses.setdefault(g, []):
+                        uses[g].append(techs)
+                    weight[g] = max(weight.get(g, 0.0), goods[g]["cost"] * n)
+    return {g: uses[g] for g in sorted(uses, key=lambda g: (-weight[g], g))}
+
+
+def construction_methods(tables: dict) -> list[tuple[str, list[str], list[str]]]:
+    """(method, technologies, traded inputs) of the construction sector's base methods, best last."""
+    first = tables["buildings"][CONSTRUCTION_BUILDING]["production_method_groups"][0]
+    out = []
+    for m in tables["production_method_groups"][first]["production_methods"]:
+        info = tables["production_methods"][m]
+        ins = [g for g in new_inputs(tables, m, None) if not tables["goods"][g]["local"]]
+        out.append((m, info["unlocking_technologies"], ins))
+    return out
+
+
 def pm_set(building: str, method: str) -> str:
     return f"activate_production_method = {{ building_type = {building} production_method = {method} }}"
 
@@ -336,6 +402,8 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
     for bs in prods.values():
         for b in bs:
             used_goods.update(base_inputs(b, tables))
+    for _m, _techs, ins in construction_methods(tables):
+        used_goods.update(ins)
 
     s.line("# Goods. State scope: ea_ok_X (fine to start using more), ea_bad_X (running short).")
     s.line("# Country or state scope: ea_short_X (worth building more of).")
@@ -467,7 +535,86 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
                 f"state_goods_pricier > {BUILD_PRICIER} }} }}"
             )
             s.close()
+    s.line()
+    _write_push_triggers(s, tables, managed, prods)
+    s.line()
+    _write_construction_triggers(s, tables)
     return HEADER + s.text()
+
+
+def _write_push_triggers(s: "Script", tables: dict, managed: dict[str, str], prods: dict[str, list[str]]) -> None:
+    s.line("# Cheaper government goods. Country scope: ea_push_uses_X (a method the")
+    s.line("# government's buildings can run uses X), ea_push_price_X (above the target")
+    s.line("# for the current setting). State scope: ea_push_grow_B (a staffed, profitable")
+    s.line("# building of type B may take one more level).")
+    for g, uses in government_goods(tables, prods).items():
+        s.open(f"ea_push_uses_{g}")
+        s.open("OR")
+        for techs in uses:
+            if techs:
+                s.line("AND = { " + " ".join(f"has_technology_researched = {t}" for t in techs) + " }")
+            else:
+                s.line("always = yes")
+        s.close()
+        s.close()
+        s.open(f"ea_push_price_{g}")
+        s.line(f"market = {{ mg:{g} = {{ market_goods_has_goods_shortage = no }} }}")
+        s.open("OR")
+        for name, target in PUSH_TARGETS.items():
+            s.line(f"AND = {{ has_variable = ea_push_{name} market = {{ mg:{g} = {{ market_goods_cheaper < {target} }} }} }}")
+        s.close()
+        s.close()
+    for b in sorted({b for g in government_goods(tables, prods) for b in prods[g]}):
+        sb = short(b)
+        s.open(f"ea_push_grow_{sb}")
+        s.line("is_incorporated = yes")
+        s.line(f"has_building = {b}")
+        s.line(f"NOT = {{ has_variable = ea_bcd_{sb} }}")
+        for check in tech_checks(b, tables):
+            s.line(check)
+        s.line(f"can_construct_building = {b}")
+        s.line(f"any_scope_building = {{ is_building_type = {b} occupancy >= {PUSH_OCCUPANCY} weekly_profit > 0 }}")
+        s.close()
+
+
+def _write_construction_triggers(s: "Script", tables: dict) -> None:
+    s.line("# Construction sector. Country scope. Under the cap for the country's size,")
+    s.line("# counting the levels the mod queued recently (var:ea_cs_recent), which may")
+    s.line("# still be under construction.")
+    cs = f"bt:{CONSTRUCTION_BUILDING}"
+    s.open("ea_cs_under_cap")
+    s.open("OR")
+    s.line(f"total_population >= {CS_POP_BANDS[-1][0]}")
+    lower = 0
+    for bound, cap in CS_POP_BANDS:
+        s.open("AND")
+        if lower:
+            s.line(f"total_population >= {lower}")
+        s.line(f"total_population < {bound}")
+        s.open("OR")
+        s.line(f"AND = {{ NOT = {{ has_variable = ea_cs_recent }} "
+               f"country_has_building_type_levels = {{ target = {cs} value < {cap} }} }}")
+        for recent in range(cap):
+            s.line(f"AND = {{ has_variable = ea_cs_recent var:ea_cs_recent = {recent} "
+                   f"country_has_building_type_levels = {{ target = {cs} value < {cap - recent} }} }}")
+        s.close()
+        s.close()
+        lower = bound
+    s.close()
+    s.close()
+    s.line("# The inputs of the best construction method researched are not running short.")
+    methods = construction_methods(tables)
+    s.open("ea_cs_inputs_ok")
+    s.open("OR")
+    for i, (m, techs, ins) in enumerate(methods):
+        better_techs = [t for _m, ts, _i in methods[i + 1:] for t in ts]
+        parts = [f"has_technology_researched = {t}" for t in techs]
+        if better_techs:
+            parts.append("NOT = { OR = { " + " ".join(f"has_technology_researched = {t}" for t in better_techs) + " } }")
+        parts += [f"NOT = {{ ea_bad_{g} = yes }}" for g in ins]
+        s.line(f"AND = {{ {' '.join(parts) or 'always = yes'} }}  # {m}")
+    s.close()
+    s.close()
 
 
 def _upgrade_options(tables: dict, group: Group) -> list[tuple[str, list[tuple[str, list[str]]]]]:
@@ -494,6 +641,10 @@ LOG_MESSAGES = {
     "cs_money": "construction sector: skipped for money",
     "cs_no_state": "construction sector: no state can take another level",
     "cs_queued": "construction sector: queued a level",
+    "cs_first_month": "construction sector: queue over the limit, waiting for a second month",
+    "cs_cap": "construction sector: at the cap for the country's size",
+    "cs_inputs": "construction sector: skipped, its inputs are short or expensive",
+    "push_queued": "cheaper government goods: queued a level",
     "admin_queued": "queued government administration",
     "uni_queued": "queued a university level",
     "school_up": "schools: raised investment one level",
@@ -724,6 +875,31 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
             )
     s.close()
 
+    s.line()
+    s.line("# Cheaper government goods. Country scope: one level a month for the first")
+    s.line("# good, in spending order, that is above the target and has a staffed,")
+    s.line("# profitable producer that can grow. Never starts a new building.")
+    for g in government_goods(tables, prods):
+        s.open(f"ea_push_{g}")
+        s.open("if")
+        s.line(f"limit = {{ ea_push_room = yes ea_push_uses_{g} = yes ea_push_price_{g} = yes }}")
+        first = True
+        for b in prods[g]:
+            sb = short(b)
+            s.open("if" if first else "else_if")
+            s.line(f"limit = {{ ea_manage_{managed[b]} = yes any_scope_state = {{ ea_push_grow_{sb} = yes }} }}")
+            s.line(f"random_scope_state = {{ limit = {{ ea_push_grow_{sb} = yes }} ea_queue_{sb} = yes }}")
+            s.line(f"set_variable = {{ name = ea_push_done value = 1 days = {PUSH_DONE_DAYS} }}")
+            s.line("ea_log_push_queued = yes")
+            s.close()
+            first = False
+        s.close()
+        s.close()
+    s.open("ea_push_pass")
+    for g in government_goods(tables, prods):
+        s.line(f"ea_push_{g} = yes")
+    s.close()
+
     return HEADER + s.text()
 
 
@@ -875,10 +1051,12 @@ def settings_menus() -> list[Menu]:
         BUILDINGS,
         ("Economy Autopilot: buildings", "经济托管：管理的建筑"),
         ("Choose which kinds of building the autopilot may upgrade and build. The construction sector "
-         "gets new levels while your construction queue stays longer than the limit; universities "
+         "gets new levels while your construction queue stays longer than the limit two months in a row, "
+         "up to about one level per million people (no limit for very large countries such as Qing); universities "
          "get new levels while paper is cheap, money is fine and research is below a limit set by literacy. "
          "Barracks, naval bases and monuments are never touched.",
-         "选择经济托管可以升级和建造哪些建筑。建造队列持续超过上限时，会增建建造部门；"
+         "选择经济托管可以升级和建造哪些建筑。建造队列连续两个月超过上限时，会增建建造部门，"
+         "上限约为每百万人口一级（清朝这样人口极多的国家不设上限）；"
          "纸张充足、资金正常且研究速度低于识字率决定的上限时，会增建大学。"
          "兵营、海军基地和奇观永远不会被改动。"),
         building_options + [Option([], [], MAIN, back_en, back_zh, default=True)],
@@ -907,14 +1085,33 @@ def settings_menus() -> list[Menu]:
         "52": "建造队列超过52周时暂停（改为{next}周）",
         "13_short": "13", "26_short": "26", "52_short": "52",
     }
+    push_en = {
+        "off": "Cheaper government goods: off (change to {next})",
+        "mild": "Cheaper government goods: mild, down to 10% below base price (change to {next})",
+        "strong": "Cheaper government goods: strong, down to 25% below base price (change to {next})",
+        "off_short": "off", "mild_short": "mild", "strong_short": "strong",
+    }
+    push_zh = {
+        "off": "压低政府用品价格：关闭（改为{next}）",
+        "mild": "压低政府用品价格：温和，压到基础价格以下10%（改为{next}）",
+        "strong": "压低政府用品价格：强力，压到基础价格以下25%（改为{next}）",
+        "off_short": "关闭", "mild_short": "温和", "strong_short": "强力",
+    }
     construction = Menu(
         CONSTRUCTION,
         ("Economy Autopilot: construction", "经济托管：建造"),
         ("Auto-build adds levels only while your construction queue is shorter than the limit, "
-         "and never while you are in default or out of gold.",
-         "只有当建造队列短于上限时才会自动建造；处于违约或国库没有黄金储备时不会建造。"),
+         "and never while you are in default or out of gold.\n\n"
+         "Cheaper government goods keeps growing staffed, profitable producers of the goods your "
+         "government buys, such as wood, fabric, iron, tools, steel and paper, until their price falls "
+         "below base. It adds one level a month at most, after real shortages, and only while the "
+         "queue is under half its limit.",
+         "只有当建造队列短于上限时才会自动建造；处于违约或国库没有黄金储备时不会建造。\n\n"
+         "压低政府用品价格：持续扩建人手充足且盈利的建筑，生产政府购买的商品（如木材、布料、铁、工具、钢和纸张），"
+         "直到价格低于基础价格。每月最多一级，排在真正的短缺之后，且只在队列不到上限一半时进行。"),
         _three_way("rate", ["1", "3", "6"], "3", CONSTRUCTION, speed_en, speed_zh)
         + _three_way("queue", ["13", "26", "52"], "26", CONSTRUCTION, queue_en, queue_zh)
+        + _three_way("push", ["off", "mild", "strong"], "off", CONSTRUCTION, push_en, push_zh)
         + _switch("ea_fund_private", CONSTRUCTION,
                   ("Paid by: investment pool (switch to the government)", "出资方：投资池（点击改为政府）"),
                   ("Paid by: the government (switch to the investment pool)", "出资方：政府（点击改为投资池）"))

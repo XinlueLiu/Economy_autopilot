@@ -182,16 +182,31 @@ ea_settings.3 = {
 	}
 	option = {
 		name = ea_settings.3.o6
+		trigger = { NOT = { has_variable = ea_push_mild } NOT = { has_variable = ea_push_strong } }
+		hidden_effect = { remove_variable = ea_push_mild remove_variable = ea_push_strong set_variable = { name = ea_push_mild value = 1 } trigger_event = { id = ea_settings.3 popup = yes } }
+	}
+	option = {
+		name = ea_settings.3.o7
+		trigger = { has_variable = ea_push_mild }
+		hidden_effect = { remove_variable = ea_push_mild remove_variable = ea_push_strong set_variable = { name = ea_push_strong value = 1 } trigger_event = { id = ea_settings.3 popup = yes } }
+	}
+	option = {
+		name = ea_settings.3.o8
+		trigger = { has_variable = ea_push_strong }
+		hidden_effect = { remove_variable = ea_push_mild remove_variable = ea_push_strong trigger_event = { id = ea_settings.3 popup = yes } }
+	}
+	option = {
+		name = ea_settings.3.o9
 		trigger = { has_variable = ea_fund_private }
 		hidden_effect = { remove_variable = ea_fund_private trigger_event = { id = ea_settings.3 popup = yes } }
 	}
 	option = {
-		name = ea_settings.3.o7
+		name = ea_settings.3.o10
 		trigger = { NOT = { has_variable = ea_fund_private } }
 		hidden_effect = { set_variable = { name = ea_fund_private value = 1 } trigger_event = { id = ea_settings.3 popup = yes } }
 	}
 	option = {
-		name = ea_settings.3.o8
+		name = ea_settings.3.o11
 		default_option = yes
 		hidden_effect = { trigger_event = { id = ea_settings.1 popup = yes } }
 	}

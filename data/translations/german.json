@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "Auch für KI-Länder ausführen: AUS (einschalten)",
  "Done": "Fertig",
  "Economy Autopilot: buildings": "Wirtschafts-Autopilot: Gebäude",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit; universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Wähle, welche Gebäudearten der Autopilot aufwerten und bauen darf. Der Bausektor erhält neue Stufen, solange deine Bauwarteschlange länger als die Grenze ist; Universitäten erhalten neue Stufen, solange Papier billig ist, die Finanzen stimmen und die Forschung unter einer durch die Alphabetisierung festgelegten Grenze liegt. Kasernen, Marinestützpunkte und Monumente werden nie angerührt.",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Wähle, welche Gebäudearten der Autopilot aufwerten und bauen darf. Der Bausektor erhält neue Stufen, wenn deine Bauwarteschlange zwei Monate in Folge länger als die Grenze ist, bis zu etwa einer Stufe pro Million Einwohner (ohne Grenze für sehr große Länder wie Qing); Universitäten erhalten neue Stufen, solange Papier billig ist, die Finanzen stimmen und die Forschung unter einer durch die Alphabetisierung festgelegten Grenze liegt. Kasernen, Marinestützpunkte und Monumente werden nie angerührt.",
  "Factories: left to me (let the autopilot manage them)": "Fabriken: verwalte ich (dem Autopiloten überlassen)",
  "Factories: managed by the autopilot (leave them to me)": "Fabriken: verwaltet der Autopilot (mir zurückgeben)",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "Farmen, Plantagen, Ranches: verwalte ich (dem Autopiloten überlassen)",
@@ -32,7 +32,7 @@
  "Universities: managed by the autopilot (leave them to me)": "Universitäten: verwaltet der Autopilot (mir zurückgeben)",
  "Back": "Zurück",
  "Economy Autopilot: construction": "Wirtschafts-Autopilot: Bau",
- "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.": "Der automatische Bau fügt nur Stufen hinzu, solange deine Bauwarteschlange kürzer als die Grenze ist, und nie während eines Zahlungsausfalls oder ohne Goldreserven.",
+ "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.\n\nCheaper government goods keeps growing staffed, profitable producers of the goods your government buys, such as wood, fabric, iron, tools, steel and paper, until their price falls below base. It adds one level a month at most, after real shortages, and only while the queue is under half its limit.": "Der automatische Bau fügt nur Stufen hinzu, solange deine Bauwarteschlange kürzer als die Grenze ist, und nie während eines Zahlungsausfalls oder ohne Goldreserven.\n\nGünstigere Staatsgüter baut weiter voll besetzte, profitable Produzenten der Güter aus, die dein Staat kauft, etwa Holz, Stoff, Eisen, Werkzeuge, Stahl und Papier, bis ihr Preis unter den Grundpreis fällt. Höchstens eine Stufe pro Monat, nach echten Engpässen und nur, solange die Warteschlange unter der Hälfte der Grenze liegt.",
  "Speed: up to 1 new level a month (change to 3)": "Tempo: bis zu 1 neue Stufe pro Monat (auf 3 ändern)",
  "Speed: up to 3 new levels a month (change to 6)": "Tempo: bis zu 3 neue Stufen pro Monat (auf 6 ändern)",
  "Speed: up to 6 new levels a month (change to 1)": "Tempo: bis zu 6 neue Stufen pro Monat (auf 1 ändern)",
@@ -40,5 +40,8 @@
  "Wait while the construction queue is over 26 weeks (change to 52)": "Warten, solange die Bauwarteschlange über 26 Wochen liegt (auf 52 ändern)",
  "Wait while the construction queue is over 52 weeks (change to 13)": "Warten, solange die Bauwarteschlange über 52 Wochen liegt (auf 13 ändern)",
  "Paid by: investment pool (switch to the government)": "Bezahlt von: Investitionspool (zur Regierung wechseln)",
- "Paid by: the government (switch to the investment pool)": "Bezahlt von: der Regierung (zum Investitionspool wechseln)"
+ "Paid by: the government (switch to the investment pool)": "Bezahlt von: der Regierung (zum Investitionspool wechseln)",
+ "Cheaper government goods: off (change to mild)": "Günstigere Staatsgüter: aus (auf mild ändern)",
+ "Cheaper government goods: mild, down to 10% below base price (change to strong)": "Günstigere Staatsgüter: mild, bis 10 % unter dem Grundpreis (auf stark ändern)",
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "Günstigere Staatsgüter: stark, bis 25 % unter dem Grundpreis (auf aus ändern)"
 }

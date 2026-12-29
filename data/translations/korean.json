@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "AI 국가에서도 실행: 꺼짐 (켜기)",
  "Done": "완료",
  "Economy Autopilot: buildings": "경제 자동 운영: 건물",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit; universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "자동 운영이 업그레이드하고 건설할 수 있는 건물 종류를 고릅니다. 건설 대기열이 한도보다 긴 동안에는 건설 부문을 늘리고, 종이가 싸고 자금이 괜찮으며 연구가 문해율로 정해진 한도보다 낮은 동안에는 대학을 늘립니다. 병영, 해군 기지, 기념물은 절대 건드리지 않습니다.",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "자동 운영이 업그레이드하고 건설할 수 있는 건물 종류를 고릅니다. 건설 대기열이 두 달 연속 한도보다 길면 건설 부문을 늘리고(인구 백만 명당 약 한 단계까지, 청나라처럼 매우 큰 나라는 제한 없음), 종이가 싸고 자금이 괜찮으며 연구가 문해율로 정해진 한도보다 낮은 동안에는 대학을 늘립니다. 병영, 해군 기지, 기념물은 절대 건드리지 않습니다.",
  "Factories: left to me (let the autopilot manage them)": "공장: 직접 관리 (자동 운영에 맡기기)",
  "Factories: managed by the autopilot (leave them to me)": "공장: 자동 운영이 관리 (직접 관리로 돌리기)",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "농장, 플랜테이션, 목장: 직접 관리 (자동 운영에 맡기기)",
@@ -32,7 +32,7 @@
  "Universities: managed by the autopilot (leave them to me)": "대학: 자동 운영이 관리 (직접 관리로 돌리기)",
  "Back": "뒤로",
  "Economy Autopilot: construction": "경제 자동 운영: 건설",
- "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.": "자동 건설은 건설 대기열이 한도보다 짧은 동안에만 단계를 추가하며, 채무 불이행 상태이거나 금 보유고가 바닥났을 때는 절대 건설하지 않습니다.",
+ "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.\n\nCheaper government goods keeps growing staffed, profitable producers of the goods your government buys, such as wood, fabric, iron, tools, steel and paper, until their price falls below base. It adds one level a month at most, after real shortages, and only while the queue is under half its limit.": "자동 건설은 건설 대기열이 한도보다 짧은 동안에만 단계를 추가하며, 채무 불이행 상태이거나 금 보유고가 바닥났을 때는 절대 건설하지 않습니다.\n\n정부 물자 가격 낮추기는 목재, 직물, 철, 도구, 강철, 종이처럼 정부가 사는 상품을 만드는, 인력이 충분하고 흑자인 건물을 가격이 기본가 아래로 떨어질 때까지 계속 늘립니다. 매달 최대 한 단계만, 실제 부족분을 처리한 뒤, 대기열이 한도의 절반 미만일 때만 추가합니다.",
  "Speed: up to 1 new level a month (change to 3)": "속도: 매달 최대 1단계 신설 (3으로 변경)",
  "Speed: up to 3 new levels a month (change to 6)": "속도: 매달 최대 3단계 신설 (6으로 변경)",
  "Speed: up to 6 new levels a month (change to 1)": "속도: 매달 최대 6단계 신설 (1로 변경)",
@@ -40,5 +40,8 @@
  "Wait while the construction queue is over 26 weeks (change to 52)": "건설 대기열이 26주를 넘는 동안 대기 (52로 변경)",
  "Wait while the construction queue is over 52 weeks (change to 13)": "건설 대기열이 52주를 넘는 동안 대기 (13으로 변경)",
  "Paid by: investment pool (switch to the government)": "비용 부담: 투자 자금 (정부로 전환)",
- "Paid by: the government (switch to the investment pool)": "비용 부담: 정부 (투자 자금으로 전환)"
+ "Paid by: the government (switch to the investment pool)": "비용 부담: 정부 (투자 자금으로 전환)",
+ "Cheaper government goods: off (change to mild)": "정부 물자 가격 낮추기: 끔 (약하게로 변경)",
+ "Cheaper government goods: mild, down to 10% below base price (change to strong)": "정부 물자 가격 낮추기: 약하게, 기본가보다 10% 낮게까지 (강하게로 변경)",
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "정부 물자 가격 낮추기: 강하게, 기본가보다 25% 낮게까지 (끔으로 변경)"
 }

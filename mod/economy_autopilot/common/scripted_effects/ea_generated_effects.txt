@@ -9512,6 +9512,14 @@ ea_log_cs_no_state = {
 }
 ea_log_cs_queued = {
 }
+ea_log_cs_first_month = {
+}
+ea_log_cs_cap = {
+}
+ea_log_cs_inputs = {
+}
+ea_log_push_queued = {
+}
 ea_log_admin_queued = {
 }
 ea_log_uni_queued = {
@@ -10800,4 +10808,196 @@ ea_build_pass = {
 	# Local goods (priced per state): build where the state is short.
 	if = { limit = { ea_build_room = yes ea_manage_infrastructure = yes any_scope_state = { ea_build_local_railway = yes } } random_scope_state = { limit = { ea_build_local_railway = yes } ea_queue_railway = yes } }
 	if = { limit = { ea_build_room = yes ea_manage_infrastructure = yes any_scope_state = { ea_build_local_power_plant = yes } } random_scope_state = { limit = { ea_build_local_power_plant = yes } ea_queue_power_plant = yes } }
+}
+
+# Cheaper government goods. Country scope: one level a month for the first
+# good, in spending order, that is above the target and has a staffed,
+# profitable producer that can grow. Never starts a new building.
+ea_push_steel = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_steel = yes ea_push_price_steel = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_steel_mill = yes } }
+			random_scope_state = { limit = { ea_push_grow_steel_mill = yes } ea_queue_steel_mill = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_iron = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_iron = yes ea_push_price_iron = yes }
+		if = {
+			limit = { ea_manage_resources = yes any_scope_state = { ea_push_grow_iron_mine = yes } }
+			random_scope_state = { limit = { ea_push_grow_iron_mine = yes } ea_queue_iron_mine = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_glass = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_glass = yes ea_push_price_glass = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_glassworks = yes } }
+			random_scope_state = { limit = { ea_push_grow_glassworks = yes } ea_queue_glassworks = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_wood = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_wood = yes ea_push_price_wood = yes }
+		if = {
+			limit = { ea_manage_resources = yes any_scope_state = { ea_push_grow_logging_camp = yes } }
+			random_scope_state = { limit = { ea_push_grow_logging_camp = yes } ea_queue_logging_camp = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_tools = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_tools = yes ea_push_price_tools = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_tooling_workshop = yes } }
+			random_scope_state = { limit = { ea_push_grow_tooling_workshop = yes } ea_queue_tooling_workshop = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_explosives = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_explosives = yes ea_push_price_explosives = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_explosives_factory = yes } }
+			random_scope_state = { limit = { ea_push_grow_explosives_factory = yes } ea_queue_explosives_factory = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_oil = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_oil = yes ea_push_price_oil = yes }
+		if = {
+			limit = { ea_manage_resources = yes any_scope_state = { ea_push_grow_oil_rig = yes } }
+			random_scope_state = { limit = { ea_push_grow_oil_rig = yes } ea_queue_oil_rig = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+		else_if = {
+			limit = { ea_manage_resources = yes any_scope_state = { ea_push_grow_whaling_station = yes } }
+			random_scope_state = { limit = { ea_push_grow_whaling_station = yes } ea_queue_whaling_station = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_engines = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_engines = yes ea_push_price_engines = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_motor_industry = yes } }
+			random_scope_state = { limit = { ea_push_grow_motor_industry = yes } ea_queue_motor_industry = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_paper = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_paper = yes ea_push_price_paper = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_paper_mill = yes } }
+			random_scope_state = { limit = { ea_push_grow_paper_mill = yes } ea_queue_paper_mill = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_fabric = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_fabric = yes ea_push_price_fabric = yes }
+		if = {
+			limit = { ea_manage_farms = yes any_scope_state = { ea_push_grow_cotton_plantation = yes } }
+			random_scope_state = { limit = { ea_push_grow_cotton_plantation = yes } ea_queue_cotton_plantation = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_coal = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_coal = yes ea_push_price_coal = yes }
+		if = {
+			limit = { ea_manage_resources = yes any_scope_state = { ea_push_grow_coal_mine = yes } }
+			random_scope_state = { limit = { ea_push_grow_coal_mine = yes } ea_queue_coal_mine = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_clippers = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_clippers = yes ea_push_price_clippers = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_shipyard = yes } }
+			random_scope_state = { limit = { ea_push_grow_shipyard = yes } ea_queue_shipyard = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_steamers = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_steamers = yes ea_push_price_steamers = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_shipyard = yes } }
+			random_scope_state = { limit = { ea_push_grow_shipyard = yes } ea_queue_shipyard = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_telephones = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_telephones = yes ea_push_price_telephones = yes }
+		if = {
+			limit = { ea_manage_factories = yes any_scope_state = { ea_push_grow_electrics_industry = yes } }
+			random_scope_state = { limit = { ea_push_grow_electrics_industry = yes } ea_queue_electrics_industry = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_copper = {
+	if = {
+		limit = { ea_push_room = yes ea_push_uses_copper = yes ea_push_price_copper = yes }
+		if = {
+			limit = { ea_manage_resources = yes any_scope_state = { ea_push_grow_copper_mine = yes } }
+			random_scope_state = { limit = { ea_push_grow_copper_mine = yes } ea_queue_copper_mine = yes }
+			set_variable = { name = ea_push_done value = 1 days = 25 }
+			ea_log_push_queued = yes
+		}
+	}
+}
+ea_push_pass = {
+	ea_push_steel = yes
+	ea_push_iron = yes
+	ea_push_glass = yes
+	ea_push_wood = yes
+	ea_push_tools = yes
+	ea_push_explosives = yes
+	ea_push_oil = yes
+	ea_push_engines = yes
+	ea_push_paper = yes
+	ea_push_fabric = yes
+	ea_push_coal = yes
+	ea_push_clippers = yes
+	ea_push_steamers = yes
+	ea_push_telephones = yes
+	ea_push_copper = yes
 }

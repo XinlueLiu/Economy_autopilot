@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "AI国家でも実行：オフ（オンにする）",
  "Done": "完了",
  "Economy Autopilot: buildings": "経済オートパイロット：建物",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit; universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "オートパイロットがアップグレードと建設をしてよい建物の種類を選びます。建設キューが上限より長い間は建設部門を増築し、紙が安く、資金が健全で、研究が識字率で決まる上限を下回っている間は大学を増築します。兵舎、海軍基地、記念碑には決して手を触れません。",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "オートパイロットがアップグレードと建設をしてよい建物の種類を選びます。建設キューが二か月続けて上限より長いときは建設部門を増築します（人口百万人あたり約一レベルまで。清のような非常に大きな国には上限なし）。紙が安く、資金が健全で、研究が識字率で決まる上限を下回っている間は大学を増築します。兵舎、海軍基地、記念碑には決して手を触れません。",
  "Factories: left to me (let the autopilot manage them)": "工場：自分で管理（オートパイロットに任せる）",
  "Factories: managed by the autopilot (leave them to me)": "工場：オートパイロットが管理（自分の管理に戻す）",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "農場・プランテーション・牧場：自分で管理（オートパイロットに任せる）",
@@ -32,7 +32,7 @@
  "Universities: managed by the autopilot (leave them to me)": "大学：オートパイロットが管理（自分の管理に戻す）",
  "Back": "戻る",
  "Economy Autopilot: construction": "経済オートパイロット：建設",
- "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.": "自動建設は建設キューが上限より短い間だけレベルを追加し、債務不履行中や金準備が尽きているときは決して建設しません。",
+ "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.\n\nCheaper government goods keeps growing staffed, profitable producers of the goods your government buys, such as wood, fabric, iron, tools, steel and paper, until their price falls below base. It adds one level a month at most, after real shortages, and only while the queue is under half its limit.": "自動建設は建設キューが上限より短い間だけレベルを追加し、債務不履行中や金準備が尽きているときは決して建設しません。\n\n政府用品の値下げは、木材、布、鉄、道具、鋼、紙など政府が購入する商品について、人手が足りて黒字の生産建物を、価格が基準価格を下回るまで増築し続けます。追加は毎月最大一レベルで、本当の不足の後に、キューが上限の半分未満のときだけ行います。",
  "Speed: up to 1 new level a month (change to 3)": "速度：毎月最大1レベルを新設（3に変更）",
  "Speed: up to 3 new levels a month (change to 6)": "速度：毎月最大3レベルを新設（6に変更）",
  "Speed: up to 6 new levels a month (change to 1)": "速度：毎月最大6レベルを新設（1に変更）",
@@ -40,5 +40,8 @@
  "Wait while the construction queue is over 26 weeks (change to 52)": "建設キューが26週を超える間は待機（52に変更）",
  "Wait while the construction queue is over 52 weeks (change to 13)": "建設キューが52週を超える間は待機（13に変更）",
  "Paid by: investment pool (switch to the government)": "費用負担：投資プール（政府に切り替え）",
- "Paid by: the government (switch to the investment pool)": "費用負担：政府（投資プールに切り替え）"
+ "Paid by: the government (switch to the investment pool)": "費用負担：政府（投資プールに切り替え）",
+ "Cheaper government goods: off (change to mild)": "政府用品の値下げ：オフ（弱めに変更）",
+ "Cheaper government goods: mild, down to 10% below base price (change to strong)": "政府用品の値下げ：弱め、基準価格より10%下まで（強めに変更）",
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "政府用品の値下げ：強め、基準価格より25%下まで（オフに変更）"
 }

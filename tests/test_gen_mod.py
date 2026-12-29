@@ -206,6 +206,87 @@ class EdgeCaseTest(unittest.TestCase):
         self.assertEqual(self.block(self.TRIGGERS, "ea_build_new_steel_mill").count("has_building"), 1)
 
 
+class PushTest(unittest.TestCase):
+    """Cheaper government goods: a setting, off by default, that grows producers only."""
+
+    FILES = gen_mod.outputs(TABLES)
+    TRIGGERS = FILES[gen_mod.MOD / "common/scripted_triggers/ea_generated_triggers.txt"]
+    EFFECTS = FILES[gen_mod.MOD / "common/scripted_effects/ea_generated_effects.txt"]
+    PRODS = gen_mod.producers(TABLES, gen_mod.managed_buildings(TABLES))
+
+    def block(self, text, name):
+        m = re.search(rf"^{name} = {{\n(.*?)^}}", text, re.M | re.S)
+        self.assertIsNotNone(m, name)
+        return m.group(1)
+
+    def test_goods_come_from_the_government_buildings(self):
+        goods = gen_mod.government_goods(TABLES, self.PRODS)
+        for g in ("wood", "fabric", "iron", "tools", "steel", "glass", "explosives", "paper", "coal", "engines"):
+            self.assertIn(g, goods)
+        self.assertNotIn("electricity", goods)  # local, left to the railway and power plant rule
+        self.assertNotIn("grain", goods)
+        order = list(goods)
+        self.assertLess(order.index("wood"), order.index("fabric"))
+        self.assertLess(order.index("steel"), order.index("paper"))
+
+    def test_each_good_waits_for_a_method_that_uses_it(self):
+        paper = self.block(self.TRIGGERS, "ea_push_uses_paper")
+        self.assertIn("AND = { has_technology_researched = academia }", paper)
+        self.assertIn("has_technology_researched = centralization", paper)
+        steel = self.block(self.TRIGGERS, "ea_push_uses_steel")
+        self.assertIn("steel_frame_buildings", steel)
+
+    def test_price_target_follows_the_setting(self):
+        price = self.block(self.TRIGGERS, "ea_push_price_wood")
+        self.assertIn("has_variable = ea_push_mild market = { mg:wood = { market_goods_cheaper < 0.1 } }", price)
+        self.assertIn("has_variable = ea_push_strong market = { mg:wood = { market_goods_cheaper < 0.25 } }", price)
+
+    def test_push_only_grows_staffed_profitable_producers(self):
+        grow = self.block(self.TRIGGERS, "ea_push_grow_logging_camp")
+        self.assertIn("occupancy >= 0.9 weekly_profit > 0", grow)
+        push = self.block(self.EFFECTS, "ea_push_wood")
+        self.assertIn("ea_push_room = yes", push)
+        self.assertNotIn("ea_build_new", push)
+        self.assertIn("ea_push_done", push)
+
+    def test_setting_is_off_by_default(self):
+        menu = next(m for m in gen_mod.settings_menus() if m.number == gen_mod.CONSTRUCTION)
+        push = [o for o in menu.options if o.en.startswith("Cheaper government goods")]
+        self.assertEqual(len(push), 3)
+        off = next(o for o in push if ": off" in o.en)
+        self.assertEqual(off.shown, ["NOT = { has_variable = ea_push_mild }", "NOT = { has_variable = ea_push_strong }"])
+
+
+class ConstructionCapTest(unittest.TestCase):
+    FILES = gen_mod.outputs(TABLES)
+    TRIGGERS = FILES[gen_mod.MOD / "common/scripted_triggers/ea_generated_triggers.txt"]
+
+    def block(self, name):
+        m = re.search(rf"^{name} = {{\n(.*?)^}}", self.TRIGGERS, re.M | re.S)
+        self.assertIsNotNone(m, name)
+        return m.group(1)
+
+    def test_no_cap_for_very_large_countries(self):
+        self.assertIn("total_population >= 80000000\n", self.block("ea_cs_under_cap"))
+
+    def test_cap_counts_recent_levels(self):
+        cap = self.block("ea_cs_under_cap")
+        band = cap[cap.index("total_population < 20000000"):cap.index("total_population < 40000000")]
+        self.assertIn("NOT = { has_variable = ea_cs_recent } country_has_building_type_levels = "
+                      "{ target = bt:building_construction_sector value < 15 }", band)
+        self.assertIn("var:ea_cs_recent = 4 country_has_building_type_levels = "
+                      "{ target = bt:building_construction_sector value < 11 }", band)
+        self.assertNotIn("var:ea_cs_recent = 15 ", band)
+
+    def test_inputs_follow_the_best_method_researched(self):
+        ok = self.block("ea_cs_inputs_ok")
+        wooden = next(ln for ln in ok.splitlines() if "pm_wooden_buildings" in ln)
+        self.assertIn("NOT = { ea_bad_wood = yes }", wooden)
+        self.assertIn("has_technology_researched = urban_planning", wooden.split("NOT = { ea_bad")[0])
+        welded = next(ln for ln in ok.splitlines() if "pm_arc_welded_buildings" in ln)
+        self.assertNotIn("electricity", welded)  # priced per state
+
+
 class PictureTest(unittest.TestCase):
     def test_picks_a_factory_and_skips_unhappy_scenes(self):
         pics = {"media_aliases": ["unspecific_factory_fire", "europenorthamerica_factory_workers", "unspecific_trains"]}

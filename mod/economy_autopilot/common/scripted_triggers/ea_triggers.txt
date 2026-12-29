@@ -100,6 +100,59 @@ ea_queue_ok = {
 	}
 }
 
+# Cheaper government goods: the setting is on, no push level yet this month,
+# auto-build has room (ea_build_room: switch, money, queue, monthly limit),
+# and the queue it pays into is under half its limit, so the push never fills
+# the queue and sets off construction sectors.
+ea_push_room = {
+	OR = {
+		has_variable = ea_push_mild
+		has_variable = ea_push_strong
+	}
+	NOT = { has_variable = ea_push_done }
+	ea_build_room = yes
+	OR = {
+		AND = {
+			NOT = { has_variable = ea_fund_private }
+			OR = {
+				construction_queue_num_queued_government_levels < 1
+				AND = {
+					has_variable = ea_queue_13
+					construction_queue_government_duration < 6
+				}
+				AND = {
+					has_variable = ea_queue_52
+					construction_queue_government_duration < 26
+				}
+				AND = {
+					NOT = { has_variable = ea_queue_13 }
+					NOT = { has_variable = ea_queue_52 }
+					construction_queue_government_duration < 13
+				}
+			}
+		}
+		AND = {
+			has_variable = ea_fund_private
+			OR = {
+				construction_queue_num_queued_private_levels < 1
+				AND = {
+					has_variable = ea_queue_13
+					construction_queue_private_duration < 6
+				}
+				AND = {
+					has_variable = ea_queue_52
+					construction_queue_private_duration < 26
+				}
+				AND = {
+					NOT = { has_variable = ea_queue_13 }
+					NOT = { has_variable = ea_queue_52 }
+					construction_queue_private_duration < 13
+				}
+			}
+		}
+	}
+}
+
 # Bureaucracy is negative, or the game warns it soon will be. A buffer of 20
 # keeps a little room once it is back above zero.
 ea_short_of_bureaucracy = {

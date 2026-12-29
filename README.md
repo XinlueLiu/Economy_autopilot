@@ -10,7 +10,8 @@ Once a month, for your country:
 
 - **Smart upgrades:** moves buildings to better production methods where every new input costs at most 35% above base and isn't short, and steps back if one goes over 40% or runs short.
 - **Auto-build:** adds building levels for goods in shortage or more than 25% above base (over 50% first), growing a staffed, profitable building or starting one in a state that has none. It only starts a building you have the technology for, whose own inputs aren't short, in a state with no other building for that good, and starts no new arms, munitions or artillery factories while you're at war.
-- **Construction sector:** adds up to 2 levels a month, before anything else, while the government construction queue is full.
+- **Construction sector:** adds up to 2 levels a month, before anything else, while the government construction queue has been full two months in a row, up to about one level per million people (no limit for very large countries such as Qing), and only while its inputs aren't short.
+- **Cheaper government goods (off by default):** on Mild or Strong, keeps growing staffed, profitable producers of the goods your government buys (wood, fabric, iron, tools, steel, glass, paper and more) until their price is 10% or 25% below base. One level a month at most, after real shortages, while the queue is under half its limit.
 - **Universities:** adds a level a month while paper is cheap and research is below a limit set by literacy.
 - **Bureaucracy top-up:** adds 2 to 40 government administration levels a month while bureaucracy is short, more the bigger the shortfall.
 - **School funding:** raises school investment while bureaucracy is above 100 and takes its own levels back below 20 (needs an education law).

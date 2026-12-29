@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "Yapay zekâ ülkeleri için de çalış: KAPALI (aç)",
  "Done": "Tamam",
  "Economy Autopilot: buildings": "Ekonomi Otopilotu: binalar",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit; universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Otopilotun hangi bina türlerini yükseltip inşa edebileceğini seçin. İnşaat sektörü, inşaat kuyruğunuz sınırdan uzun kaldığı sürece yeni seviyeler alır; üniversiteler ise kâğıt ucuz, para yerinde ve araştırma okuryazarlığa göre belirlenen sınırın altındayken yeni seviyeler alır. Kışlalara, deniz üslerine ve anıtlara asla dokunulmaz.",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Otopilotun hangi bina türlerini yükseltip inşa edebileceğini seçin. İnşaat sektörü, inşaat kuyruğunuz iki ay üst üste sınırdan uzun kaldığında, milyon kişi başına yaklaşık bir seviyeye kadar yeni seviyeler alır (Qing gibi çok büyük ülkelerde sınır yoktur); üniversiteler ise kâğıt ucuz, para yerinde ve araştırma okuryazarlığa göre belirlenen sınırın altındayken yeni seviyeler alır. Kışlalara, deniz üslerine ve anıtlara asla dokunulmaz.",
  "Factories: left to me (let the autopilot manage them)": "Fabrikalar: bende (otopilota bırak)",
  "Factories: managed by the autopilot (leave them to me)": "Fabrikalar: otopilotta (bana geri ver)",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "Çiftlikler, plantasyonlar, hayvan çiftlikleri: bende (otopilota bırak)",
@@ -32,7 +32,7 @@
  "Universities: managed by the autopilot (leave them to me)": "Üniversiteler: otopilotta (bana geri ver)",
  "Back": "Geri",
  "Economy Autopilot: construction": "Ekonomi Otopilotu: inşaat",
- "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.": "Otomatik inşa yalnızca inşaat kuyruğunuz sınırdan kısayken seviye ekler; temerrüt sırasında veya altın rezerviniz yokken asla inşa etmez.",
+ "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.\n\nCheaper government goods keeps growing staffed, profitable producers of the goods your government buys, such as wood, fabric, iron, tools, steel and paper, until their price falls below base. It adds one level a month at most, after real shortages, and only while the queue is under half its limit.": "Otomatik inşa yalnızca inşaat kuyruğunuz sınırdan kısayken seviye ekler; temerrüt sırasında veya altın rezerviniz yokken asla inşa etmez.\n\nDaha ucuz devlet malları, devletinizin satın aldığı odun, kumaş, demir, alet, çelik ve kâğıt gibi malları üreten, çalışanı tam ve kârlı binaları fiyatları taban fiyatın altına inene kadar büyütmeye devam eder. Ayda en fazla bir seviye ekler; bunu gerçek kıtlıklardan sonra ve yalnızca kuyruk sınırının yarısının altındayken yapar.",
  "Speed: up to 1 new level a month (change to 3)": "Hız: ayda en fazla 1 yeni seviye (3 yap)",
  "Speed: up to 3 new levels a month (change to 6)": "Hız: ayda en fazla 3 yeni seviye (6 yap)",
  "Speed: up to 6 new levels a month (change to 1)": "Hız: ayda en fazla 6 yeni seviye (1 yap)",
@@ -40,5 +40,8 @@
  "Wait while the construction queue is over 26 weeks (change to 52)": "İnşaat kuyruğu 26 haftayı aşarken bekle (52 yap)",
  "Wait while the construction queue is over 52 weeks (change to 13)": "İnşaat kuyruğu 52 haftayı aşarken bekle (13 yap)",
  "Paid by: investment pool (switch to the government)": "Ödeyen: yatırım havuzu (hükümete geç)",
- "Paid by: the government (switch to the investment pool)": "Ödeyen: hükümet (yatırım havuzuna geç)"
+ "Paid by: the government (switch to the investment pool)": "Ödeyen: hükümet (yatırım havuzuna geç)",
+ "Cheaper government goods: off (change to mild)": "Daha ucuz devlet malları: kapalı (hafif yap)",
+ "Cheaper government goods: mild, down to 10% below base price (change to strong)": "Daha ucuz devlet malları: hafif, taban fiyatın %10 altına kadar (güçlü yap)",
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "Daha ucuz devlet malları: güçlü, taban fiyatın %25 altına kadar (kapat)"
 }

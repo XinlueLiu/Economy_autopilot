@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "Работать и для стран ИИ: ВЫКЛ (включить)",
  "Done": "Готово",
  "Economy Autopilot: buildings": "Автопилот экономики: здания",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit; universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Выберите, какие виды зданий автопилот может улучшать и строить. Строительный сектор получает новые уровни, пока очередь строительства длиннее предела; университеты получают новые уровни, пока бумага дешёвая, с деньгами всё в порядке, а исследования ниже предела, заданного грамотностью. Казармы, военно-морские базы и монументы он никогда не трогает.",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Выберите, какие виды зданий автопилот может улучшать и строить. Строительный сектор получает новые уровни, когда очередь строительства длиннее предела два месяца подряд, примерно до одного уровня на миллион жителей (без предела для очень крупных стран вроде Цин); университеты получают новые уровни, пока бумага дешёвая, с деньгами всё в порядке, а исследования ниже предела, заданного грамотностью. Казармы, военно-морские базы и монументы он никогда не трогает.",
  "Factories: left to me (let the autopilot manage them)": "Фабрики: управляю я (отдать автопилоту)",
  "Factories: managed by the autopilot (leave them to me)": "Фабрики: управляет автопилот (вернуть мне)",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "Фермы, плантации, ранчо: управляю я (отдать автопилоту)",
@@ -32,7 +32,7 @@
  "Universities: managed by the autopilot (leave them to me)": "Университеты: управляет автопилот (вернуть мне)",
  "Back": "Назад",
  "Economy Autopilot: construction": "Автопилот экономики: строительство",
- "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.": "Автостроительство добавляет уровни, только пока очередь строительства короче предела, и никогда во время дефолта или без золотых резервов.",
+ "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.\n\nCheaper government goods keeps growing staffed, profitable producers of the goods your government buys, such as wood, fabric, iron, tools, steel and paper, until their price falls below base. It adds one level a month at most, after real shortages, and only while the queue is under half its limit.": "Автостроительство добавляет уровни, только пока очередь строительства короче предела, и никогда во время дефолта или без золотых резервов.\n\nУдешевление госзакупок продолжает расширять укомплектованные и прибыльные здания, производящие товары, которые покупает государство (древесину, ткань, железо, инструменты, сталь, бумагу), пока цена не опустится ниже базовой. Не больше одного уровня в месяц, после настоящих дефицитов и только пока очередь короче половины предела.",
  "Speed: up to 1 new level a month (change to 3)": "Скорость: до 1 нового уровня в месяц (изменить на 3)",
  "Speed: up to 3 new levels a month (change to 6)": "Скорость: до 3 новых уровней в месяц (изменить на 6)",
  "Speed: up to 6 new levels a month (change to 1)": "Скорость: до 6 новых уровней в месяц (изменить на 1)",
@@ -40,5 +40,8 @@
  "Wait while the construction queue is over 26 weeks (change to 52)": "Ждать, пока очередь строительства больше 26 недель (изменить на 52)",
  "Wait while the construction queue is over 52 weeks (change to 13)": "Ждать, пока очередь строительства больше 52 недель (изменить на 13)",
  "Paid by: investment pool (switch to the government)": "Платит: инвестиционный фонд (переключить на государство)",
- "Paid by: the government (switch to the investment pool)": "Платит: государство (переключить на инвестиционный фонд)"
+ "Paid by: the government (switch to the investment pool)": "Платит: государство (переключить на инвестиционный фонд)",
+ "Cheaper government goods: off (change to mild)": "Удешевление госзакупок: выкл. (изменить на «мягко»)",
+ "Cheaper government goods: mild, down to 10% below base price (change to strong)": "Удешевление госзакупок: мягко, до 10% ниже базовой цены (изменить на «сильно»)",
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "Удешевление госзакупок: сильно, до 25% ниже базовой цены (изменить на «выкл.»)"
 }

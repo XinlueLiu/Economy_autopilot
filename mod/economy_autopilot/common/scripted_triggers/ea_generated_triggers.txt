@@ -4721,3 +4721,505 @@ ea_build_local_power_plant = {
 	can_construct_building = building_power_plant
 	sg:electricity = { OR = { state_goods_has_local_goods_shortage = yes state_goods_pricier > 0.25 } }
 }
+
+# Cheaper government goods. Country scope: ea_push_uses_X (a method the
+# government's buildings can run uses X), ea_push_price_X (above the target
+# for the current setting). State scope: ea_push_grow_B (a staffed, profitable
+# building of type B may take one more level).
+ea_push_uses_steel = {
+	OR = {
+		AND = { has_technology_researched = steel_frame_buildings has_technology_researched = urbanization }
+		AND = { has_technology_researched = arc_welding has_technology_researched = urbanization }
+		AND = { has_technology_researched = railways has_technology_researched = steel_railway_cars }
+	}
+}
+ea_push_price_steel = {
+	market = { mg:steel = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:steel = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:steel = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_iron = {
+	OR = {
+		AND = { has_technology_researched = urban_planning has_technology_researched = urbanization }
+	}
+}
+ea_push_price_iron = {
+	market = { mg:iron = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:iron = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:iron = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_glass = {
+	OR = {
+		AND = { has_technology_researched = steel_frame_buildings has_technology_researched = urbanization }
+		AND = { has_technology_researched = arc_welding has_technology_researched = urbanization }
+	}
+}
+ea_push_price_glass = {
+	market = { mg:glass = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:glass = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:glass = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_wood = {
+	OR = {
+		AND = { has_technology_researched = urbanization }
+		AND = { has_technology_researched = urban_planning has_technology_researched = urbanization }
+		AND = { has_technology_researched = railways }
+	}
+}
+ea_push_price_wood = {
+	market = { mg:wood = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:wood = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:wood = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_tools = {
+	OR = {
+		AND = { has_technology_researched = urban_planning has_technology_researched = urbanization }
+		AND = { has_technology_researched = steel_frame_buildings has_technology_researched = urbanization }
+		AND = { has_technology_researched = arc_welding has_technology_researched = urbanization }
+	}
+}
+ea_push_price_tools = {
+	market = { mg:tools = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:tools = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:tools = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_explosives = {
+	OR = {
+		AND = { has_technology_researched = steel_frame_buildings has_technology_researched = urbanization }
+		AND = { has_technology_researched = arc_welding has_technology_researched = urbanization }
+	}
+}
+ea_push_price_explosives = {
+	market = { mg:explosives = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:explosives = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:explosives = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_oil = {
+	OR = {
+		AND = { has_technology_researched = compression_ignition has_technology_researched = railways }
+		AND = { has_technology_researched = concrete_dockyards has_technology_researched = navigation }
+		AND = { has_technology_researched = electrical_generation has_technology_researched = oil_turbine }
+	}
+}
+ea_push_price_oil = {
+	market = { mg:oil = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:oil = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:oil = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_engines = {
+	OR = {
+		AND = { has_technology_researched = railways }
+		AND = { has_technology_researched = railways has_technology_researched = steel_railway_cars }
+		AND = { has_technology_researched = electric_railway has_technology_researched = railways }
+		AND = { has_technology_researched = compression_ignition has_technology_researched = railways }
+		AND = { has_technology_researched = electrical_generation }
+		AND = { has_technology_researched = electrical_generation has_technology_researched = steam_turbine }
+		AND = { has_technology_researched = electrical_generation has_technology_researched = oil_turbine }
+	}
+}
+ea_push_price_engines = {
+	market = { mg:engines = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:engines = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:engines = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_paper = {
+	OR = {
+		AND = { has_technology_researched = centralization has_technology_researched = tech_bureaucracy }
+		AND = { has_technology_researched = central_archives has_technology_researched = tech_bureaucracy }
+		AND = { has_technology_researched = central_planning has_technology_researched = tech_bureaucracy }
+		AND = { has_technology_researched = academia }
+		AND = { has_technology_researched = academia has_technology_researched = dialectics }
+		AND = { has_technology_researched = academia has_technology_researched = analytical_philosophy }
+	}
+}
+ea_push_price_paper = {
+	market = { mg:paper = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:paper = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:paper = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_fabric = {
+	OR = {
+		AND = { has_technology_researched = urbanization }
+		AND = { has_technology_researched = urban_planning has_technology_researched = urbanization }
+	}
+}
+ea_push_price_fabric = {
+	market = { mg:fabric = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:fabric = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:fabric = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_coal = {
+	OR = {
+		AND = { has_technology_researched = railways }
+		AND = { has_technology_researched = railways has_technology_researched = steel_railway_cars }
+		AND = { has_technology_researched = gantry_cranes has_technology_researched = navigation }
+		AND = { has_technology_researched = electrical_generation }
+		AND = { has_technology_researched = electrical_generation has_technology_researched = steam_turbine }
+	}
+}
+ea_push_price_coal = {
+	market = { mg:coal = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:coal = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:coal = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_clippers = {
+	OR = {
+		AND = { has_technology_researched = navigation }
+	}
+}
+ea_push_price_clippers = {
+	market = { mg:clippers = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:clippers = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:clippers = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_steamers = {
+	OR = {
+		AND = { has_technology_researched = gantry_cranes has_technology_researched = navigation }
+		AND = { has_technology_researched = concrete_dockyards has_technology_researched = navigation }
+	}
+}
+ea_push_price_steamers = {
+	market = { mg:steamers = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:steamers = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:steamers = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_telephones = {
+	OR = {
+		AND = { has_technology_researched = central_planning has_technology_researched = tech_bureaucracy }
+	}
+}
+ea_push_price_telephones = {
+	market = { mg:telephones = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:telephones = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:telephones = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_uses_copper = {
+	OR = {
+		AND = { has_technology_researched = arc_welding has_technology_researched = urbanization }
+		AND = { has_technology_researched = electrical_generation }
+		AND = { has_technology_researched = electrical_generation has_technology_researched = steam_turbine }
+		AND = { has_technology_researched = electrical_generation has_technology_researched = oil_turbine }
+	}
+}
+ea_push_price_copper = {
+	market = { mg:copper = { market_goods_has_goods_shortage = no } }
+	OR = {
+		AND = { has_variable = ea_push_mild market = { mg:copper = { market_goods_cheaper < 0.1 } } }
+		AND = { has_variable = ea_push_strong market = { mg:copper = { market_goods_cheaper < 0.25 } } }
+	}
+}
+ea_push_grow_coal_mine = {
+	is_incorporated = yes
+	has_building = building_coal_mine
+	NOT = { has_variable = ea_bcd_coal_mine }
+	owner = { has_technology_researched = shaft_mining }
+	can_construct_building = building_coal_mine
+	any_scope_building = { is_building_type = building_coal_mine occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_copper_mine = {
+	is_incorporated = yes
+	has_building = building_copper_mine
+	NOT = { has_variable = ea_bcd_copper_mine }
+	owner = { has_technology_researched = shaft_mining }
+	can_construct_building = building_copper_mine
+	any_scope_building = { is_building_type = building_copper_mine occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_cotton_plantation = {
+	is_incorporated = yes
+	has_building = building_cotton_plantation
+	NOT = { has_variable = ea_bcd_cotton_plantation }
+	owner = { has_technology_researched = enclosure }
+	can_construct_building = building_cotton_plantation
+	any_scope_building = { is_building_type = building_cotton_plantation occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_electrics_industry = {
+	is_incorporated = yes
+	has_building = building_electrics_industry
+	NOT = { has_variable = ea_bcd_electrics_industry }
+	owner = { has_technology_researched = telephone }
+	can_construct_building = building_electrics_industry
+	any_scope_building = { is_building_type = building_electrics_industry occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_explosives_factory = {
+	is_incorporated = yes
+	has_building = building_explosives_factory
+	NOT = { has_variable = ea_bcd_explosives_factory }
+	owner = { has_technology_researched = intensive_agriculture }
+	can_construct_building = building_explosives_factory
+	any_scope_building = { is_building_type = building_explosives_factory occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_glassworks = {
+	is_incorporated = yes
+	has_building = building_glassworks
+	NOT = { has_variable = ea_bcd_glassworks }
+	owner = { has_technology_researched = manufacturies }
+	can_construct_building = building_glassworks
+	any_scope_building = { is_building_type = building_glassworks occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_iron_mine = {
+	is_incorporated = yes
+	has_building = building_iron_mine
+	NOT = { has_variable = ea_bcd_iron_mine }
+	owner = { has_technology_researched = shaft_mining }
+	can_construct_building = building_iron_mine
+	any_scope_building = { is_building_type = building_iron_mine occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_logging_camp = {
+	is_incorporated = yes
+	has_building = building_logging_camp
+	NOT = { has_variable = ea_bcd_logging_camp }
+	can_construct_building = building_logging_camp
+	any_scope_building = { is_building_type = building_logging_camp occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_motor_industry = {
+	is_incorporated = yes
+	has_building = building_motor_industry
+	NOT = { has_variable = ea_bcd_motor_industry }
+	owner = { has_technology_researched = atmospheric_engine }
+	can_construct_building = building_motor_industry
+	any_scope_building = { is_building_type = building_motor_industry occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_oil_rig = {
+	is_incorporated = yes
+	has_building = building_oil_rig
+	NOT = { has_variable = ea_bcd_oil_rig }
+	owner = { has_technology_researched = pumpjacks }
+	can_construct_building = building_oil_rig
+	any_scope_building = { is_building_type = building_oil_rig occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_paper_mill = {
+	is_incorporated = yes
+	has_building = building_paper_mill
+	NOT = { has_variable = ea_bcd_paper_mill }
+	owner = { has_technology_researched = manufacturies }
+	can_construct_building = building_paper_mill
+	any_scope_building = { is_building_type = building_paper_mill occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_shipyard = {
+	is_incorporated = yes
+	has_building = building_shipyard
+	NOT = { has_variable = ea_bcd_shipyard }
+	owner = { has_technology_researched = navigation }
+	can_construct_building = building_shipyard
+	any_scope_building = { is_building_type = building_shipyard occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_steel_mill = {
+	is_incorporated = yes
+	has_building = building_steel_mill
+	NOT = { has_variable = ea_bcd_steel_mill }
+	owner = { has_technology_researched = steelworking }
+	can_construct_building = building_steel_mill
+	any_scope_building = { is_building_type = building_steel_mill occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_tooling_workshop = {
+	is_incorporated = yes
+	has_building = building_tooling_workshop
+	NOT = { has_variable = ea_bcd_tooling_workshop }
+	owner = { has_technology_researched = manufacturies }
+	can_construct_building = building_tooling_workshop
+	any_scope_building = { is_building_type = building_tooling_workshop occupancy >= 0.9 weekly_profit > 0 }
+}
+ea_push_grow_whaling_station = {
+	is_incorporated = yes
+	has_building = building_whaling_station
+	NOT = { has_variable = ea_bcd_whaling_station }
+	owner = { has_technology_researched = navigation }
+	can_construct_building = building_whaling_station
+	any_scope_building = { is_building_type = building_whaling_station occupancy >= 0.9 weekly_profit > 0 }
+}
+
+# Construction sector. Country scope. Under the cap for the country's size,
+# counting the levels the mod queued recently (var:ea_cs_recent), which may
+# still be under construction.
+ea_cs_under_cap = {
+	OR = {
+		total_population >= 80000000
+		AND = {
+			total_population < 2000000
+			OR = {
+				AND = { NOT = { has_variable = ea_cs_recent } country_has_building_type_levels = { target = bt:building_construction_sector value < 2 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 0 country_has_building_type_levels = { target = bt:building_construction_sector value < 2 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 1 country_has_building_type_levels = { target = bt:building_construction_sector value < 1 } }
+			}
+		}
+		AND = {
+			total_population >= 2000000
+			total_population < 5000000
+			OR = {
+				AND = { NOT = { has_variable = ea_cs_recent } country_has_building_type_levels = { target = bt:building_construction_sector value < 4 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 0 country_has_building_type_levels = { target = bt:building_construction_sector value < 4 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 1 country_has_building_type_levels = { target = bt:building_construction_sector value < 3 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 2 country_has_building_type_levels = { target = bt:building_construction_sector value < 2 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 3 country_has_building_type_levels = { target = bt:building_construction_sector value < 1 } }
+			}
+		}
+		AND = {
+			total_population >= 5000000
+			total_population < 10000000
+			OR = {
+				AND = { NOT = { has_variable = ea_cs_recent } country_has_building_type_levels = { target = bt:building_construction_sector value < 8 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 0 country_has_building_type_levels = { target = bt:building_construction_sector value < 8 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 1 country_has_building_type_levels = { target = bt:building_construction_sector value < 7 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 2 country_has_building_type_levels = { target = bt:building_construction_sector value < 6 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 3 country_has_building_type_levels = { target = bt:building_construction_sector value < 5 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 4 country_has_building_type_levels = { target = bt:building_construction_sector value < 4 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 5 country_has_building_type_levels = { target = bt:building_construction_sector value < 3 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 6 country_has_building_type_levels = { target = bt:building_construction_sector value < 2 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 7 country_has_building_type_levels = { target = bt:building_construction_sector value < 1 } }
+			}
+		}
+		AND = {
+			total_population >= 10000000
+			total_population < 20000000
+			OR = {
+				AND = { NOT = { has_variable = ea_cs_recent } country_has_building_type_levels = { target = bt:building_construction_sector value < 15 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 0 country_has_building_type_levels = { target = bt:building_construction_sector value < 15 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 1 country_has_building_type_levels = { target = bt:building_construction_sector value < 14 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 2 country_has_building_type_levels = { target = bt:building_construction_sector value < 13 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 3 country_has_building_type_levels = { target = bt:building_construction_sector value < 12 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 4 country_has_building_type_levels = { target = bt:building_construction_sector value < 11 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 5 country_has_building_type_levels = { target = bt:building_construction_sector value < 10 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 6 country_has_building_type_levels = { target = bt:building_construction_sector value < 9 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 7 country_has_building_type_levels = { target = bt:building_construction_sector value < 8 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 8 country_has_building_type_levels = { target = bt:building_construction_sector value < 7 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 9 country_has_building_type_levels = { target = bt:building_construction_sector value < 6 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 10 country_has_building_type_levels = { target = bt:building_construction_sector value < 5 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 11 country_has_building_type_levels = { target = bt:building_construction_sector value < 4 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 12 country_has_building_type_levels = { target = bt:building_construction_sector value < 3 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 13 country_has_building_type_levels = { target = bt:building_construction_sector value < 2 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 14 country_has_building_type_levels = { target = bt:building_construction_sector value < 1 } }
+			}
+		}
+		AND = {
+			total_population >= 20000000
+			total_population < 40000000
+			OR = {
+				AND = { NOT = { has_variable = ea_cs_recent } country_has_building_type_levels = { target = bt:building_construction_sector value < 30 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 0 country_has_building_type_levels = { target = bt:building_construction_sector value < 30 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 1 country_has_building_type_levels = { target = bt:building_construction_sector value < 29 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 2 country_has_building_type_levels = { target = bt:building_construction_sector value < 28 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 3 country_has_building_type_levels = { target = bt:building_construction_sector value < 27 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 4 country_has_building_type_levels = { target = bt:building_construction_sector value < 26 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 5 country_has_building_type_levels = { target = bt:building_construction_sector value < 25 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 6 country_has_building_type_levels = { target = bt:building_construction_sector value < 24 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 7 country_has_building_type_levels = { target = bt:building_construction_sector value < 23 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 8 country_has_building_type_levels = { target = bt:building_construction_sector value < 22 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 9 country_has_building_type_levels = { target = bt:building_construction_sector value < 21 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 10 country_has_building_type_levels = { target = bt:building_construction_sector value < 20 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 11 country_has_building_type_levels = { target = bt:building_construction_sector value < 19 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 12 country_has_building_type_levels = { target = bt:building_construction_sector value < 18 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 13 country_has_building_type_levels = { target = bt:building_construction_sector value < 17 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 14 country_has_building_type_levels = { target = bt:building_construction_sector value < 16 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 15 country_has_building_type_levels = { target = bt:building_construction_sector value < 15 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 16 country_has_building_type_levels = { target = bt:building_construction_sector value < 14 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 17 country_has_building_type_levels = { target = bt:building_construction_sector value < 13 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 18 country_has_building_type_levels = { target = bt:building_construction_sector value < 12 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 19 country_has_building_type_levels = { target = bt:building_construction_sector value < 11 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 20 country_has_building_type_levels = { target = bt:building_construction_sector value < 10 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 21 country_has_building_type_levels = { target = bt:building_construction_sector value < 9 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 22 country_has_building_type_levels = { target = bt:building_construction_sector value < 8 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 23 country_has_building_type_levels = { target = bt:building_construction_sector value < 7 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 24 country_has_building_type_levels = { target = bt:building_construction_sector value < 6 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 25 country_has_building_type_levels = { target = bt:building_construction_sector value < 5 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 26 country_has_building_type_levels = { target = bt:building_construction_sector value < 4 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 27 country_has_building_type_levels = { target = bt:building_construction_sector value < 3 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 28 country_has_building_type_levels = { target = bt:building_construction_sector value < 2 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 29 country_has_building_type_levels = { target = bt:building_construction_sector value < 1 } }
+			}
+		}
+		AND = {
+			total_population >= 40000000
+			total_population < 80000000
+			OR = {
+				AND = { NOT = { has_variable = ea_cs_recent } country_has_building_type_levels = { target = bt:building_construction_sector value < 50 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 0 country_has_building_type_levels = { target = bt:building_construction_sector value < 50 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 1 country_has_building_type_levels = { target = bt:building_construction_sector value < 49 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 2 country_has_building_type_levels = { target = bt:building_construction_sector value < 48 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 3 country_has_building_type_levels = { target = bt:building_construction_sector value < 47 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 4 country_has_building_type_levels = { target = bt:building_construction_sector value < 46 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 5 country_has_building_type_levels = { target = bt:building_construction_sector value < 45 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 6 country_has_building_type_levels = { target = bt:building_construction_sector value < 44 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 7 country_has_building_type_levels = { target = bt:building_construction_sector value < 43 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 8 country_has_building_type_levels = { target = bt:building_construction_sector value < 42 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 9 country_has_building_type_levels = { target = bt:building_construction_sector value < 41 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 10 country_has_building_type_levels = { target = bt:building_construction_sector value < 40 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 11 country_has_building_type_levels = { target = bt:building_construction_sector value < 39 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 12 country_has_building_type_levels = { target = bt:building_construction_sector value < 38 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 13 country_has_building_type_levels = { target = bt:building_construction_sector value < 37 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 14 country_has_building_type_levels = { target = bt:building_construction_sector value < 36 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 15 country_has_building_type_levels = { target = bt:building_construction_sector value < 35 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 16 country_has_building_type_levels = { target = bt:building_construction_sector value < 34 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 17 country_has_building_type_levels = { target = bt:building_construction_sector value < 33 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 18 country_has_building_type_levels = { target = bt:building_construction_sector value < 32 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 19 country_has_building_type_levels = { target = bt:building_construction_sector value < 31 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 20 country_has_building_type_levels = { target = bt:building_construction_sector value < 30 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 21 country_has_building_type_levels = { target = bt:building_construction_sector value < 29 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 22 country_has_building_type_levels = { target = bt:building_construction_sector value < 28 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 23 country_has_building_type_levels = { target = bt:building_construction_sector value < 27 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 24 country_has_building_type_levels = { target = bt:building_construction_sector value < 26 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 25 country_has_building_type_levels = { target = bt:building_construction_sector value < 25 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 26 country_has_building_type_levels = { target = bt:building_construction_sector value < 24 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 27 country_has_building_type_levels = { target = bt:building_construction_sector value < 23 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 28 country_has_building_type_levels = { target = bt:building_construction_sector value < 22 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 29 country_has_building_type_levels = { target = bt:building_construction_sector value < 21 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 30 country_has_building_type_levels = { target = bt:building_construction_sector value < 20 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 31 country_has_building_type_levels = { target = bt:building_construction_sector value < 19 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 32 country_has_building_type_levels = { target = bt:building_construction_sector value < 18 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 33 country_has_building_type_levels = { target = bt:building_construction_sector value < 17 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 34 country_has_building_type_levels = { target = bt:building_construction_sector value < 16 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 35 country_has_building_type_levels = { target = bt:building_construction_sector value < 15 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 36 country_has_building_type_levels = { target = bt:building_construction_sector value < 14 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 37 country_has_building_type_levels = { target = bt:building_construction_sector value < 13 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 38 country_has_building_type_levels = { target = bt:building_construction_sector value < 12 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 39 country_has_building_type_levels = { target = bt:building_construction_sector value < 11 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 40 country_has_building_type_levels = { target = bt:building_construction_sector value < 10 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 41 country_has_building_type_levels = { target = bt:building_construction_sector value < 9 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 42 country_has_building_type_levels = { target = bt:building_construction_sector value < 8 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 43 country_has_building_type_levels = { target = bt:building_construction_sector value < 7 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 44 country_has_building_type_levels = { target = bt:building_construction_sector value < 6 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 45 country_has_building_type_levels = { target = bt:building_construction_sector value < 5 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 46 country_has_building_type_levels = { target = bt:building_construction_sector value < 4 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 47 country_has_building_type_levels = { target = bt:building_construction_sector value < 3 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 48 country_has_building_type_levels = { target = bt:building_construction_sector value < 2 } }
+				AND = { has_variable = ea_cs_recent var:ea_cs_recent = 49 country_has_building_type_levels = { target = bt:building_construction_sector value < 1 } }
+			}
+		}
+	}
+}
+# The inputs of the best construction method researched are not running short.
+ea_cs_inputs_ok = {
+	OR = {
+		AND = { NOT = { OR = { has_technology_researched = urban_planning has_technology_researched = steel_frame_buildings has_technology_researched = arc_welding } } NOT = { ea_bad_fabric = yes } NOT = { ea_bad_wood = yes } }  # pm_wooden_buildings
+		AND = { has_technology_researched = urban_planning NOT = { OR = { has_technology_researched = steel_frame_buildings has_technology_researched = arc_welding } } NOT = { ea_bad_fabric = yes } NOT = { ea_bad_iron = yes } NOT = { ea_bad_tools = yes } NOT = { ea_bad_wood = yes } }  # pm_iron_frame_buildings
+		AND = { has_technology_researched = steel_frame_buildings NOT = { OR = { has_technology_researched = arc_welding } } NOT = { ea_bad_explosives = yes } NOT = { ea_bad_glass = yes } NOT = { ea_bad_steel = yes } NOT = { ea_bad_tools = yes } }  # pm_steel_frame_buildings
+		AND = { has_technology_researched = arc_welding NOT = { ea_bad_copper = yes } NOT = { ea_bad_explosives = yes } NOT = { ea_bad_glass = yes } NOT = { ea_bad_steel = yes } NOT = { ea_bad_tools = yes } }  # pm_arc_welded_buildings
+	}
+}

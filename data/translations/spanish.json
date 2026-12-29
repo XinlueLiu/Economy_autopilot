@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "Funcionar también para países de la IA: DESACTIVADO (activar)",
  "Done": "Hecho",
  "Economy Autopilot: buildings": "Piloto automático económico: edificios",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit; universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Elige qué tipos de edificio puede mejorar y construir el piloto automático. El sector de la construcción recibe nuevos niveles mientras tu cola de construcción siga por encima del límite; las universidades reciben nuevos niveles mientras el papel sea barato, el dinero vaya bien y la investigación esté por debajo de un límite fijado por la alfabetización. Los cuarteles, las bases navales y los monumentos nunca se tocan.",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Elige qué tipos de edificio puede mejorar y construir el piloto automático. El sector de la construcción recibe nuevos niveles cuando tu cola de construcción sigue por encima del límite dos meses seguidos, hasta un nivel por cada millón de habitantes aproximadamente (sin límite para países muy grandes como Qing); las universidades reciben nuevos niveles mientras el papel sea barato, el dinero vaya bien y la investigación esté por debajo de un límite fijado por la alfabetización. Los cuarteles, las bases navales y los monumentos nunca se tocan.",
  "Factories: left to me (let the autopilot manage them)": "Fábricas: a mi cargo (ceder al piloto automático)",
  "Factories: managed by the autopilot (leave them to me)": "Fábricas: a cargo del piloto automático (devolver a mi cargo)",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "Granjas, plantaciones, ranchos: a mi cargo (ceder al piloto automático)",
@@ -32,7 +32,7 @@
  "Universities: managed by the autopilot (leave them to me)": "Universidades: a cargo del piloto automático (devolver a mi cargo)",
  "Back": "Volver",
  "Economy Autopilot: construction": "Piloto automático económico: construcción",
- "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.": "La construcción automática solo añade niveles mientras tu cola de construcción sea más corta que el límite, y nunca durante un impago ni sin reservas de oro.",
+ "Auto-build adds levels only while your construction queue is shorter than the limit, and never while you are in default or out of gold.\n\nCheaper government goods keeps growing staffed, profitable producers of the goods your government buys, such as wood, fabric, iron, tools, steel and paper, until their price falls below base. It adds one level a month at most, after real shortages, and only while the queue is under half its limit.": "La construcción automática solo añade niveles mientras tu cola de construcción sea más corta que el límite, y nunca durante un impago ni sin reservas de oro.\n\nBienes del gobierno más baratos sigue ampliando los productores rentables y con plantilla completa de los bienes que compra tu gobierno, como madera, tela, hierro, herramientas, acero y papel, hasta que su precio baje del precio base. Como mucho un nivel al mes, después de las escaseces reales y solo mientras la cola esté por debajo de la mitad de su límite.",
  "Speed: up to 1 new level a month (change to 3)": "Velocidad: hasta 1 nivel nuevo al mes (cambiar a 3)",
  "Speed: up to 3 new levels a month (change to 6)": "Velocidad: hasta 3 niveles nuevos al mes (cambiar a 6)",
  "Speed: up to 6 new levels a month (change to 1)": "Velocidad: hasta 6 niveles nuevos al mes (cambiar a 1)",
@@ -40,5 +40,8 @@
  "Wait while the construction queue is over 26 weeks (change to 52)": "Esperar mientras la cola de construcción supere las 26 semanas (cambiar a 52)",
  "Wait while the construction queue is over 52 weeks (change to 13)": "Esperar mientras la cola de construcción supere las 52 semanas (cambiar a 13)",
  "Paid by: investment pool (switch to the government)": "Pagado por: el fondo de inversión (cambiar al gobierno)",
- "Paid by: the government (switch to the investment pool)": "Pagado por: el gobierno (cambiar al fondo de inversión)"
+ "Paid by: the government (switch to the investment pool)": "Pagado por: el gobierno (cambiar al fondo de inversión)",
+ "Cheaper government goods: off (change to mild)": "Bienes del gobierno más baratos: desactivado (cambiar a moderado)",
+ "Cheaper government goods: mild, down to 10% below base price (change to strong)": "Bienes del gobierno más baratos: moderado, hasta un 10 % por debajo del precio base (cambiar a fuerte)",
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "Bienes del gobierno más baratos: fuerte, hasta un 25 % por debajo del precio base (cambiar a desactivado)"
 }

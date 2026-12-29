@@ -24,6 +24,7 @@ ea_monthly_pass = {
 			ea_money_ok = yes
 		}
 		ea_build_pass = yes
+		ea_push_pass = yes
 	}
 	else_if = {
 		limit = { NOT = { has_variable = ea_build_off } }
@@ -133,13 +134,33 @@ ea_log_money_reasons = {
 }
 
 # Construction sector: up to two levels a month while construction is the
-# bottleneck (the government queue is full at the limit) and money is fine. It runs before everything else, so while the queue is long
-# its levels are the only new ones and reach the front within the limit.
-# Part of auto-build, so its switch and the building-kind switch apply. The
-# government pays. Each skip writes its reason to the debug log.
+# bottleneck, as long as all of these hold:
+# 1. the government queue has been over its limit on two monthly checks in a
+#    row (ea_cs_strike), so one big batch of your own doesn't set it off;
+# 2. the country is under the cap for its size, about one level per million
+#    people with no cap from 80 million, counting the levels the mod queued in
+#    the last six months (ea_cs_under_cap);
+# 3. the inputs of the best construction method researched aren't running
+#    short (ea_cs_inputs_ok);
+# 4. money is fine.
+# It runs before everything else, so while the queue is long its levels are
+# the only new ones. Part of auto-build, so its switch and the building-kind
+# switch apply. The government pays. Each skip writes its reason to the debug log.
 ea_build_construction = {
+	# The recent-levels count clears six months after the mod's last level.
+	if = {
+		limit = {
+			has_variable = ea_cs_recent
+			NOT = { has_variable = ea_cs_recent_timer }
+		}
+		remove_variable = ea_cs_recent
+	}
 	if = {
 		limit = { ea_construction_short = no }
+		if = {
+			limit = { has_variable = ea_cs_strike }
+			remove_variable = ea_cs_strike
+		}
 		ea_log_cs_queue_short = yes
 	}
 	else_if = {
@@ -156,9 +177,28 @@ ea_build_construction = {
 		ea_log_cs_money = yes
 		ea_log_money_reasons = yes
 	}
+	else_if = {
+		limit = { NOT = { has_variable = ea_cs_strike } }
+		set_variable = { name = ea_cs_strike value = 1 days = 45 }
+		ea_log_cs_first_month = yes
+	}
+	else_if = {
+		limit = { ea_cs_under_cap = no }
+		set_variable = { name = ea_cs_strike value = 1 days = 45 }
+		ea_log_cs_cap = yes
+	}
+	else_if = {
+		limit = { ea_cs_inputs_ok = no }
+		set_variable = { name = ea_cs_strike value = 1 days = 45 }
+		ea_log_cs_inputs = yes
+	}
 	else = {
+		set_variable = { name = ea_cs_strike value = 1 days = 45 }
 		ea_build_one_construction = yes
-		ea_build_one_construction = yes
+		if = {
+			limit = { ea_cs_under_cap = yes }
+			ea_build_one_construction = yes
+		}
 	}
 }
 
@@ -189,11 +229,22 @@ ea_build_one_construction = {
 	}
 }
 
-# State scope: queue one construction sector level; the state waits 120 days.
+# State scope: queue one construction sector level and count it toward the cap
+# (ea_cs_recent, cleared 180 days after the last one); the state waits 120 days.
 ea_queue_construction = {
 	start_building_construction = building_construction_sector
 	set_variable = { name = ea_bcd_construction_sector_cs value = 1 days = 120 }
-	owner = { ea_log_cs_queued = yes }
+	owner = {
+		if = {
+			limit = { has_variable = ea_cs_recent }
+			change_variable = { name = ea_cs_recent add = 1 }
+		}
+		else = {
+			set_variable = { name = ea_cs_recent value = 1 }
+		}
+		set_variable = { name = ea_cs_recent_timer value = 1 days = 180 }
+		ea_log_cs_queued = yes
+	}
 }
 
 # Universities: one level a month while paper is cheap and available, money is
