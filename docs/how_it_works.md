@@ -213,7 +213,9 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
 - `tools/lint_mod.py` checks every effect, trigger, on_action and scope link
   against `data/script_names.json` (effects only in effect blocks, triggers
   only in trigger blocks), every building, method and good against
-  `data/tables.json`, method/building pairs, decision and event fields (as
+  `data/tables.json`, method/building pairs, that every `can_construct_building`
+  sits beside a `has_technology_researched` for each technology the building
+  needs (the game's check doesn't test technology), decision and event fields (as
   vic3-tiger accepts them), event ids, UTF-8 BOMs and that every decision,
   event title and option has text in all eleven languages.
 - Tests: `python3 -m unittest discover -s tests` (includes the lint and a

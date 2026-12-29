@@ -77,6 +77,13 @@ class CatchesTest(unittest.TestCase):
         )
         self.assertCaught(problems, "is not a method of building_iron_mine")
 
+    def test_build_check_without_technology(self):
+        problems = self.lint(triggers="t = { can_construct_building = building_synthetics_plant }")
+        self.assertCaught(problems, "without has_technology_researched = aniline")
+        ok = "t = { owner = { has_technology_researched = aniline } can_construct_building = building_synthetics_plant }"
+        self.assertEqual(self.lint(triggers=ok), [])
+        self.assertEqual(self.lint(triggers="t = { can_construct_building = building_logging_camp }"), [])
+
     def test_unknown_good(self):
         self.assertCaught(self.lint(triggers="t = { market = { mg:unobtainium = { always = yes } } }"), "unknown good")
 

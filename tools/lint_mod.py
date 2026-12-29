@@ -275,6 +275,27 @@ class Linter:
             return
         for key, value in body:
             self.entry(key, value, ctx)
+        self.tech_checked(body)
+
+    def tech_checked(self, body: list) -> None:
+        """A block that asks can_construct_building also checks the building's technology.
+
+        can_construct_building doesn't check technology, so the same block
+        must ask has_technology_researched (in the owner's scope, or directly
+        in a country block) for every technology the building needs.
+        """
+        researched = set()
+        for key, value in body:
+            if key == "has_technology_researched":
+                researched.add(value)
+            elif key == "owner" and isinstance(value, list):
+                researched |= {v for k, v in value if k == "has_technology_researched"}
+        for key, value in body:
+            if key != "can_construct_building" or value not in self.tables["buildings"]:
+                continue
+            for tech in self.tables["buildings"][value]["unlocking_technologies"]:
+                if tech not in researched:
+                    self.problem(f"{self.where}: can_construct_building = {value} without has_technology_researched = {tech}")
 
     def entry(self, key: str, value, ctx: str) -> None:
         if key.startswith("var:"):

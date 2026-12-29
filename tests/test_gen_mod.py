@@ -124,6 +124,34 @@ class ManagedTest(unittest.TestCase):
         self.assertNotIn("gold", prods)  # not traded
 
 
+class TechnologyTest(unittest.TestCase):
+    """can_construct_building doesn't check technology, so the build checks must."""
+
+    TRIGGERS = gen_mod.outputs(TABLES)[gen_mod.MOD / "common/scripted_triggers/ea_generated_triggers.txt"]
+
+    def trigger(self, name):
+        m = re.search(rf"^{name} = {{\n(.*?)^}}", self.TRIGGERS, re.M | re.S)
+        self.assertIsNotNone(m, name)
+        return m.group(1)
+
+    def test_new_synthetics_plant_needs_aniline(self):
+        body = self.trigger("ea_build_new_synthetics_plant")
+        self.assertIn("owner = { has_technology_researched = aniline }", body)
+        self.assertLess(body.index("has_technology_researched"), body.index("can_construct_building"))
+
+    def test_every_build_check_asks_for_its_technology(self):
+        for name, tech in (("ea_build_grow_steel_mill", "steelworking"),
+                           ("ea_build_new_steel_mill", "steelworking"),
+                           ("ea_build_local_railway", "railways")):
+            with self.subTest(name=name):
+                self.assertIn(f"owner = {{ has_technology_researched = {tech} }}", self.trigger(name))
+
+    def test_a_building_without_technology_gets_no_check(self):
+        self.assertEqual(TABLES["buildings"]["building_logging_camp"]["unlocking_technologies"], [])
+        for kind in ("grow", "new"):
+            self.assertNotIn("has_technology_researched", self.trigger(f"ea_build_{kind}_logging_camp"))
+
+
 class PictureTest(unittest.TestCase):
     def test_picks_a_factory_and_skips_unhappy_scenes(self):
         pics = {"media_aliases": ["unspecific_factory_fire", "europenorthamerica_factory_workers", "unspecific_trains"]}

@@ -3950,6 +3950,7 @@ ea_build_grow_arms_industry = {
 	is_incorporated = yes
 	has_building = building_arms_industry
 	NOT = { has_variable = ea_bcd_arms_industry }
+	owner = { has_technology_researched = gunsmithing }
 	can_construct_building = building_arms_industry
 	any_scope_building = { is_building_type = building_arms_industry occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -3957,12 +3958,14 @@ ea_build_new_arms_industry = {
 	is_incorporated = yes
 	NOT = { has_building = building_arms_industry }
 	NOT = { has_variable = ea_bcd_arms_industry }
+	owner = { has_technology_researched = gunsmithing }
 	can_construct_building = building_arms_industry
 }
 ea_build_grow_artillery_foundry = {
 	is_incorporated = yes
 	has_building = building_artillery_foundry
 	NOT = { has_variable = ea_bcd_artillery_foundry }
+	owner = { has_technology_researched = gunsmithing }
 	can_construct_building = building_artillery_foundry
 	any_scope_building = { is_building_type = building_artillery_foundry occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -3970,12 +3973,14 @@ ea_build_new_artillery_foundry = {
 	is_incorporated = yes
 	NOT = { has_building = building_artillery_foundry }
 	NOT = { has_variable = ea_bcd_artillery_foundry }
+	owner = { has_technology_researched = gunsmithing }
 	can_construct_building = building_artillery_foundry
 }
 ea_build_grow_automotive_industry = {
 	is_incorporated = yes
 	has_building = building_automotive_industry
 	NOT = { has_variable = ea_bcd_automotive_industry }
+	owner = { has_technology_researched = combustion_engine }
 	can_construct_building = building_automotive_industry
 	any_scope_building = { is_building_type = building_automotive_industry occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -3983,12 +3988,14 @@ ea_build_new_automotive_industry = {
 	is_incorporated = yes
 	NOT = { has_building = building_automotive_industry }
 	NOT = { has_variable = ea_bcd_automotive_industry }
+	owner = { has_technology_researched = combustion_engine }
 	can_construct_building = building_automotive_industry
 }
 ea_build_grow_banana_plantation = {
 	is_incorporated = yes
 	has_building = building_banana_plantation
 	NOT = { has_variable = ea_bcd_banana_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_banana_plantation
 	any_scope_building = { is_building_type = building_banana_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -3996,12 +4003,14 @@ ea_build_new_banana_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_banana_plantation }
 	NOT = { has_variable = ea_bcd_banana_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_banana_plantation
 }
 ea_build_grow_chemical_plant = {
 	is_incorporated = yes
 	has_building = building_chemical_plant
 	NOT = { has_variable = ea_bcd_chemical_plant }
+	owner = { has_technology_researched = intensive_agriculture }
 	can_construct_building = building_chemical_plant
 	any_scope_building = { is_building_type = building_chemical_plant occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4009,12 +4018,14 @@ ea_build_new_chemical_plant = {
 	is_incorporated = yes
 	NOT = { has_building = building_chemical_plant }
 	NOT = { has_variable = ea_bcd_chemical_plant }
+	owner = { has_technology_researched = intensive_agriculture }
 	can_construct_building = building_chemical_plant
 }
 ea_build_grow_coal_mine = {
 	is_incorporated = yes
 	has_building = building_coal_mine
 	NOT = { has_variable = ea_bcd_coal_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_coal_mine
 	any_scope_building = { is_building_type = building_coal_mine occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4022,12 +4033,14 @@ ea_build_new_coal_mine = {
 	is_incorporated = yes
 	NOT = { has_building = building_coal_mine }
 	NOT = { has_variable = ea_bcd_coal_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_coal_mine
 }
 ea_build_grow_coffee_plantation = {
 	is_incorporated = yes
 	has_building = building_coffee_plantation
 	NOT = { has_variable = ea_bcd_coffee_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_coffee_plantation
 	any_scope_building = { is_building_type = building_coffee_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4035,12 +4048,14 @@ ea_build_new_coffee_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_coffee_plantation }
 	NOT = { has_variable = ea_bcd_coffee_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_coffee_plantation
 }
 ea_build_grow_copper_mine = {
 	is_incorporated = yes
 	has_building = building_copper_mine
 	NOT = { has_variable = ea_bcd_copper_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_copper_mine
 	any_scope_building = { is_building_type = building_copper_mine occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4048,12 +4063,14 @@ ea_build_new_copper_mine = {
 	is_incorporated = yes
 	NOT = { has_building = building_copper_mine }
 	NOT = { has_variable = ea_bcd_copper_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_copper_mine
 }
 ea_build_grow_cotton_plantation = {
 	is_incorporated = yes
 	has_building = building_cotton_plantation
 	NOT = { has_variable = ea_bcd_cotton_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_cotton_plantation
 	any_scope_building = { is_building_type = building_cotton_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4061,12 +4078,14 @@ ea_build_new_cotton_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_cotton_plantation }
 	NOT = { has_variable = ea_bcd_cotton_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_cotton_plantation
 }
 ea_build_grow_dye_plantation = {
 	is_incorporated = yes
 	has_building = building_dye_plantation
 	NOT = { has_variable = ea_bcd_dye_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_dye_plantation
 	any_scope_building = { is_building_type = building_dye_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4074,12 +4093,14 @@ ea_build_new_dye_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_dye_plantation }
 	NOT = { has_variable = ea_bcd_dye_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_dye_plantation
 }
 ea_build_grow_electrics_industry = {
 	is_incorporated = yes
 	has_building = building_electrics_industry
 	NOT = { has_variable = ea_bcd_electrics_industry }
+	owner = { has_technology_researched = telephone }
 	can_construct_building = building_electrics_industry
 	any_scope_building = { is_building_type = building_electrics_industry occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4087,12 +4108,14 @@ ea_build_new_electrics_industry = {
 	is_incorporated = yes
 	NOT = { has_building = building_electrics_industry }
 	NOT = { has_variable = ea_bcd_electrics_industry }
+	owner = { has_technology_researched = telephone }
 	can_construct_building = building_electrics_industry
 }
 ea_build_grow_explosives_factory = {
 	is_incorporated = yes
 	has_building = building_explosives_factory
 	NOT = { has_variable = ea_bcd_explosives_factory }
+	owner = { has_technology_researched = intensive_agriculture }
 	can_construct_building = building_explosives_factory
 	any_scope_building = { is_building_type = building_explosives_factory occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4100,6 +4123,7 @@ ea_build_new_explosives_factory = {
 	is_incorporated = yes
 	NOT = { has_building = building_explosives_factory }
 	NOT = { has_variable = ea_bcd_explosives_factory }
+	owner = { has_technology_researched = intensive_agriculture }
 	can_construct_building = building_explosives_factory
 }
 ea_build_grow_fishing_wharf = {
@@ -4119,6 +4143,7 @@ ea_build_grow_food_industry = {
 	is_incorporated = yes
 	has_building = building_food_industry
 	NOT = { has_variable = ea_bcd_food_industry }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_food_industry
 	any_scope_building = { is_building_type = building_food_industry occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4126,12 +4151,14 @@ ea_build_new_food_industry = {
 	is_incorporated = yes
 	NOT = { has_building = building_food_industry }
 	NOT = { has_variable = ea_bcd_food_industry }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_food_industry
 }
 ea_build_grow_furniture_manufactory = {
 	is_incorporated = yes
 	has_building = building_furniture_manufactory
 	NOT = { has_variable = ea_bcd_furniture_manufactory }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_furniture_manufactory
 	any_scope_building = { is_building_type = building_furniture_manufactory occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4139,12 +4166,14 @@ ea_build_new_furniture_manufactory = {
 	is_incorporated = yes
 	NOT = { has_building = building_furniture_manufactory }
 	NOT = { has_variable = ea_bcd_furniture_manufactory }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_furniture_manufactory
 }
 ea_build_grow_glassworks = {
 	is_incorporated = yes
 	has_building = building_glassworks
 	NOT = { has_variable = ea_bcd_glassworks }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_glassworks
 	any_scope_building = { is_building_type = building_glassworks occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4152,12 +4181,14 @@ ea_build_new_glassworks = {
 	is_incorporated = yes
 	NOT = { has_building = building_glassworks }
 	NOT = { has_variable = ea_bcd_glassworks }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_glassworks
 }
 ea_build_grow_iron_mine = {
 	is_incorporated = yes
 	has_building = building_iron_mine
 	NOT = { has_variable = ea_bcd_iron_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_iron_mine
 	any_scope_building = { is_building_type = building_iron_mine occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4165,12 +4196,14 @@ ea_build_new_iron_mine = {
 	is_incorporated = yes
 	NOT = { has_building = building_iron_mine }
 	NOT = { has_variable = ea_bcd_iron_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_iron_mine
 }
 ea_build_grow_lead_mine = {
 	is_incorporated = yes
 	has_building = building_lead_mine
 	NOT = { has_variable = ea_bcd_lead_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_lead_mine
 	any_scope_building = { is_building_type = building_lead_mine occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4178,12 +4211,14 @@ ea_build_new_lead_mine = {
 	is_incorporated = yes
 	NOT = { has_building = building_lead_mine }
 	NOT = { has_variable = ea_bcd_lead_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_lead_mine
 }
 ea_build_grow_livestock_ranch = {
 	is_incorporated = yes
 	has_building = building_livestock_ranch
 	NOT = { has_variable = ea_bcd_livestock_ranch }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_livestock_ranch
 	any_scope_building = { is_building_type = building_livestock_ranch occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4191,6 +4226,7 @@ ea_build_new_livestock_ranch = {
 	is_incorporated = yes
 	NOT = { has_building = building_livestock_ranch }
 	NOT = { has_variable = ea_bcd_livestock_ranch }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_livestock_ranch
 }
 ea_build_grow_logging_camp = {
@@ -4210,6 +4246,7 @@ ea_build_grow_maize_farm = {
 	is_incorporated = yes
 	has_building = building_maize_farm
 	NOT = { has_variable = ea_bcd_maize_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_maize_farm
 	any_scope_building = { is_building_type = building_maize_farm occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4217,12 +4254,14 @@ ea_build_new_maize_farm = {
 	is_incorporated = yes
 	NOT = { has_building = building_maize_farm }
 	NOT = { has_variable = ea_bcd_maize_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_maize_farm
 }
 ea_build_grow_millet_farm = {
 	is_incorporated = yes
 	has_building = building_millet_farm
 	NOT = { has_variable = ea_bcd_millet_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_millet_farm
 	any_scope_building = { is_building_type = building_millet_farm occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4230,12 +4269,14 @@ ea_build_new_millet_farm = {
 	is_incorporated = yes
 	NOT = { has_building = building_millet_farm }
 	NOT = { has_variable = ea_bcd_millet_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_millet_farm
 }
 ea_build_grow_motor_industry = {
 	is_incorporated = yes
 	has_building = building_motor_industry
 	NOT = { has_variable = ea_bcd_motor_industry }
+	owner = { has_technology_researched = atmospheric_engine }
 	can_construct_building = building_motor_industry
 	any_scope_building = { is_building_type = building_motor_industry occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4243,12 +4284,14 @@ ea_build_new_motor_industry = {
 	is_incorporated = yes
 	NOT = { has_building = building_motor_industry }
 	NOT = { has_variable = ea_bcd_motor_industry }
+	owner = { has_technology_researched = atmospheric_engine }
 	can_construct_building = building_motor_industry
 }
 ea_build_grow_munition_plant = {
 	is_incorporated = yes
 	has_building = building_munition_plant
 	NOT = { has_variable = ea_bcd_munition_plant }
+	owner = { has_technology_researched = percussion_cap }
 	can_construct_building = building_munition_plant
 	any_scope_building = { is_building_type = building_munition_plant occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4256,12 +4299,14 @@ ea_build_new_munition_plant = {
 	is_incorporated = yes
 	NOT = { has_building = building_munition_plant }
 	NOT = { has_variable = ea_bcd_munition_plant }
+	owner = { has_technology_researched = percussion_cap }
 	can_construct_building = building_munition_plant
 }
 ea_build_grow_oil_rig = {
 	is_incorporated = yes
 	has_building = building_oil_rig
 	NOT = { has_variable = ea_bcd_oil_rig }
+	owner = { has_technology_researched = pumpjacks }
 	can_construct_building = building_oil_rig
 	any_scope_building = { is_building_type = building_oil_rig occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4269,12 +4314,14 @@ ea_build_new_oil_rig = {
 	is_incorporated = yes
 	NOT = { has_building = building_oil_rig }
 	NOT = { has_variable = ea_bcd_oil_rig }
+	owner = { has_technology_researched = pumpjacks }
 	can_construct_building = building_oil_rig
 }
 ea_build_grow_opium_plantation = {
 	is_incorporated = yes
 	has_building = building_opium_plantation
 	NOT = { has_variable = ea_bcd_opium_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_opium_plantation
 	any_scope_building = { is_building_type = building_opium_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4282,12 +4329,14 @@ ea_build_new_opium_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_opium_plantation }
 	NOT = { has_variable = ea_bcd_opium_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_opium_plantation
 }
 ea_build_grow_paper_mill = {
 	is_incorporated = yes
 	has_building = building_paper_mill
 	NOT = { has_variable = ea_bcd_paper_mill }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_paper_mill
 	any_scope_building = { is_building_type = building_paper_mill occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4295,12 +4344,14 @@ ea_build_new_paper_mill = {
 	is_incorporated = yes
 	NOT = { has_building = building_paper_mill }
 	NOT = { has_variable = ea_bcd_paper_mill }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_paper_mill
 }
 ea_build_grow_port = {
 	is_incorporated = yes
 	has_building = building_port
 	NOT = { has_variable = ea_bcd_port }
+	owner = { has_technology_researched = navigation }
 	can_construct_building = building_port
 	any_scope_building = { is_building_type = building_port occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4308,12 +4359,14 @@ ea_build_new_port = {
 	is_incorporated = yes
 	NOT = { has_building = building_port }
 	NOT = { has_variable = ea_bcd_port }
+	owner = { has_technology_researched = navigation }
 	can_construct_building = building_port
 }
 ea_build_grow_power_plant = {
 	is_incorporated = yes
 	has_building = building_power_plant
 	NOT = { has_variable = ea_bcd_power_plant }
+	owner = { has_technology_researched = electrical_generation }
 	can_construct_building = building_power_plant
 	any_scope_building = { is_building_type = building_power_plant occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4321,12 +4374,14 @@ ea_build_new_power_plant = {
 	is_incorporated = yes
 	NOT = { has_building = building_power_plant }
 	NOT = { has_variable = ea_bcd_power_plant }
+	owner = { has_technology_researched = electrical_generation }
 	can_construct_building = building_power_plant
 }
 ea_build_grow_railway = {
 	is_incorporated = yes
 	has_building = building_railway
 	NOT = { has_variable = ea_bcd_railway }
+	owner = { has_technology_researched = railways }
 	can_construct_building = building_railway
 	any_scope_building = { is_building_type = building_railway occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4334,12 +4389,14 @@ ea_build_new_railway = {
 	is_incorporated = yes
 	NOT = { has_building = building_railway }
 	NOT = { has_variable = ea_bcd_railway }
+	owner = { has_technology_researched = railways }
 	can_construct_building = building_railway
 }
 ea_build_grow_rice_farm = {
 	is_incorporated = yes
 	has_building = building_rice_farm
 	NOT = { has_variable = ea_bcd_rice_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_rice_farm
 	any_scope_building = { is_building_type = building_rice_farm occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4347,12 +4404,14 @@ ea_build_new_rice_farm = {
 	is_incorporated = yes
 	NOT = { has_building = building_rice_farm }
 	NOT = { has_variable = ea_bcd_rice_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_rice_farm
 }
 ea_build_grow_rubber_plantation = {
 	is_incorporated = yes
 	has_building = building_rubber_plantation
 	NOT = { has_variable = ea_bcd_rubber_plantation }
+	owner = { has_technology_researched = rubber_mastication }
 	can_construct_building = building_rubber_plantation
 	any_scope_building = { is_building_type = building_rubber_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4360,12 +4419,14 @@ ea_build_new_rubber_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_rubber_plantation }
 	NOT = { has_variable = ea_bcd_rubber_plantation }
+	owner = { has_technology_researched = rubber_mastication }
 	can_construct_building = building_rubber_plantation
 }
 ea_build_grow_rye_farm = {
 	is_incorporated = yes
 	has_building = building_rye_farm
 	NOT = { has_variable = ea_bcd_rye_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_rye_farm
 	any_scope_building = { is_building_type = building_rye_farm occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4373,12 +4434,14 @@ ea_build_new_rye_farm = {
 	is_incorporated = yes
 	NOT = { has_building = building_rye_farm }
 	NOT = { has_variable = ea_bcd_rye_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_rye_farm
 }
 ea_build_grow_shipyard = {
 	is_incorporated = yes
 	has_building = building_shipyard
 	NOT = { has_variable = ea_bcd_shipyard }
+	owner = { has_technology_researched = navigation }
 	can_construct_building = building_shipyard
 	any_scope_building = { is_building_type = building_shipyard occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4386,12 +4449,14 @@ ea_build_new_shipyard = {
 	is_incorporated = yes
 	NOT = { has_building = building_shipyard }
 	NOT = { has_variable = ea_bcd_shipyard }
+	owner = { has_technology_researched = navigation }
 	can_construct_building = building_shipyard
 }
 ea_build_grow_silk_plantation = {
 	is_incorporated = yes
 	has_building = building_silk_plantation
 	NOT = { has_variable = ea_bcd_silk_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_silk_plantation
 	any_scope_building = { is_building_type = building_silk_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4399,12 +4464,14 @@ ea_build_new_silk_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_silk_plantation }
 	NOT = { has_variable = ea_bcd_silk_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_silk_plantation
 }
 ea_build_grow_steel_mill = {
 	is_incorporated = yes
 	has_building = building_steel_mill
 	NOT = { has_variable = ea_bcd_steel_mill }
+	owner = { has_technology_researched = steelworking }
 	can_construct_building = building_steel_mill
 	any_scope_building = { is_building_type = building_steel_mill occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4412,12 +4479,14 @@ ea_build_new_steel_mill = {
 	is_incorporated = yes
 	NOT = { has_building = building_steel_mill }
 	NOT = { has_variable = ea_bcd_steel_mill }
+	owner = { has_technology_researched = steelworking }
 	can_construct_building = building_steel_mill
 }
 ea_build_grow_sugar_plantation = {
 	is_incorporated = yes
 	has_building = building_sugar_plantation
 	NOT = { has_variable = ea_bcd_sugar_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_sugar_plantation
 	any_scope_building = { is_building_type = building_sugar_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4425,12 +4494,14 @@ ea_build_new_sugar_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_sugar_plantation }
 	NOT = { has_variable = ea_bcd_sugar_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_sugar_plantation
 }
 ea_build_grow_sulfur_mine = {
 	is_incorporated = yes
 	has_building = building_sulfur_mine
 	NOT = { has_variable = ea_bcd_sulfur_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_sulfur_mine
 	any_scope_building = { is_building_type = building_sulfur_mine occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4438,12 +4509,14 @@ ea_build_new_sulfur_mine = {
 	is_incorporated = yes
 	NOT = { has_building = building_sulfur_mine }
 	NOT = { has_variable = ea_bcd_sulfur_mine }
+	owner = { has_technology_researched = shaft_mining }
 	can_construct_building = building_sulfur_mine
 }
 ea_build_grow_synthetics_plant = {
 	is_incorporated = yes
 	has_building = building_synthetics_plant
 	NOT = { has_variable = ea_bcd_synthetics_plant }
+	owner = { has_technology_researched = aniline }
 	can_construct_building = building_synthetics_plant
 	any_scope_building = { is_building_type = building_synthetics_plant occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4451,12 +4524,14 @@ ea_build_new_synthetics_plant = {
 	is_incorporated = yes
 	NOT = { has_building = building_synthetics_plant }
 	NOT = { has_variable = ea_bcd_synthetics_plant }
+	owner = { has_technology_researched = aniline }
 	can_construct_building = building_synthetics_plant
 }
 ea_build_grow_tea_plantation = {
 	is_incorporated = yes
 	has_building = building_tea_plantation
 	NOT = { has_variable = ea_bcd_tea_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_tea_plantation
 	any_scope_building = { is_building_type = building_tea_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4464,12 +4539,14 @@ ea_build_new_tea_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_tea_plantation }
 	NOT = { has_variable = ea_bcd_tea_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_tea_plantation
 }
 ea_build_grow_textile_mill = {
 	is_incorporated = yes
 	has_building = building_textile_mill
 	NOT = { has_variable = ea_bcd_textile_mill }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_textile_mill
 	any_scope_building = { is_building_type = building_textile_mill occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4477,12 +4554,14 @@ ea_build_new_textile_mill = {
 	is_incorporated = yes
 	NOT = { has_building = building_textile_mill }
 	NOT = { has_variable = ea_bcd_textile_mill }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_textile_mill
 }
 ea_build_grow_tobacco_plantation = {
 	is_incorporated = yes
 	has_building = building_tobacco_plantation
 	NOT = { has_variable = ea_bcd_tobacco_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_tobacco_plantation
 	any_scope_building = { is_building_type = building_tobacco_plantation occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4490,12 +4569,14 @@ ea_build_new_tobacco_plantation = {
 	is_incorporated = yes
 	NOT = { has_building = building_tobacco_plantation }
 	NOT = { has_variable = ea_bcd_tobacco_plantation }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_tobacco_plantation
 }
 ea_build_grow_tooling_workshop = {
 	is_incorporated = yes
 	has_building = building_tooling_workshop
 	NOT = { has_variable = ea_bcd_tooling_workshop }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_tooling_workshop
 	any_scope_building = { is_building_type = building_tooling_workshop occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4503,12 +4584,14 @@ ea_build_new_tooling_workshop = {
 	is_incorporated = yes
 	NOT = { has_building = building_tooling_workshop }
 	NOT = { has_variable = ea_bcd_tooling_workshop }
+	owner = { has_technology_researched = manufacturies }
 	can_construct_building = building_tooling_workshop
 }
 ea_build_grow_vineyard = {
 	is_incorporated = yes
 	has_building = building_vineyard
 	NOT = { has_variable = ea_bcd_vineyard }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_vineyard
 	any_scope_building = { is_building_type = building_vineyard occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4516,12 +4599,14 @@ ea_build_new_vineyard = {
 	is_incorporated = yes
 	NOT = { has_building = building_vineyard }
 	NOT = { has_variable = ea_bcd_vineyard }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_vineyard
 }
 ea_build_grow_whaling_station = {
 	is_incorporated = yes
 	has_building = building_whaling_station
 	NOT = { has_variable = ea_bcd_whaling_station }
+	owner = { has_technology_researched = navigation }
 	can_construct_building = building_whaling_station
 	any_scope_building = { is_building_type = building_whaling_station occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4529,12 +4614,14 @@ ea_build_new_whaling_station = {
 	is_incorporated = yes
 	NOT = { has_building = building_whaling_station }
 	NOT = { has_variable = ea_bcd_whaling_station }
+	owner = { has_technology_researched = navigation }
 	can_construct_building = building_whaling_station
 }
 ea_build_grow_wheat_farm = {
 	is_incorporated = yes
 	has_building = building_wheat_farm
 	NOT = { has_variable = ea_bcd_wheat_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_wheat_farm
 	any_scope_building = { is_building_type = building_wheat_farm occupancy >= 0.8 weekly_profit > 0 }
 }
@@ -4542,17 +4629,20 @@ ea_build_new_wheat_farm = {
 	is_incorporated = yes
 	NOT = { has_building = building_wheat_farm }
 	NOT = { has_variable = ea_bcd_wheat_farm }
+	owner = { has_technology_researched = enclosure }
 	can_construct_building = building_wheat_farm
 }
 ea_build_local_railway = {
 	is_incorporated = yes
 	NOT = { has_variable = ea_bcd_railway }
+	owner = { has_technology_researched = railways }
 	can_construct_building = building_railway
 	sg:transportation = { OR = { state_goods_has_local_goods_shortage = yes state_goods_pricier > 0.25 } }
 }
 ea_build_local_power_plant = {
 	is_incorporated = yes
 	NOT = { has_variable = ea_bcd_power_plant }
+	owner = { has_technology_researched = electrical_generation }
 	can_construct_building = building_power_plant
 	sg:electricity = { OR = { state_goods_has_local_goods_shortage = yes state_goods_pricier > 0.25 } }
 }

@@ -256,6 +256,15 @@ def pm_can(building: str, method: str) -> str:
     return f"can_activate_production_method = {{ building_type = {building} production_method = {method} }}"
 
 
+def tech_checks(building: str, tables: dict) -> list[str]:
+    """The owner has researched every technology the building needs.
+
+    can_construct_building doesn't check technology, so without these lines
+    the mod could queue a building its owner can't build yet.
+    """
+    return [f"owner = {{ has_technology_researched = {t} }}" for t in tables["buildings"][building]["unlocking_technologies"]]
+
+
 def pm_set(building: str, method: str) -> str:
     return f"activate_production_method = {{ building_type = {building} production_method = {method} }}"
 
@@ -381,6 +390,8 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
         s.line("is_incorporated = yes")
         s.line(f"has_building = {b}")
         s.line(f"NOT = {{ has_variable = ea_bcd_{sb} }}")
+        for check in tech_checks(b, tables):
+            s.line(check)
         s.line(f"can_construct_building = {b}")
         s.line(
             f"any_scope_building = {{ is_building_type = {b} occupancy >= {STAFFED_OCCUPANCY} weekly_profit > 0 }}"
@@ -390,6 +401,8 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
         s.line("is_incorporated = yes")
         s.line(f"NOT = {{ has_building = {b} }}")
         s.line(f"NOT = {{ has_variable = ea_bcd_{sb} }}")
+        for check in tech_checks(b, tables):
+            s.line(check)
         s.line(f"can_construct_building = {b}")
         s.close()
     for g in LOCAL_BUILD_GOODS:
@@ -398,6 +411,8 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
             s.open(f"ea_build_local_{sb}")
             s.line("is_incorporated = yes")
             s.line(f"NOT = {{ has_variable = ea_bcd_{sb} }}")
+            for check in tech_checks(b, tables):
+                s.line(check)
             s.line(f"can_construct_building = {b}")
             s.line(
                 f"sg:{g} = {{ OR = {{ state_goods_has_local_goods_shortage = yes "

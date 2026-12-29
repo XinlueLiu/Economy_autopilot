@@ -59,6 +59,7 @@ exactly the "percentage" the player sets by hand today.
 | Queue a level, government pays | `start_building_construction = building_x` (state scope). Uses the country's construction points; queued, not instant | high |
 | Queue a level, investment pool pays | `start_privately_funded_building_construction = building_x` (state scope). Investors own the result | high |
 | Can this state take one more level? | `can_construct_building = building_x` (state), `can_queue_building_levels >= 1` (building) | high |
+| Has the owner the building's technology? | `owner = { has_technology_researched = tech_x }`, for each of the building's `unlocking_technologies`. `can_construct_building` doesn't check technology: a Workshop player saw a synthetics plant queued six months into an 1836 game, so every build check asks for it and the lint enforces it | high |
 | How full is the queue | `construction_queue_num_queued_levels`, `..._government_levels`, `..._private_levels`, `construction_queue_government_duration` (weeks) | high |
 | Is construction being wasted | `has_wasted_construction` | high |
 | Instant building (cheat-like) | `create_building = { building = X level = N activate_production_methods = { ... } }` | high, not used |

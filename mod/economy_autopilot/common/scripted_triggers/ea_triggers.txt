@@ -143,6 +143,7 @@ ea_admin_room = {
 # 500 states may take several levels at once.
 ea_admin_state = {
 	is_incorporated = yes
+	owner = { has_technology_researched = tech_bureaucracy }
 	can_construct_building = building_government_administration
 	OR = {
 		owner = { bureaucracy < -500 }
@@ -215,6 +216,7 @@ ea_build_room = {
 ea_construction_state = {
 	is_incorporated = yes
 	NOT = { has_variable = ea_bcd_construction_sector_cs }
+	owner = { has_technology_researched = urbanization }
 	can_construct_building = building_construction_sector
 }
 
@@ -250,5 +252,6 @@ ea_research_room = {
 ea_university_state = {
 	is_incorporated = yes
 	NOT = { has_variable = ea_bcd_university_uni }
+	owner = { has_technology_researched = academia }
 	can_construct_building = building_university
 }
