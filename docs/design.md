@@ -1,6 +1,6 @@
 # Economy Autopilot: feasibility and design
 
-Status: version 0.1.0 built (2026-12-21); see the README for what it does and
+Status: version 0.2.0 built (2026-12-29; 0.1.0 on 2026-12-21); see the README for what it does and
 what to check in game. This file keeps the feasibility findings. Target game
 version: Victoria 3 1.15.x. Written 2026-12-20.
 

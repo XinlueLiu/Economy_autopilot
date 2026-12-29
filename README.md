@@ -2,7 +2,7 @@
 
 A Victoria 3 mod (game 1.15) that runs your economy, so you can spend your
 time on diplomacy and war. It has nothing country-specific, so it works for
-any country and beside other mods. Version 0.1.0.
+any country and beside other mods. Version 0.2.0 (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## What it does
 
