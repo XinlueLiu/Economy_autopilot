@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "Yapay zekâ ülkeleri için de çalış: KAPALI (aç)",
  "Done": "Tamam",
  "Economy Autopilot: buildings": "Ekonomi Otopilotu: binalar",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Otopilotun hangi bina türlerini yükseltip inşa edebileceğini seçin. İnşaat sektörü, inşaat kuyruğunuz iki ay üst üste sınırdan uzun kaldığında, milyon kişi başına yaklaşık bir seviyeye kadar yeni seviyeler alır (Qing gibi çok büyük ülkelerde sınır yoktur); üniversiteler ise kâğıt ucuz, para yerinde ve araştırma okuryazarlığa göre belirlenen sınırın altındayken yeni seviyeler alır. Kışlalara, deniz üslerine ve anıtlara asla dokunulmaz.",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels, one in the queue at a time, while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Otopilotun hangi bina türlerini yükseltip inşa edebileceğini seçin. İnşaat sektörü, inşaat kuyruğunuz iki ay üst üste sınırdan uzun kaldığında, milyon kişi başına yaklaşık bir seviyeye kadar yeni seviyeler alır (Qing gibi çok büyük ülkelerde sınır yoktur); üniversiteler ise kuyrukta aynı anda yalnızca bir tane olacak şekilde, kâğıt ucuz, para yerinde ve araştırma okuryazarlığa göre belirlenen sınırın altındayken yeni seviyeler alır. Kışlalara, deniz üslerine ve anıtlara asla dokunulmaz.",
  "Factories: left to me (let the autopilot manage them)": "Fabrikalar: bende (otopilota bırak)",
  "Factories: managed by the autopilot (leave them to me)": "Fabrikalar: otopilotta (bana geri ver)",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "Çiftlikler, plantasyonlar, hayvan çiftlikleri: bende (otopilota bırak)",
@@ -43,5 +43,7 @@
  "Paid by: the government (switch to the investment pool)": "Ödeyen: hükümet (yatırım havuzuna geç)",
  "Cheaper government goods: off (change to mild)": "Daha ucuz devlet malları: kapalı (hafif yap)",
  "Cheaper government goods: mild, down to 10% below base price (change to strong)": "Daha ucuz devlet malları: hafif, taban fiyatın %10 altına kadar (güçlü yap)",
- "Cheaper government goods: strong, down to 25% below base price (change to off)": "Daha ucuz devlet malları: güçlü, taban fiyatın %25 altına kadar (kapat)"
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "Daha ucuz devlet malları: güçlü, taban fiyatın %25 altına kadar (kapat)",
+ "University pace: mild, at most one every 3 months, capped by population and literacy (change to normal)": "Üniversite hızı: hafif, en fazla 3 ayda bir, nüfus ve okuryazarlığa göre sınırlı (normal yap)",
+ "University pace: normal, one in the queue at a time (change to mild)": "Üniversite hızı: normal, kuyrukta aynı anda yalnızca bir tane (hafif yap)"
 }

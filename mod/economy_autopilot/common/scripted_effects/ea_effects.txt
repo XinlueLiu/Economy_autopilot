@@ -249,9 +249,27 @@ ea_queue_construction = {
 
 # Universities: one level a month while paper is cheap and available, money is
 # fine, the queue is under the limit and research is below the literacy-based
-# limit (ea_research_room). Most populous incorporated states first; each
-# state waits four months. Part of auto-build. The government pays.
+# limit (ea_research_room). Only one university waits in the queue or is built
+# at a time (ea_uni_pending, or one seen under construction). On the Mild pace
+# (ea_uni_mild) also at most one every three months, and no more levels than
+# about millions of people times literacy (ea_uni_under_cap). Most populous
+# incorporated states first; each state waits four months. Part of auto-build.
+# The government pays.
 ea_build_university = {
+	# The mod's note that a university is pending clears once one has been seen
+	# under construction and is no longer, or after 180 days.
+	if = {
+		limit = { ea_uni_under_construction = yes }
+		set_variable = { name = ea_uni_seen value = 1 }
+	}
+	else_if = {
+		limit = { has_variable = ea_uni_seen }
+		remove_variable = ea_uni_seen
+		if = {
+			limit = { has_variable = ea_uni_pending }
+			remove_variable = ea_uni_pending
+		}
+	}
 	if = {
 		limit = {
 			NOT = { has_variable = ea_build_off }
@@ -260,6 +278,29 @@ ea_build_university = {
 		if = {
 			limit = { ea_gov_queue_ok = no }
 			ea_log_uni_queue = yes
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_variable = ea_uni_pending
+					ea_uni_under_construction = yes
+				}
+			}
+			ea_log_uni_pending = yes
+		}
+		else_if = {
+			limit = {
+				has_variable = ea_uni_mild
+				has_variable = ea_uni_wait
+			}
+			ea_log_uni_wait = yes
+		}
+		else_if = {
+			limit = {
+				has_variable = ea_uni_mild
+				ea_uni_under_cap = no
+			}
+			ea_log_uni_cap = yes
 		}
 		else_if = {
 			limit = { ea_research_room = no }
@@ -297,11 +338,21 @@ ea_build_university = {
 	}
 }
 
-# State scope: queue one university level; the state waits 120 days.
+# State scope: queue one university level; the state waits 120 days. The
+# country notes it as pending (no other until it's built, 180 days at most)
+# and starts the three-month wait the Mild pace uses.
 ea_queue_university = {
 	start_building_construction = building_university
 	set_variable = { name = ea_bcd_university_uni value = 1 days = 120 }
-	owner = { ea_log_uni_queued = yes }
+	owner = {
+		set_variable = { name = ea_uni_pending value = 1 days = 180 }
+		set_variable = { name = ea_uni_wait value = 1 days = 90 }
+		if = {
+			limit = { has_variable = ea_uni_seen }
+			remove_variable = ea_uni_seen
+		}
+		ea_log_uni_queued = yes
+	}
 }
 
 # School funding: once you have the schools institution (an education law),

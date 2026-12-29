@@ -139,3 +139,32 @@ class PushRoomTest(unittest.TestCase):
         self.assertIn("construction_queue_government_duration < 13", room)
         self.assertIn("NOT = { has_variable = ea_push_done }", room)
 
+
+class UniversityRuleTest(unittest.TestCase):
+    def section(self, name):
+        body = (MOD / "common/scripted_effects/ea_effects.txt").read_text(encoding="utf-8")
+        section = body[body.index(f"{name} = {{"):]
+        return section[: section.index("\n}\n")]
+
+    def test_one_in_the_queue_at_a_time(self):
+        text = self.section("ea_build_university")
+        pending = text.index("has_variable = ea_uni_pending\n\t\t\t\t\tea_uni_under_construction = yes")
+        self.assertLess(pending, text.index("ea_queue_university = yes"))
+
+    def test_mild_adds_the_wait_and_the_cap(self):
+        text = self.section("ea_build_university")
+        self.assertIn("has_variable = ea_uni_mild\n\t\t\t\thas_variable = ea_uni_wait", text)
+        self.assertIn("has_variable = ea_uni_mild\n\t\t\t\tea_uni_under_cap = no", text)
+        self.assertLess(text.index("ea_uni_under_cap = no"), text.index("ea_queue_university = yes"))
+
+    def test_queueing_sets_the_note_and_the_wait(self):
+        text = self.section("ea_queue_university")
+        self.assertIn("set_variable = { name = ea_uni_pending value = 1 days = 180 }", text)
+        self.assertIn("set_variable = { name = ea_uni_wait value = 1 days = 90 }", text)
+
+    def test_note_clears_after_the_build_is_seen_and_gone(self):
+        text = self.section("ea_build_university")
+        start = text[: text.index("ea_manage_universities")]
+        self.assertIn("set_variable = { name = ea_uni_seen value = 1 }", start)
+        self.assertIn("remove_variable = ea_uni_pending", start)
+

@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "AI国家でも実行：オフ（オンにする）",
  "Done": "完了",
  "Economy Autopilot: buildings": "経済オートパイロット：建物",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "オートパイロットがアップグレードと建設をしてよい建物の種類を選びます。建設キューが二か月続けて上限より長いときは建設部門を増築します（人口百万人あたり約一レベルまで。清のような非常に大きな国には上限なし）。紙が安く、資金が健全で、研究が識字率で決まる上限を下回っている間は大学を増築します。兵舎、海軍基地、記念碑には決して手を触れません。",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels, one in the queue at a time, while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "オートパイロットがアップグレードと建設をしてよい建物の種類を選びます。建設キューが二か月続けて上限より長いときは建設部門を増築します（人口百万人あたり約一レベルまで。清のような非常に大きな国には上限なし）。紙が安く、資金が健全で、研究が識字率で決まる上限を下回っている間は大学を増築します（キューに入るのは一度に一つだけ）。兵舎、海軍基地、記念碑には決して手を触れません。",
  "Factories: left to me (let the autopilot manage them)": "工場：自分で管理（オートパイロットに任せる）",
  "Factories: managed by the autopilot (leave them to me)": "工場：オートパイロットが管理（自分の管理に戻す）",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "農場・プランテーション・牧場：自分で管理（オートパイロットに任せる）",
@@ -43,5 +43,7 @@
  "Paid by: the government (switch to the investment pool)": "費用負担：政府（投資プールに切り替え）",
  "Cheaper government goods: off (change to mild)": "政府用品の値下げ：オフ（弱めに変更）",
  "Cheaper government goods: mild, down to 10% below base price (change to strong)": "政府用品の値下げ：弱め、基準価格より10%下まで（強めに変更）",
- "Cheaper government goods: strong, down to 25% below base price (change to off)": "政府用品の値下げ：強め、基準価格より25%下まで（オフに変更）"
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "政府用品の値下げ：強め、基準価格より25%下まで（オフに変更）",
+ "University pace: mild, at most one every 3 months, capped by population and literacy (change to normal)": "大学建設のペース：控えめ、最大3か月に一つ、人口と識字率で上限あり（通常に変更）",
+ "University pace: normal, one in the queue at a time (change to mild)": "大学建設のペース：通常、キューには一度に一つだけ（控えめに変更）"
 }

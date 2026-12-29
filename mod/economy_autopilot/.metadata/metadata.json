@@ -1,7 +1,7 @@
 {
   "name": "Economy Autopilot / 经济托管",
   "id": "economy_autopilot",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "supported_game_version": "1.15.*",
   "short_description": "Runs your economy: better production methods where inputs allow, new buildings for short goods, construction sector, universities, bureaucracy and school funding. Player countries only by default.",
   "tags": ["Economy", "Gameplay"],

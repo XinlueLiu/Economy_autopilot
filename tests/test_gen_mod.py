@@ -287,6 +287,28 @@ class ConstructionCapTest(unittest.TestCase):
         self.assertNotIn("electricity", welded)  # priced per state
 
 
+class UniversityPaceTest(unittest.TestCase):
+    TRIGGERS = gen_mod.outputs(TABLES)[gen_mod.MOD / "common/scripted_triggers/ea_generated_triggers.txt"]
+
+    def test_cap_is_about_people_times_literacy(self):
+        self.assertEqual(gen_mod.university_cap(12, 15, 0.4), 6)  # Prussia 1836: 14.5M, 47%
+        self.assertEqual(gen_mod.university_cap(0, 1, 0.0), 1)  # never below one
+        self.assertEqual(gen_mod.university_cap(400, None, 0.0), 25)  # Qing-sized, low literacy
+
+    def test_cap_trigger_covers_every_band(self):
+        cap = self.TRIGGERS[self.TRIGGERS.index("ea_uni_under_cap = {"):]
+        cap = cap[: cap.index("\n}\n")]
+        self.assertEqual(cap.count("AND = { "), len(gen_mod.UNI_POP_BANDS_M) * 10)
+        self.assertIn("total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.4 "
+                      "literacy_rate < 0.5 country_has_building_type_levels = "
+                      "{ target = bt:building_university value < 6 }", cap)
+
+    def test_setting_defaults_to_normal(self):
+        menu = next(m for m in gen_mod.settings_menus() if m.number == gen_mod.CONSTRUCTION)
+        normal = next(o for o in menu.options if o.en.startswith("University pace: normal"))
+        self.assertEqual(normal.shown, ["NOT = { has_variable = ea_uni_mild }"])
+
+
 class PictureTest(unittest.TestCase):
     def test_picks_a_factory_and_skips_unhappy_scenes(self):
         pics = {"media_aliases": ["unspecific_factory_fire", "europenorthamerica_factory_workers", "unspecific_trains"]}

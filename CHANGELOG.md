@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 (2026-12-29)
+
+- Universities: only one waits in the queue or is built at a time, so the
+  early game isn't spent on six or eight of them at once.
+- New University pace setting (construction menu). Normal, the default, is
+  the rule above. Mild also waits at least 3 months between universities and
+  stops at about millions of people times literacy in university levels
+  (about 6 for Prussia in 1836).
+
 ## 0.2.0 (2026-12-29)
 
 Fixes:

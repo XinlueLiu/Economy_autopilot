@@ -5223,3 +5223,191 @@ ea_cs_inputs_ok = {
 		AND = { has_technology_researched = arc_welding NOT = { ea_bad_copper = yes } NOT = { ea_bad_explosives = yes } NOT = { ea_bad_glass = yes } NOT = { ea_bad_steel = yes } NOT = { ea_bad_tools = yes } }  # pm_arc_welded_buildings
 	}
 }
+
+# Universities, Mild pace. Country scope: under about millions of people times
+# literacy in university levels. Only one can be queued at a time, so finished
+# levels are all this needs to count.
+ea_uni_under_cap = {
+	OR = {
+		AND = { total_population < 1000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population < 1000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 1000000 total_population < 2000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 2000000 total_population < 3000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 3000000 total_population < 5000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 4 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 4 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 4 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 5 } }
+		AND = { total_population >= 5000000 total_population < 7000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 4 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 5 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 7 } }
+		AND = { total_population >= 7000000 total_population < 10000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 8 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 4 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 5 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 7 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 8 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 9 } }
+		AND = { total_population >= 10000000 total_population < 12000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 10 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 5 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 7 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 9 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 10 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 11 } }
+		AND = { total_population >= 12000000 total_population < 15000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 13 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 4 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 8 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 10 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 11 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 13 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 15 } }
+		AND = { total_population >= 15000000 total_population < 20000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 17 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 1 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 4 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 9 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 11 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 14 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 16 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 19 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 21 } }
+		AND = { total_population >= 20000000 total_population < 30000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 24 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 2 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 10 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 14 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 18 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 22 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 26 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 30 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 34 } }
+		AND = { total_population >= 30000000 total_population < 50000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 38 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 3 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 9 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 16 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 22 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 28 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 34 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 41 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 47 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 53 } }
+		AND = { total_population >= 50000000 total_population < 75000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 59 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 4 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 13 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 22 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 31 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 39 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 48 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 57 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 66 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 74 } }
+		AND = { total_population >= 75000000 total_population < 100000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 83 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 6 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 19 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 31 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 44 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 56 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 69 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 81 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 94 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 106 } }
+		AND = { total_population >= 100000000 total_population < 150000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 119 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 9 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 26 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 44 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 61 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 79 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 96 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 114 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 131 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 149 } }
+		AND = { total_population >= 150000000 total_population < 200000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 166 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 12 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 38 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 62 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 88 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 112 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 138 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 162 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 188 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 213 } }
+		AND = { total_population >= 200000000 total_population < 300000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 238 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 18 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 53 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 88 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 122 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 158 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 193 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 228 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 262 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 298 } }
+		AND = { total_population >= 300000000 total_population < 400000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 332 } }
+		AND = { total_population >= 400000000 literacy_rate < 0.1 country_has_building_type_levels = { target = bt:building_university value < 25 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.1 literacy_rate < 0.2 country_has_building_type_levels = { target = bt:building_university value < 75 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.2 literacy_rate < 0.3 country_has_building_type_levels = { target = bt:building_university value < 125 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.3 literacy_rate < 0.4 country_has_building_type_levels = { target = bt:building_university value < 175 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.4 literacy_rate < 0.5 country_has_building_type_levels = { target = bt:building_university value < 225 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.5 literacy_rate < 0.6 country_has_building_type_levels = { target = bt:building_university value < 275 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.6 literacy_rate < 0.7 country_has_building_type_levels = { target = bt:building_university value < 325 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.7 literacy_rate < 0.8 country_has_building_type_levels = { target = bt:building_university value < 375 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.8 literacy_rate < 0.9 country_has_building_type_levels = { target = bt:building_university value < 425 } }
+		AND = { total_population >= 400000000 literacy_rate >= 0.9 country_has_building_type_levels = { target = bt:building_university value < 475 } }
+	}
+}

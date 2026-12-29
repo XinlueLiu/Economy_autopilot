@@ -9524,6 +9524,12 @@ ea_log_admin_queued = {
 }
 ea_log_uni_queued = {
 }
+ea_log_uni_pending = {
+}
+ea_log_uni_wait = {
+}
+ea_log_uni_cap = {
+}
 ea_log_school_up = {
 }
 ea_log_school_down = {

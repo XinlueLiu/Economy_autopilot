@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "Działaj też dla krajów SI: WYŁ. (włącz)",
  "Done": "Gotowe",
  "Economy Autopilot: buildings": "Autopilot gospodarki: budynki",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Wybierz, które rodzaje budynków autopilot może ulepszać i budować. Sektor budowlany dostaje nowe poziomy, gdy kolejka budowy jest dłuższa niż limit przez dwa miesiące z rzędu, do około jednego poziomu na milion mieszkańców (bez limitu dla bardzo dużych krajów, takich jak Qing); uniwersytety dostają nowe poziomy, dopóki papier jest tani, finanse są w porządku, a badania są poniżej limitu wyznaczonego przez alfabetyzację. Koszary, bazy morskie i pomniki nigdy nie są ruszane.",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels, one in the queue at a time, while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Wybierz, które rodzaje budynków autopilot może ulepszać i budować. Sektor budowlany dostaje nowe poziomy, gdy kolejka budowy jest dłuższa niż limit przez dwa miesiące z rzędu, do około jednego poziomu na milion mieszkańców (bez limitu dla bardzo dużych krajów, takich jak Qing); uniwersytety dostają nowe poziomy, po jednym naraz w kolejce, dopóki papier jest tani, finanse są w porządku, a badania są poniżej limitu wyznaczonego przez alfabetyzację. Koszary, bazy morskie i pomniki nigdy nie są ruszane.",
  "Factories: left to me (let the autopilot manage them)": "Fabryki: zarządzam ja (oddaj autopilotowi)",
  "Factories: managed by the autopilot (leave them to me)": "Fabryki: zarządza autopilot (zwróć mi)",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "Farmy, plantacje, rancza: zarządzam ja (oddaj autopilotowi)",
@@ -43,5 +43,7 @@
  "Paid by: the government (switch to the investment pool)": "Płaci: rząd (przełącz na pulę inwestycyjną)",
  "Cheaper government goods: off (change to mild)": "Tańsze dobra rządowe: wyłączone (zmień na łagodnie)",
  "Cheaper government goods: mild, down to 10% below base price (change to strong)": "Tańsze dobra rządowe: łagodnie, do 10% poniżej ceny bazowej (zmień na mocno)",
- "Cheaper government goods: strong, down to 25% below base price (change to off)": "Tańsze dobra rządowe: mocno, do 25% poniżej ceny bazowej (zmień na wyłączone)"
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "Tańsze dobra rządowe: mocno, do 25% poniżej ceny bazowej (zmień na wyłączone)",
+ "University pace: mild, at most one every 3 months, capped by population and literacy (change to normal)": "Tempo uniwersytetów: łagodne, najwyżej jeden co 3 miesiące, z limitem według ludności i alfabetyzacji (zmień na normalne)",
+ "University pace: normal, one in the queue at a time (change to mild)": "Tempo uniwersytetów: normalne, po jednym naraz w kolejce (zmień na łagodne)"
 }

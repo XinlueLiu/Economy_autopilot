@@ -23,6 +23,7 @@ it (the window reopens so you see the new value).
 | Building speed, queue limit, who pays | Wait while the queue it pays into (government, or private if the investment pool pays) is over 13, 26 or 52 weeks (or holds 60 government levels); an empty queue always passes. Applies to every government-paid feature | 26 |
 | Building speed, queue limit, who pays | Paid by the government or the investment pool | government |
 | Building speed, queue limit, who pays | Cheaper government goods: off, Mild (down to 10% below base) or Strong (down to 25% below base) | off |
+| Building speed, queue limit, who pays | University pace: Normal (one in the queue at a time) or Mild (also at most one every 3 months, and no more levels than about millions of people times literacy) | Normal |
 
 A production method you change by hand is always left alone from then on.
 
@@ -36,7 +37,8 @@ Auto-build also pauses while money is short: while you are taking loans or
 in default, or while you lose money each week and your gold reserves would
 cover that loss for less than about a year. Smart upgrades and the bureaucracy top-up keep running.
 Barracks, naval bases, trade centers and monuments are never touched.
-Universities get one new level a month (government paid) while paper is
+Universities get one new level a month (government paid), with only one
+waiting in the queue or being built at a time, while paper is
 available at most 35% above base, money is fine, the queue is under the
 limit and weekly research is below a limit set by literacy (under 100 below
 20% literacy, 150 below 40%, 250 below 60%, 450 above), most populous states
@@ -207,7 +209,12 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
     law's maximum; error.log would name either. The mod raises one level at
     most every six months, so at worst it tries once per six months at the
     maximum.
-12. **University limit.** Victoria 3's research cap isn't readable from
+12. **University limit.** One at a time reads a university's
+    `is_under_construction` (still to confirm: whether a level that is queued
+    but not started counts); the mod also keeps its own note for 180 days
+    after queuing one, cleared once it has seen that university built. The
+    Mild cap uses the same building-level count as the construction sector
+    cap. The research limit: Victoria 3's research cap isn't readable from
     script, so the literacy tiers above stand in for it, reading
     `literacy_rate` as a fraction (0.2 = 20%) and `country_innovation` as
     weekly research. If universities stop far too early or never stop, these

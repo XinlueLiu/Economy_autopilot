@@ -197,16 +197,26 @@ ea_settings.3 = {
 	}
 	option = {
 		name = ea_settings.3.o9
+		trigger = { has_variable = ea_uni_mild }
+		hidden_effect = { remove_variable = ea_uni_mild trigger_event = { id = ea_settings.3 popup = yes } }
+	}
+	option = {
+		name = ea_settings.3.o10
+		trigger = { NOT = { has_variable = ea_uni_mild } }
+		hidden_effect = { set_variable = { name = ea_uni_mild value = 1 } trigger_event = { id = ea_settings.3 popup = yes } }
+	}
+	option = {
+		name = ea_settings.3.o11
 		trigger = { has_variable = ea_fund_private }
 		hidden_effect = { remove_variable = ea_fund_private trigger_event = { id = ea_settings.3 popup = yes } }
 	}
 	option = {
-		name = ea_settings.3.o10
+		name = ea_settings.3.o12
 		trigger = { NOT = { has_variable = ea_fund_private } }
 		hidden_effect = { set_variable = { name = ea_fund_private value = 1 } trigger_event = { id = ea_settings.3 popup = yes } }
 	}
 	option = {
-		name = ea_settings.3.o11
+		name = ea_settings.3.o13
 		default_option = yes
 		hidden_effect = { trigger_event = { id = ea_settings.1 popup = yes } }
 	}

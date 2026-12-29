@@ -301,6 +301,17 @@ ea_research_room = {
 	}
 }
 
+# A university level is being built somewhere in the country. Still to
+# confirm in game: whether a level that is queued but not started counts.
+ea_uni_under_construction = {
+	any_scope_state = {
+		any_scope_building = {
+			is_building_type = building_university
+			is_under_construction = yes
+		}
+	}
+}
+
 # State scope: a state that can take one more university level.
 ea_university_state = {
 	is_incorporated = yes

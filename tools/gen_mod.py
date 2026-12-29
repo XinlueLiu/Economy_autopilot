@@ -103,6 +103,13 @@ CS_POP_BANDS = (
     (40_000_000, 30),
     (80_000_000, 50),
 )
+# Universities on the Mild pace: levels allowed, about millions of people
+# times literacy, at least 1. Population and literacy are read in bands; each
+# band uses its middle values.
+UNI_POP_BANDS_M = (0, 1, 2, 3, 5, 7, 10, 12, 15, 20, 30, 50, 75, 100, 150, 200, 300, 400)
+UNI_TOP_POP_M = 500  # middle value used above the last bound
+UNI_LITERACY_STEP = 0.1
+
 # The rest of the rule (two monthly checks in a row, recent levels counted for
 # 180 days) is hand-written in ea_effects.txt, ea_build_construction.
 
@@ -539,7 +546,44 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
     _write_push_triggers(s, tables, managed, prods)
     s.line()
     _write_construction_triggers(s, tables)
+    s.line()
+    _write_university_triggers(s)
     return HEADER + s.text()
+
+
+def university_cap(pop_low_m: float, pop_high_m: float | None, lit_low: float) -> int:
+    """Levels allowed for one population and literacy band, from its middle values."""
+    pop_mid = UNI_TOP_POP_M if pop_high_m is None else (pop_low_m + pop_high_m) / 2
+    lit_mid = lit_low + UNI_LITERACY_STEP / 2
+    return max(1, round(pop_mid * lit_mid))
+
+
+def _write_university_triggers(s: "Script") -> None:
+    s.line("# Universities, Mild pace. Country scope: under about millions of people times")
+    s.line("# literacy in university levels. Only one can be queued at a time, so finished")
+    s.line("# levels are all this needs to count.")
+    uni = f"bt:{UNIVERSITY_BUILDING}"
+    s.open("ea_uni_under_cap")
+    s.open("OR")
+    bounds = list(UNI_POP_BANDS_M) + [None]
+    steps = round(1 / UNI_LITERACY_STEP)
+    for low, high in zip(bounds[:-1], bounds[1:]):
+        for i in range(steps):
+            lit_low = round(i * UNI_LITERACY_STEP, 2)
+            parts = []
+            if low:
+                parts.append(f"total_population >= {int(low * 1_000_000)}")
+            if high is not None:
+                parts.append(f"total_population < {int(high * 1_000_000)}")
+            if i:
+                parts.append(f"literacy_rate >= {lit_low}")
+            if i < steps - 1:
+                parts.append(f"literacy_rate < {round(lit_low + UNI_LITERACY_STEP, 2)}")
+            cap = university_cap(low, high, lit_low)
+            parts.append(f"country_has_building_type_levels = {{ target = {uni} value < {cap} }}")
+            s.line("AND = { " + " ".join(parts) + " }")
+    s.close()
+    s.close()
 
 
 def _write_push_triggers(s: "Script", tables: dict, managed: dict[str, str], prods: dict[str, list[str]]) -> None:
@@ -647,6 +691,9 @@ LOG_MESSAGES = {
     "push_queued": "cheaper government goods: queued a level",
     "admin_queued": "queued government administration",
     "uni_queued": "queued a university level",
+    "uni_pending": "universities: one is still waiting or being built",
+    "uni_wait": "universities: mild pace, less than 3 months since the last one",
+    "uni_cap": "universities: mild pace, at the cap for population and literacy",
     "school_up": "schools: raised investment one level",
     "school_down": "schools: lowered investment one level, bureaucracy is short",
     "uni_enough": "universities: research is at the literacy-based limit, no new level",
@@ -1053,11 +1100,11 @@ def settings_menus() -> list[Menu]:
         ("Choose which kinds of building the autopilot may upgrade and build. The construction sector "
          "gets new levels while your construction queue stays longer than the limit two months in a row, "
          "up to about one level per million people (no limit for very large countries such as Qing); universities "
-         "get new levels while paper is cheap, money is fine and research is below a limit set by literacy. "
+         "get new levels, one in the queue at a time, while paper is cheap, money is fine and research is below a limit set by literacy. "
          "Barracks, naval bases and monuments are never touched.",
          "选择经济托管可以升级和建造哪些建筑。建造队列连续两个月超过上限时，会增建建造部门，"
          "上限约为每百万人口一级（清朝这样人口极多的国家不设上限）；"
-         "纸张充足、资金正常且研究速度低于识字率决定的上限时，会增建大学。"
+         "纸张充足、资金正常且研究速度低于识字率决定的上限时，会增建大学（队列中同时只有一所）。"
          "兵营、海军基地和奇观永远不会被改动。"),
         building_options + [Option([], [], MAIN, back_en, back_zh, default=True)],
     )
@@ -1112,6 +1159,11 @@ def settings_menus() -> list[Menu]:
         _three_way("rate", ["1", "3", "6"], "3", CONSTRUCTION, speed_en, speed_zh)
         + _three_way("queue", ["13", "26", "52"], "26", CONSTRUCTION, queue_en, queue_zh)
         + _three_way("push", ["off", "mild", "strong"], "off", CONSTRUCTION, push_en, push_zh)
+        + _switch("ea_uni_mild", CONSTRUCTION,
+                  ("University pace: mild, at most one every 3 months, capped by population and literacy (change to normal)",
+                   "大学建设节奏：温和，最多每3个月一所，按人口和识字率设上限（改为正常）"),
+                  ("University pace: normal, one in the queue at a time (change to mild)",
+                   "大学建设节奏：正常，队列中同时只有一所（改为温和）"))
         + _switch("ea_fund_private", CONSTRUCTION,
                   ("Paid by: investment pool (switch to the government)", "出资方：投资池（点击改为政府）"),
                   ("Paid by: the government (switch to the investment pool)", "出资方：政府（点击改为投资池）"))

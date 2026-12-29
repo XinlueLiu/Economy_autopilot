@@ -17,7 +17,7 @@
  "Also run for AI countries: OFF (turn on)": "Работать и для стран ИИ: ВЫКЛ (включить)",
  "Done": "Готово",
  "Economy Autopilot: buildings": "Автопилот экономики: здания",
- "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Выберите, какие виды зданий автопилот может улучшать и строить. Строительный сектор получает новые уровни, когда очередь строительства длиннее предела два месяца подряд, примерно до одного уровня на миллион жителей (без предела для очень крупных стран вроде Цин); университеты получают новые уровни, пока бумага дешёвая, с деньгами всё в порядке, а исследования ниже предела, заданного грамотностью. Казармы, военно-морские базы и монументы он никогда не трогает.",
+ "Choose which kinds of building the autopilot may upgrade and build. The construction sector gets new levels while your construction queue stays longer than the limit two months in a row, up to about one level per million people (no limit for very large countries such as Qing); universities get new levels, one in the queue at a time, while paper is cheap, money is fine and research is below a limit set by literacy. Barracks, naval bases and monuments are never touched.": "Выберите, какие виды зданий автопилот может улучшать и строить. Строительный сектор получает новые уровни, когда очередь строительства длиннее предела два месяца подряд, примерно до одного уровня на миллион жителей (без предела для очень крупных стран вроде Цин); университеты получают новые уровни по одному в очереди, пока бумага дешёвая, с деньгами всё в порядке, а исследования ниже предела, заданного грамотностью. Казармы, военно-морские базы и монументы он никогда не трогает.",
  "Factories: left to me (let the autopilot manage them)": "Фабрики: управляю я (отдать автопилоту)",
  "Factories: managed by the autopilot (leave them to me)": "Фабрики: управляет автопилот (вернуть мне)",
  "Farms, plantations, ranches: left to me (let the autopilot manage them)": "Фермы, плантации, ранчо: управляю я (отдать автопилоту)",
@@ -43,5 +43,7 @@
  "Paid by: the government (switch to the investment pool)": "Платит: государство (переключить на инвестиционный фонд)",
  "Cheaper government goods: off (change to mild)": "Удешевление госзакупок: выкл. (изменить на «мягко»)",
  "Cheaper government goods: mild, down to 10% below base price (change to strong)": "Удешевление госзакупок: мягко, до 10% ниже базовой цены (изменить на «сильно»)",
- "Cheaper government goods: strong, down to 25% below base price (change to off)": "Удешевление госзакупок: сильно, до 25% ниже базовой цены (изменить на «выкл.»)"
+ "Cheaper government goods: strong, down to 25% below base price (change to off)": "Удешевление госзакупок: сильно, до 25% ниже базовой цены (изменить на «выкл.»)",
+ "University pace: mild, at most one every 3 months, capped by population and literacy (change to normal)": "Темп университетов: мягкий, не чаще одного раза в 3 месяца, с пределом по населению и грамотности (изменить на «обычный»)",
+ "University pace: normal, one in the queue at a time (change to mild)": "Темп университетов: обычный, в очереди по одному (изменить на «мягкий»)"
 }
