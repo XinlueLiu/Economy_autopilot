@@ -78,6 +78,11 @@ UNIVERSITY_BUILDING = "building_university"
 # Local goods are priced per state; build their producers state by state.
 LOCAL_BUILD_GOODS = ("transportation", "electricity")
 
+# Goods whose price jumps in a war. While at war the mod only grows existing,
+# staffed, profitable producers of these; it starts no new ones, which would
+# be finished after the war and lose money.
+MILITARY_GOODS = ("ammunition", "artillery", "small_arms")
+
 
 @dataclass
 class Group:
@@ -265,6 +270,36 @@ def tech_checks(building: str, tables: dict) -> list[str]:
     return [f"owner = {{ has_technology_researched = {t} }}" for t in tables["buildings"][building]["unlocking_technologies"]]
 
 
+def pm_allowed(building: str, method: str, tables: dict) -> str:
+    """The game's check, plus the method's technologies and banning laws.
+
+    can_construct_building turned out not to check technology, so the mod
+    doesn't rely on can_activate_production_method to check technology or laws
+    either. The words stay in one line so they land in the same block.
+    """
+    info = tables["production_methods"][method]
+    checks = [pm_can(building, method)]
+    checks += [f"owner = {{ has_technology_researched = {t} }}" for t in info["unlocking_technologies"]]
+    checks += [f"owner = {{ NOT = {{ has_law = law_type:{law} }} }}" for law in info["disallowing_laws"]]
+    return " ".join(checks)
+
+
+def base_method(building: str, tables: dict) -> str:
+    """The first method of the building's first group, which a new building runs."""
+    first = tables["buildings"][building]["production_method_groups"][0]
+    return tables["production_method_groups"][first]["production_methods"][0]
+
+
+def base_inputs(building: str, tables: dict) -> list[str]:
+    """Traded goods a new building of this type consumes."""
+    return new_inputs(tables, base_method(building, tables), None)
+
+
+def rival_producers(building: str, prods: dict[str, list[str]]) -> list[str]:
+    """Other managed buildings that make one of the goods this building is built for."""
+    return sorted({b for bs in prods.values() if building in bs for b in bs} - {building})
+
+
 def pm_set(building: str, method: str) -> str:
     return f"activate_production_method = {{ building_type = {building} production_method = {method} }}"
 
@@ -298,6 +333,9 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
                 continue
             for m in group.methods:
                 used_goods.update(new_inputs(tables, m, None))
+    for bs in prods.values():
+        for b in bs:
+            used_goods.update(base_inputs(b, tables))
 
     s.line("# Goods. State scope: ea_ok_X (fine to start using more), ea_bad_X (running short).")
     s.line("# Country or state scope: ea_short_X (worth building more of).")
@@ -372,7 +410,7 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
                 s.line(pm_active(b, current))
                 s.open("OR")
                 for target, needs in targets:
-                    checks = " ".join([pm_can(b, target)] + [f"ea_ok_{g} = yes" for g in needs])
+                    checks = " ".join([pm_allowed(b, target, tables)] + [f"ea_ok_{g} = yes" for g in needs])
                     s.line(f"AND = {{ {checks} }}")
                 s.close()
                 s.close()
@@ -400,6 +438,14 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
         s.open(f"ea_build_new_{sb}")
         s.line("is_incorporated = yes")
         s.line(f"NOT = {{ has_building = {b} }}")
+        # A state that already has another building for the same good grows
+        # that one when it pays; a second kind would split the state's land.
+        for rival in rival_producers(b, prods):
+            s.line(f"NOT = {{ has_building = {rival} }}")
+        # Its own inputs must be available, or it competes for the short input
+        # that made the good expensive in the first place.
+        for g in base_inputs(b, tables):
+            s.line(f"NOT = {{ ea_bad_{g} = yes }}")
         s.line(f"NOT = {{ has_variable = ea_bcd_{sb} }}")
         for check in tech_checks(b, tables):
             s.line(check)
@@ -410,6 +456,8 @@ def write_triggers(tables: dict, managed: dict[str, str], prods: dict[str, list[
             sb = short(b)
             s.open(f"ea_build_local_{sb}")
             s.line("is_incorporated = yes")
+            for g2 in base_inputs(b, tables):
+                s.line(f"NOT = {{ ea_bad_{g2} = yes }}")
             s.line(f"NOT = {{ has_variable = ea_bcd_{sb} }}")
             for check in tech_checks(b, tables):
                 s.line(check)
@@ -513,7 +561,7 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
                 first = True
                 for target in lower:
                     needs = new_inputs(tables, target, base)
-                    checks = " ".join([pm_can(b, target)] + [f"NOT = {{ ea_bad_{g} = yes }}" for g in needs])
+                    checks = " ".join([pm_allowed(b, target, tables)] + [f"NOT = {{ ea_bad_{g} = yes }}" for g in needs])
                     s.open("if" if first else "else_if")
                     s.line(f"limit = {{ {checks} }}")
                     s.line(pm_set(b, target))
@@ -521,7 +569,7 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
                     s.close()
                     first = False
                 s.open("if" if first else "else_if")
-                s.line(f"limit = {{ {pm_can(b, base)} }}")
+                s.line(f"limit = {{ {pm_allowed(b, base, tables)} }}")
                 s.line(pm_set(b, base))
                 s.line(f"set_variable = {{ name = {record_var(group)} value = 0 }}")
                 s.close()
@@ -552,7 +600,7 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
                 s.line(f"limit = {{ {pm_active(b, current)} }}")
                 first = True
                 for target, needs in targets:
-                    checks = " ".join([pm_can(b, target)] + [f"ea_ok_{g} = yes" for g in needs])
+                    checks = " ".join([pm_allowed(b, target, tables)] + [f"ea_ok_{g} = yes" for g in needs])
                     s.open("if" if first else "else_if")
                     s.line(f"limit = {{ {checks} }}")
                     s.line(pm_set(b, target))
@@ -574,6 +622,18 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
         if not groups:
             continue
         s.line(f"if = {{ limit = {{ has_building = {b} owner = {{ ea_manage_{cat} = yes }} }} ea_revert_{short(b)} = yes }}")
+        # A record of a method that is no longer active and can no longer be
+        # used (a new law banned it, and the game moved the building off it)
+        # would make the group look hand-set for good; drop it so the mod
+        # manages the group again. An active method keeps its record, in case
+        # the game's check says no for a method that is already running.
+        for g in groups:
+            for i, m in enumerate(g.methods):
+                s.line(
+                    f"if = {{ limit = {{ has_building = {b} has_variable = {record_var(g)} var:{record_var(g)} = {i} "
+                    f"NOT = {{ {pm_active(b, m)} }} NOT = {{ AND = {{ {pm_allowed(b, m, tables)} }} }} }} "
+                    f"remove_variable = {record_var(g)} }}"
+                )
         # A record left from a building that is gone (destroyed, or the state
         # changed hands) would make a new building look hand-set; drop it.
         for g in groups:
@@ -635,8 +695,9 @@ def write_effects(tables: dict, managed: dict[str, str], prods: dict[str, list[s
         for tier in ("grow", "new"):
             for b in bs:
                 cat = managed[b]
+                war = " is_at_war = no" if tier == "new" and g in MILITARY_GOODS else ""
                 s.open("if" if first else "else_if")
-                s.line(f"limit = {{ ea_manage_{cat} = yes any_scope_state = {{ ea_build_{tier}_{short(b)} = yes }} }}")
+                s.line(f"limit = {{ ea_manage_{cat} = yes{war} any_scope_state = {{ ea_build_{tier}_{short(b)} = yes }} }}")
                 s.line(f"random_scope_state = {{ limit = {{ ea_build_{tier}_{short(b)} = yes }} ea_queue_{short(b)} = yes }}")
                 s.line(f"set_variable = {{ name = ea_gdone_{g} value = 1 days = {GOOD_DONE_DAYS} }}")
                 s.close()

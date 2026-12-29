@@ -9,7 +9,7 @@ any country and beside other mods. Version 0.1.0.
 Once a month, for your country:
 
 - **Smart upgrades:** moves buildings to better production methods where every new input costs at most 35% above base and isn't short, and steps back if one goes over 40% or runs short.
-- **Auto-build:** adds building levels for goods in shortage or more than 25% above base (over 50% first), growing a staffed, profitable building or starting one in a state that has none.
+- **Auto-build:** adds building levels for goods in shortage or more than 25% above base (over 50% first), growing a staffed, profitable building or starting one in a state that has none. It only starts a building you have the technology for, whose own inputs aren't short, in a state with no other building for that good, and starts no new arms, munitions or artillery factories while you're at war.
 - **Construction sector:** adds up to 2 levels a month, before anything else, while the government construction queue is full.
 - **Universities:** adds a level a month while paper is cheap and research is below a limit set by literacy.
 - **Bureaucracy top-up:** adds 2 to 40 government administration levels a month while bureaucracy is short, more the bigger the shortfall.

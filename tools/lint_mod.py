@@ -278,24 +278,44 @@ class Linter:
         self.tech_checked(body)
 
     def tech_checked(self, body: list) -> None:
-        """A block that asks can_construct_building also checks the building's technology.
+        """A block that asks whether a building or method is possible also checks its technology.
 
-        can_construct_building doesn't check technology, so the same block
-        must ask has_technology_researched (in the owner's scope, or directly
-        in a country block) for every technology the building needs.
+        can_construct_building doesn't check technology, so the same block must
+        ask has_technology_researched (in the owner's scope, or directly in a
+        country block) for every technology the building needs. The mod doesn't
+        rely on can_activate_production_method either: the same block must ask
+        for the method's technologies and that none of its banning laws is in
+        force (owner = { NOT = { has_law = law_type:X } }).
         """
-        researched = set()
+        researched, banned = set(), set()
+
+        def scan(pairs) -> None:
+            for key, value in pairs:
+                if key == "has_technology_researched":
+                    researched.add(value)
+                elif key == "NOT" and isinstance(value, list):
+                    banned.update(v.removeprefix("law_type:") for k, v in value if k == "has_law" and isinstance(v, str))
+
+        scan(body)
         for key, value in body:
-            if key == "has_technology_researched":
-                researched.add(value)
-            elif key == "owner" and isinstance(value, list):
-                researched |= {v for k, v in value if k == "has_technology_researched"}
+            if key == "owner" and isinstance(value, list):
+                scan(value)
         for key, value in body:
-            if key != "can_construct_building" or value not in self.tables["buildings"]:
-                continue
-            for tech in self.tables["buildings"][value]["unlocking_technologies"]:
-                if tech not in researched:
-                    self.problem(f"{self.where}: can_construct_building = {value} without has_technology_researched = {tech}")
+            if key == "can_construct_building" and value in self.tables["buildings"]:
+                for tech in self.tables["buildings"][value]["unlocking_technologies"]:
+                    if tech not in researched:
+                        self.problem(f"{self.where}: can_construct_building = {value} without has_technology_researched = {tech}")
+            elif key == "can_activate_production_method" and isinstance(value, list):
+                method = dict(value).get("production_method")
+                info = self.tables["production_methods"].get(method)
+                if not info:
+                    continue
+                for tech in info["unlocking_technologies"]:
+                    if tech not in researched:
+                        self.problem(f"{self.where}: can_activate_production_method {method} without has_technology_researched = {tech}")
+                for law in info["disallowing_laws"]:
+                    if law not in banned:
+                        self.problem(f"{self.where}: can_activate_production_method {method} without NOT has_law = law_type:{law}")
 
     def entry(self, key: str, value, ctx: str) -> None:
         if key.startswith("var:"):

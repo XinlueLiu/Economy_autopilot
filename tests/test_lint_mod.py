@@ -84,6 +84,15 @@ class CatchesTest(unittest.TestCase):
         self.assertEqual(self.lint(triggers=ok), [])
         self.assertEqual(self.lint(triggers="t = { can_construct_building = building_logging_camp }"), [])
 
+    def test_method_check_without_technology_or_law(self):
+        pm = "can_activate_production_method = { building_type = building_tobacco_plantation production_method = %s }"
+        self.assertCaught(self.lint(triggers="t = { %s }" % (pm % "radio_stations_tobacco")),
+                          "without has_technology_researched = radio")
+        self.assertCaught(self.lint(triggers="t = { %s }" % (pm % "lectors_tobacco")),
+                          "without NOT has_law = law_type:law_censorship")
+        ok = "t = { %s owner = { NOT = { has_law = law_type:law_censorship } } }" % (pm % "lectors_tobacco")
+        self.assertEqual(self.lint(triggers=ok), [])
+
     def test_unknown_good(self):
         self.assertCaught(self.lint(triggers="t = { market = { mg:unobtainium = { always = yes } } }"), "unknown good")
 

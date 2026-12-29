@@ -152,6 +152,60 @@ class TechnologyTest(unittest.TestCase):
             self.assertNotIn("has_technology_researched", self.trigger(f"ea_build_{kind}_logging_camp"))
 
 
+class EdgeCaseTest(unittest.TestCase):
+    """Upgrades, war, inputs, rival producers and banned methods (Dec 29 review)."""
+
+    FILES = gen_mod.outputs(TABLES)
+    TRIGGERS = FILES[gen_mod.MOD / "common/scripted_triggers/ea_generated_triggers.txt"]
+    EFFECTS = FILES[gen_mod.MOD / "common/scripted_effects/ea_generated_effects.txt"]
+
+    def block(self, text, name):
+        m = re.search(rf"^{name} = {{\n(.*?)^}}", text, re.M | re.S)
+        self.assertIsNotNone(m, name)
+        return m.group(1)
+
+    def test_upgrade_checks_ask_for_technology_and_laws(self):
+        check = self.block(self.TRIGGERS, "ea_can_upgrade_tobacco_plantation")
+        self.assertIn("owner = { has_technology_researched = pumpjacks }", check)
+        self.assertIn("owner = { NOT = { has_law = law_type:law_censorship } }", check)
+        upgrade = self.block(self.EFFECTS, "ea_upgrade_tobacco_plantation")
+        self.assertIn("owner = { NOT = { has_law = law_type:law_censorship } }", upgrade)
+
+    def test_step_back_to_the_base_method_checks_its_laws(self):
+        revert = self.block(self.EFFECTS, "ea_revert_tobacco_plantation")
+        line = next(ln for ln in revert.splitlines() if "limit" in ln and "worker_exploitation_tobacco" in ln)
+        self.assertIn("owner = { NOT = { has_law = law_type:law_worker_protections } }", line)
+
+    def test_a_banned_recorded_method_releases_the_group(self):
+        state = self.block(self.EFFECTS, "ea_revert_state")
+        line = next(ln for ln in state.splitlines() if "var:ea_r_tobacco_plantation_2 = 2 " in ln)
+        self.assertIn("NOT = { is_production_method_active = { building_type = building_tobacco_plantation "
+                      "production_method = lectors_tobacco } }", line)
+        self.assertIn("has_law = law_type:law_censorship", line)
+        self.assertIn("remove_variable = ea_r_tobacco_plantation_2", line)
+
+    def test_no_new_military_factories_at_war(self):
+        ammo = self.block(self.EFFECTS, "ea_build_ammunition")
+        grow, new = ammo.split("else_if")
+        self.assertNotIn("is_at_war", grow)
+        self.assertIn("is_at_war = no", new)
+        self.assertNotIn("is_at_war", self.block(self.EFFECTS, "ea_build_grain"))
+
+    def test_new_buildings_need_their_inputs(self):
+        steel = self.block(self.TRIGGERS, "ea_build_new_steel_mill")
+        for good in ("iron", "coal"):
+            self.assertIn(f"NOT = {{ ea_bad_{good} = yes }}", steel)
+        self.assertNotIn("ea_bad", self.block(self.TRIGGERS, "ea_build_grow_steel_mill"))
+        self.assertIn("NOT = { ea_bad_coal = yes }", self.block(self.TRIGGERS, "ea_build_local_power_plant"))
+        self.assertIn("ea_bad_hardwood = {", self.TRIGGERS)
+
+    def test_new_building_skips_states_with_a_rival_producer(self):
+        wheat = self.block(self.TRIGGERS, "ea_build_new_wheat_farm")
+        for rival in ("maize_farm", "millet_farm", "rice_farm", "rye_farm"):
+            self.assertIn(f"NOT = {{ has_building = building_{rival} }}", wheat)
+        self.assertEqual(self.block(self.TRIGGERS, "ea_build_new_steel_mill").count("has_building"), 1)
+
+
 class PictureTest(unittest.TestCase):
     def test_picks_a_factory_and_skips_unhappy_scenes(self):
         pics = {"media_aliases": ["unspecific_factory_fire", "europenorthamerica_factory_workers", "unspecific_trains"]}

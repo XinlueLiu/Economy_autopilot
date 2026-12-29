@@ -57,7 +57,10 @@ Monthly, for each country it manages:
 1. **Step back.** For each method the mod chose, if an input that method
    added is in shortage or costs more than 40% above base on two checks in a
    row, it moves to the best lower method whose inputs are fine (or the base
-   method), then leaves that building alone for a year.
+   method), then leaves that building alone for a year. Every method it moves
+   to, up or down, must have its technologies researched and none of its
+   banning laws in force; the mod checks both itself rather than relying on
+   `can_activate_production_method`.
 2. **Upgrade.** For each building type, up to two states move to the best
    better method whose new inputs cost at most 35% above base, are not in
    shortage and have some supply in the market (local goods such as
@@ -68,7 +71,15 @@ Monthly, for each country it manages:
    building of that type is at least 80% staffed and profitable, otherwise in
    a state without one. Then railways and power plants in states short of
    transportation or electricity. One level per building type per state every
-   four months.
+   four months. Every building needs its technology researched (the game's
+   `can_construct_building` doesn't check it). A new building, rather than a
+   new level of a staffed, profitable one, also needs every input of its
+   first method not to be short or more than 40% above base, goes only to a
+   state with no other building for the same good (so a state with a wheat
+   farm gets no maize farm, and one with a dye plantation no synthetics
+   plant), and, for ammunition, small arms and artillery, waits while you're
+   at war. Hardwood, which arms factories and artillery foundries use, isn't
+   built by the mod, so a hardwood shortage stops new ones.
 4. **Bureaucracy.** While bureaucracy is below 20 or the game warns it is
    running short, government administration levels in incorporated states
    with over 2 million people first (then 1 million, 300,000, any), within
@@ -190,8 +201,11 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
    `approaching_bureaucracy_shortage`. If it builds while your balance is
    clearly positive, or never builds while it's negative, this is why.
 14. **The game changing a method itself** (for example a new law bans one).
-   The mod then treats that group as changed by hand and leaves it alone
-   for good.
+   If the method the mod set is no longer active and can no longer be used,
+   the mod drops its record and manages the group again; otherwise a group
+   whose method differs from the record counts as changed by hand and is left
+   alone for good. Still to confirm in game: which method the game switches
+   a building to when a law bans its active one.
 15. **The debug log file.** `debug_log` lines may land in `game.log` or
    `debug.log`, and may need the game started with `-debug_mode`; the search
    above looks in every log.
@@ -215,7 +229,9 @@ run here. Each shows up as an error.log line or as the mod not doing its job:
   only in trigger blocks), every building, method and good against
   `data/tables.json`, method/building pairs, that every `can_construct_building`
   sits beside a `has_technology_researched` for each technology the building
-  needs (the game's check doesn't test technology), decision and event fields (as
+  needs (the game's check doesn't test technology), that every
+  `can_activate_production_method` sits beside the method's technologies and
+  a `NOT = { has_law = ... }` for each banning law, decision and event fields (as
   vic3-tiger accepts them), event ids, UTF-8 BOMs and that every decision,
   event title and option has text in all eleven languages.
 - Tests: `python3 -m unittest discover -s tests` (includes the lint and a
